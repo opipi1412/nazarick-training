@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="NAZARICK TRAINING - ケイ様のためのトレーニング記録アプリ">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=13" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=13">
+<link rel="icon" href="icon.svg?v=14" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=14">
 <title>NAZARICK TRAINING</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#c8a85a;--gold2:#f0d58a;--text:#f5f0e5;--muted:#a9a18f;--line:#393124;--red:#a33b37}
@@ -58,7 +58,7 @@ footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
 <header><div class="brand">NAZARICK TRAINING</div><div class="sub">TRAIN UNDER THE WATCH OF ALBEDO</div></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><div><div class="portrait" id="albedoStage"><img id="albedo2d" src="albedo-home.jpg?v=13" alt="アルベドのアニメ調2Dイラスト。タッチすると反応します" draggable="false"></div><div class="touch-hint">頭・頬・胸元・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
+<div class="hero"><div><div class="portrait" id="albedoStage"><img id="albedo2d" src="albedo-home.jpg?v=14" alt="アルベドのアニメ調2Dイラスト。タッチすると反応します" draggable="false"></div><div class="touch-hint">頭・頬・胸元・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
 <h2>STATUS</h2><div class="grid">
 <div class="card"><div class="metric" id="latestWeight">--</div><div class="label">体重 kg</div></div>
 <div class="card"><div class="metric" id="latestFat">--</div><div class="label">体脂肪率 %</div></div>
@@ -147,7 +147,7 @@ function saveChatHistory(){localStorage.setItem(CHAT_KEY,JSON.stringify(chatHist
 function drawChat(){
  const box=document.getElementById('chatMessages');if(!box)return;
  if(!chatHistory.length)chatHistory=[{role:'albedo',text:'お帰りなさいませ、ケイ様♡ 本日はどのようなお話をいたしましょう？筋トレのことでも、何気ない雑談でも、私にお聞かせくださいませ。',time:Date.now()}];
- box.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'albedo'}">${m.role==='user'?'':`<img class="chat-albedo" src="albedo-home.jpg?v=13" alt="アルベド">`}<small>${m.role==='user'?'ケイ様':'アルベド'}</small>${esc(m.text)}</div>`).join('');
+ box.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'albedo'}">${m.role==='user'?'':`<img class="chat-albedo" src="albedo-home.jpg?v=14" alt="アルベド">`}<small>${m.role==='user'?'ケイ様':'アルベド'}</small>${esc(m.text)}</div>`).join('');
  box.scrollTop=box.scrollHeight;saveChatHistory();
 }
 function albedoReply(q){
