@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="NAZARICK TRAINING - ケイ様のためのトレーニング記録アプリ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>NAZARICK TRAINING</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#c8a85a;--gold2:#f0d58a;--text:#f5f0e5;--muted:#a9a18f;--line:#393124;--red:#a33b37}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#292114 0,#101010 42%,#080808 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--line);background:#090909cc}
+.brand{font-family:Georgia,serif;letter-spacing:.16em;color:var(--gold2);font-size:19px}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
+main{max-width:720px;margin:auto;padding:16px}
+.hero{border:1px solid #6b552c;border-radius:16px;padding:18px;background:linear-gradient(135deg,#211b11,#111 70%);display:grid;grid-template-columns:94px 1fr;gap:15px;align-items:center;box-shadow:0 10px 35px #0008}
+.portrait{width:94px;height:112px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(145deg,#302517,#090909);display:grid;place-items:center;color:var(--gold2);font-size:42px}
+.hero h1{font-family:Georgia,serif;color:var(--gold2);font-size:20px;margin:0 0 8px}.hero p{margin:0;color:#e8dfcc;font-size:13px;line-height:1.7}
+h2{font-size:15px;color:var(--gold2);letter-spacing:.08em;margin:24px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:linear-gradient(145deg,#1b1b1b,#111);border:1px solid var(--line);border-radius:13px;padding:14px}
+.metric{font-size:25px;color:var(--gold2);font-weight:650}.label{font-size:11px;color:var(--muted);margin-top:4px}
+button,.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#4b391b,#21190d);color:#fff4d5;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer}
+button.secondary{background:#171717;border-color:#514630;color:var(--text)}button.danger{border-color:#783b34;background:#321715}
+button:active{transform:scale(.98)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,select{width:100%;background:#090909;border:1px solid #514630;color:var(--text);border-radius:9px;padding:12px;font-size:16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#090909f2;border-top:1px solid var(--line);z-index:5}
+.tabs button{padding:10px 3px;font-size:11px;border-color:transparent;background:transparent;color:var(--muted)}
+.tabs button.active{color:var(--gold2);border-color:#69552e;background:#211b11}
+.page{display:none}.page.active{display:block}
+.timer{text-align:center;padding:24px 14px}.time{font-size:64px;font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:300}
+.phase{color:var(--muted);font-size:13px;letter-spacing:.15em}.progress{height:5px;background:#302a20;border-radius:8px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;width:0;background:var(--gold)}
+.list-item{padding:12px 0;border-bottom:1px solid #302a20;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.small{font-size:11px;color:var(--muted)}.quote{color:var(--gold2);font-size:14px;line-height:1.7;margin-top:12px}
+canvas{width:100%;height:170px;background:#0d0d0d;border:1px solid var(--line);border-radius:10px}
+.hidden{display:none!important}
+footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
+
+#lockScreen{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at top,#302515,#090909 65%);display:flex;align-items:center;justify-content:center;padding:24px}
+.lockbox{width:min(100%,360px);text-align:center;border:1px solid var(--gold);border-radius:18px;padding:25px 20px;background:#111e;box-shadow:0 15px 55px #000b}
+.lockmark{font-size:38px;color:var(--gold2);margin-bottom:8px}.lockbox h2{margin:8px 0;color:var(--gold2);font-family:Georgia,serif;letter-spacing:.1em}
+.lockbox p{font-size:13px;color:#ddd2bb;line-height:1.7}.pin{font-size:25px;letter-spacing:.45em;text-align:center;margin:14px 0}.lockerror{min-height:20px;color:#e58b80;font-size:12px}
+#lockScreen button{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="brand">NAZARICK TRAINING</div><div class="sub">TRAIN UNDER THE WATCH OF ALBEDO</div></header>
+<div id="lockScreen">
+ <div class="lockbox">
+  <div class="lockmark">♛</div>
+  <h2>NAZARICK</h2>
+  <p id="lockMessage">お帰りなさいませ、ケイ様。<br>4桁のパスコードを設定してくださいませ。</p>
+  <input id="pinInput" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off">
+  <div class="lockerror" id="pinError"></div>
+  <button id="pinAction" onclick="handlePin()">設定する</button>
+ </div>
+</div>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div class="portrait" aria-label="アルベドのイメージ">♛</div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
+<h2>STATUS</h2><div class="grid">
+<div class="card"><div class="metric" id="latestWeight">--</div><div class="label">体重 kg</div></div>
+<div class="card"><div class="metric" id="latestFat">--</div><div class="label">体脂肪率 %</div></div>
+<div class="card"><div class="metric" id="weekCount">0</div><div class="label">今週のトレーニング回数</div></div>
+<div class="card"><div class="metric" id="sessionCount">0</div><div class="label">記録したセッション</div></div>
+</div>
+<h2>QUICK START</h2><div class="grid">
+<button onclick="showPage('timer')">インターバルタイマー</button><button class="secondary" onclick="showPage('log')">筋トレを記録</button>
+</div><div class="quote">「ケイ様の努力は、私が誰よりも近くで見届けます。」</div>
+</section>
+<section id="timer" class="page">
+<h2>INTERVAL TIMER</h2>
+<div class="card">
+<div class="row"><div><label>運動（秒）</label><input id="workSec" type="number" min="1" value="20"></div><div><label>休憩（秒）</label><input id="restSec" type="number" min="1" value="10"></div><div><label>ラウンド</label><input id="rounds" type="number" min="1" value="8"></div></div>
+<div class="timer"><div class="phase" id="phase">READY, KEI-SAMA</div><div class="time" id="clock">00:20</div><div class="progress"><span id="bar"></span></div><div class="small" id="roundLabel">ROUND 0 / 8</div></div>
+<div class="row"><button id="startBtn" onclick="startTimer()">開始</button><button class="secondary" onclick="pauseTimer()">一時停止</button><button class="secondary" onclick="resetTimer()">リセット</button></div>
+<div class="row" style="margin-top:9px"><button class="secondary" onclick="skipPhase()">次へ</button><button class="secondary" onclick="toggleVoice()" id="voiceBtn">音声：ON</button></div>
+<p class="small">画面を開いたままご利用ください。音声はiPhoneの読み上げ機能を使用します。</p>
+</div><div class="quote" id="timerQuote">「さあ、ケイ様。始めましょう！」</div>
+</section>
+<section id="log" class="page">
+<h2>TRAINING LOG</h2><div class="card">
+<label>種目</label><select id="exercise"><option>プッシュアップ</option><option>加重プッシュアップ</option><option>足上げプッシュアップ</option><option>ダンベルフロアプレス</option><option>ダンベルロー</option><option>ショルダープレス</option><option>ダンベルカール</option><option>スクワット</option><option>ブルガリアンスクワット</option><option>プランク</option><option>その他</option></select>
+<div class="row"><div><label>重量（kg）</label><input id="weight" type="number" min="0" step=".5" placeholder="自重なら0"></div><div><label>回数 / 秒</label><input id="reps" type="number" min="1" placeholder="例：15"></div><div><label>セット</label><input id="sets" type="number" min="1" value="3"></div></div>
+<label>メモ（任意）</label><input id="note" placeholder="フォーム・体調など">
+<button style="width:100%;margin-top:14px" onclick="saveLog()">記録する</button>
+</div><h2>RECENT RECORDS</h2><div class="card" id="logList"><div class="small">まだ記録がありません。</div></div>
+</section>
+<section id="body" class="page">
+<h2>SECURITY</h2><div class="card">
+ <p class="small">アプリ起動時の4桁パスコードを変更できます。</p>
+ <button class="secondary" style="width:100%" onclick="changePin()">パスコードを変更</button>
+ <p class="small">このパスコードはこのiPhoneのブラウザ内に保存されます。端末やブラウザのデータ消去で初期化される場合があります。</p>
+</div>
+<h2>BODY METRICS</h2><div class="card">
+<div class="row"><div><label>体重（kg）</label><input id="bodyWeight" type="number" step=".1" placeholder="例：65.0"></div><div><label>体脂肪率（%）</label><input id="bodyFat" type="number" step=".1" placeholder="例：18.0"></div></div>
+<label>筋肉量（kg・任意）</label><input id="muscle" type="number" step=".1" placeholder="例：52.0">
+<button style="width:100%;margin-top:14px" onclick="saveBody()">身体データを保存</button>
+</div><h2>WEIGHT HISTORY</h2><canvas id="chart" width="600" height="220"></canvas><div class="card" id="bodyList" style="margin-top:10px"></div>
+</section>
+<footer>NAZARICK TRAINING · PERSONAL USE</footer>
+</main>
+<nav class="tabs"><button class="active" data-page="home" onclick="showPage('home')">♛ ホーム</button><button data-page="timer" onclick="showPage('timer')">⏱ タイマー</button><button data-page="log" onclick="showPage('log')">✦ 筋トレ記録</button><button data-page="body" onclick="showPage('body')">◇ 身体管理</button></nav>
+<script>
+const KEY='nazarick-training-v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"logs":[],"bodies":[]}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='body')drawChart()}
+function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.94;u.pitch=1.08;speechSynthesis.speak(u)}
+let voiceOn=true;
+function toggleVoice(){voiceOn=!voiceOn;document.getElementById('voiceBtn').textContent='音声：'+(voiceOn?'ON':'OFF');if(voiceOn)speak('音声案内を再開します、ケイ様')}
+function saveLog(){let e=document.getElementById('exercise').value,r=+document.getElementById('reps').value,s=+document.getElementById('sets').value;if(!r||!s){alert('回数とセット数を入力してください');return}data.logs.unshift({date:new Date().toISOString(),exercise:e,weight:+document.getElementById('weight').value||0,reps:r,sets:s,note:document.getElementById('note').value});document.getElementById('note').value='';persist();speak('記録しました、ケイ様。素晴らしいです！')}
+function saveBody(){let w=+document.getElementById('bodyWeight').value,f=document.getElementById('bodyFat').value===''?null:+document.getElementById('bodyFat').value,m=document.getElementById('muscle').value===''?null:+document.getElementById('muscle').value;if(!w){alert('体重を入力してください');return}data.bodies.unshift({date:new Date().toISOString(),weight:w,fat:f,muscle:m});persist();speak('身体データを保存しました、ケイ様')}
+function render(){let b=data.bodies[0];document.getElementById('latestWeight').textContent=b?b.weight.toFixed(1):'--';document.getElementById('latestFat').textContent=b&&b.fat!==null?b.fat.toFixed(1):'--';let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));document.getElementById('weekCount').textContent=new Set(data.logs.filter(x=>new Date(x.date)>=monday).map(x=>new Date(x.date).toDateString())).size;document.getElementById('sessionCount').textContent=data.logs.length;
+document.getElementById('logList').innerHTML=data.logs.slice(0,12).map(x=>`<div class="list-item"><span>${new Date(x.date).toLocaleDateString('ja-JP')}<br><b>${esc(x.exercise)}</b><br><span class="small">${x.weight?x.weight+'kg · ':''}${x.reps}回 × ${x.sets}セット ${esc(x.note||'')}</span></span></div>`).join('')||'<div class="small">まだ記録がありません。</div>';
+document.getElementById('bodyList').innerHTML=data.bodies.slice(0,10).map(x=>`<div class="list-item"><span>${new Date(x.date).toLocaleDateString('ja-JP')}</span><b>${x.weight.toFixed(1)} kg · ${x.fat===null?'体脂肪 --':x.fat.toFixed(1)+'%'}</b></div>`).join('')||'<div class="small">身体データはまだありません。</div>';drawChart()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let phase='work',remaining=20,round=0,running=false,interval=null;
+function vals(){return {w:Math.max(1,+document.getElementById('workSec').value||20),r:Math.max(1,+document.getElementById('restSec').value||10),n:Math.max(1,+document.getElementById('rounds').value||8)}}
+function paint(){let v=vals();document.getElementById('clock').textContent='00:'+String(remaining).padStart(2,'0');document.getElementById('phase').textContent=phase==='work'?'WORK · ケイ様、集中です':'REST · お疲れさまです、ケイ様';document.getElementById('roundLabel').textContent=`ROUND ${round} / ${v.n}`;document.getElementById('bar').style.width=(100*(1-remaining/(phase==='work'?v.w:v.r)))+'%'}
+function startTimer(){if(running)return;let v=vals();if(round===0){round=1;phase='work';remaining=v.w;speak('さあ、ケイ様。鍛錬を始めましょう！')}running=true;interval=setInterval(tick,1000);paint()}
+function tick(){if(!running)return;remaining--;if(remaining<=0){let v=vals();if(phase==='work'){phase='rest';remaining=v.r;speak('休憩です、ケイ様。呼吸を整えてください')}else if(round>=v.n){pauseTimer();speak('全ラウンド終了です！お見事です、ケイ様！');document.getElementById('timerQuote').textContent='「完璧です、ケイ様！誇らしいです♡」';resetTimer(false);return}else{round++;phase='work';remaining=v.w;speak('再開です、ケイ様！あと少しです！')}}paint()}
+function pauseTimer(){running=false;clearInterval(interval)}
+function resetTimer(clear=true){pauseTimer();round=0;phase='work';remaining=vals().w;if(clear)document.getElementById('timerQuote').textContent='「さあ、ケイ様。始めましょう！」';paint()}
+function skipPhase(){let v=vals();if(round===0)round=1;if(phase==='work'){phase='rest';remaining=v.r}else if(round>=v.n){pauseTimer();resetTimer();return}else{phase='work';round++;remaining=v.w}speak(phase==='work'?'再開です、ケイ様！':'休憩に入りましょう、ケイ様');paint()}
+function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#443923';ctx.lineWidth=1;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(30,i*h/5);ctx.lineTo(w-15,i*h/5);ctx.stroke()}let arr=[...data.bodies].reverse().filter(x=>x.weight);if(!arr.length){ctx.fillStyle='#a9a18f';ctx.font='16px sans-serif';ctx.fillText('体重データを記録するとグラフが表示されます',35,110);return}let min=Math.min(...arr.map(x=>x.weight))-1,max=Math.max(...arr.map(x=>x.weight))+1;ctx.strokeStyle='#d6b76a';ctx.lineWidth=3;ctx.beginPath();arr.forEach((x,i)=>{let px=35+i*(w-65)/Math.max(1,arr.length-1),py=h-25-(x.weight-min)/(max-min)*(h-55);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);ctx.fillStyle='#f0d58a';ctx.fillRect(px-3,py-3,6,6)});ctx.stroke();ctx.fillStyle='#a9a18f';ctx.font='12px sans-serif';ctx.fillText(max.toFixed(1)+' kg',35,18);ctx.fillText(min.toFixed(1)+' kg',35,h-5)}
+
+// 4-digit local app lock. The PIN is stored as a salted PBKDF2 hash, not plain text.
+const PIN_KEY='nazarick-pin-v1', FAIL_KEY='nazarick-pin-fail-v1';
+let pinMode='setup', changingPin=false;
+function bytesToHex(bytes){return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+async function pinHash(pin,salt){
+ const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},key,256);
+ return bytesToHex(bits);
+}
+function getPinRecord(){try{return JSON.parse(localStorage.getItem(PIN_KEY)||'null')}catch(e){return null}}
+function setLockMode(mode,msg){
+ pinMode=mode;document.getElementById('lockMessage').innerHTML=msg;
+ document.getElementById('pinAction').textContent=mode==='setup'?'設定する':mode==='confirm'?'確認する':'ロック解除';
+ document.getElementById('pinInput').value='';document.getElementById('pinError').textContent='';
+}
+async function handlePin(){
+ const pin=document.getElementById('pinInput').value,err=document.getElementById('pinError');
+ if(!/^\d{4}$/.test(pin)){err.textContent='4桁の数字を入力してください。';return}
+ const rec=getPinRecord();
+ if(pinMode==='setup'){
+   window._newPin=pin;setLockMode('confirm','確認のため、もう一度4桁を入力してくださいませ。');return;
+ }
+ if(pinMode==='confirm'){
+   if(pin!==window._newPin){window._newPin=null;setLockMode('setup','入力が一致しません。もう一度設定してくださいませ。');return}
+   const salt=bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
+   localStorage.setItem(PIN_KEY,JSON.stringify({salt,hash:await pinHash(pin,salt)}));window._newPin=null;unlockApp();return;
+ }
+ const fail=JSON.parse(localStorage.getItem(FAIL_KEY)||'{"count":0,"until":0}');
+ if(Date.now()<fail.until){err.textContent='一時ロック中です。しばらくお待ちください。';return}
+ if(rec && await pinHash(pin,rec.salt)===rec.hash){localStorage.removeItem(FAIL_KEY);unlockApp();return}
+ fail.count=(fail.count||0)+1;
+ if(fail.count>=5){fail.count=0;fail.until=Date.now()+30000;err.textContent='5回間違えたため30秒間ロックします。'}
+ else err.textContent='パスコードが違います。あと'+(5-fail.count)+'回入力できます。';
+ localStorage.setItem(FAIL_KEY,JSON.stringify(fail));
+}
+function unlockApp(){
+ document.getElementById('lockScreen').classList.add('hidden');
+ document.getElementById('pinInput').blur();
+ if('speechSynthesis'in window){setTimeout(()=>speak('お待ちしておりました、ケイ様！'),250)}
+}
+function changePin(){
+ changingPin=true;document.getElementById('lockScreen').classList.remove('hidden');
+ setLockMode('setup','新しい4桁のパスコードを設定いたします。');
+}
+(function initPin(){
+ const rec=getPinRecord();
+ if(rec){setLockMode('unlock','お帰りなさいませ、ケイ様。<br>4桁のパスコードをお願いいたします♡')}
+ else{setLockMode('setup','お帰りなさいませ、ケイ様。<br>最初に4桁のパスコードを設定してくださいませ。')}
+ document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')handlePin()});
+})();
+
+render();resetTimer(false);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
