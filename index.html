@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="NAZARICK TRAINING - ケイ様のためのトレーニング記録アプリ">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=9" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=9">
+<link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=11">
 <title>NAZARICK TRAINING</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#c8a85a;--gold2:#f0d58a;--text:#f5f0e5;--muted:#a9a18f;--line:#393124;--red:#a33b37}
@@ -16,8 +16,8 @@
 header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--line);background:#090909cc}
 .brand{font-family:Georgia,serif;letter-spacing:.16em;color:var(--gold2);font-size:19px}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
 main{width:100%;max-width:720px;margin:auto;padding:clamp(10px,3.8vw,16px)}
-.hero{min-width:0;position:relative;overflow:hidden;border:1px solid #9b7837;border-radius:16px;padding:10px;background:linear-gradient(110deg,#21180f,#101010 72%);display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 10px 35px #0008}.hero:before,.hero:after{content:'✧';position:absolute;color:var(--gold);font-size:20px;left:50%;transform:translateX(-50%)}.hero:before{top:2px}.hero:after{bottom:0}
-.portrait{width:100%;height:260px;border:1px solid var(--gold);border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#342a25,#09090d 75%);position:relative;touch-action:pan-y}.portrait canvas{width:100%;height:100%;display:block;border:0;background:transparent;touch-action:pan-y}.touch-hint{font-size:10px;text-align:center;color:#cdb77f;margin-top:5px}.portrait:after{content:"✧";position:absolute;right:9px;top:5px;color:#d6b76a;pointer-events:none}
+.hero{min-width:0;position:relative;overflow:hidden;border:1px solid #9b7837;border-radius:16px;padding:10px;background:linear-gradient(110deg,#21180f,#101010 72%);display:grid;grid-template-columns:minmax(0,50%) minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 10px 35px #0008}.hero:before,.hero:after{content:'✧';position:absolute;color:var(--gold);font-size:20px;left:50%;transform:translateX(-50%)}.hero:before{top:2px}.hero:after{bottom:0}
+.portrait{width:100%;height:310px;border:1px solid var(--gold);border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#342a25,#09090d 75%);position:relative;touch-action:pan-y}.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%;border:0;touch-action:pan-y;animation:albedoFloat 4.8s ease-in-out infinite;transform-origin:50% 60%}.portrait.is-head img{filter:brightness(1.08) saturate(1.08);transform:scale(1.035)}.portrait.is-cheek img{filter:brightness(1.08) sepia(.12) saturate(1.15);transform:scale(1.045) translateY(-2px)}.portrait.is-wing img{filter:contrast(1.08) brightness(.94)}.portrait.is-chest img{filter:brightness(1.12) saturate(1.18) sepia(.12)}.portrait.is-chest:before{content:"♡";position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);font-size:38px;color:#ff9db4;text-shadow:0 2px 12px #6b102b;animation:fluster .65s ease-in-out infinite alternate;pointer-events:none}.portrait.is-chest:after{content:"///";font-size:23px;right:12px;top:55%;color:#ffb4c4;text-shadow:0 1px 5px #6b102b}@keyframes fluster{from{opacity:.55;scale:.88}to{opacity:1;scale:1.12}}@keyframes albedoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.touch-hint{font-size:10px;text-align:center;color:#cdb77f;margin-top:5px}.portrait:after{content:"✧";position:absolute;right:9px;top:5px;color:#d6b76a;pointer-events:none}
 .hero h1{font-family:Georgia,serif;color:var(--gold2);font-size:clamp(16px,4.5vw,20px);margin:0 0 8px}.hero p{margin:0;color:#e8dfcc;font-size:13px;line-height:1.7}
 h2{font-size:15px;color:var(--gold2);letter-spacing:.08em;margin:24px 2px 12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,button,.hero>div{min-width:0;overflow-wrap:anywhere}
@@ -58,7 +58,7 @@ footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
 <header><div class="brand">NAZARICK TRAINING</div><div class="sub">TRAIN UNDER THE WATCH OF ALBEDO</div></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><div><div class="portrait" id="albedoStage"><canvas id="albedo3d" aria-label="タッチすると反応するアニメ調3Dキャラクター"></canvas></div><div class="touch-hint">頭・頬・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
+<div class="hero"><div><div class="portrait" id="albedoStage"><img id="albedo2d" src="albedo-animated.gif?v=11" alt="アルベドのアニメ調2Dイラスト。タッチすると反応します" draggable="false"></div><div class="touch-hint">頭・頬・胸元・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
 <h2>STATUS</h2><div class="grid">
 <div class="card"><div class="metric" id="latestWeight">--</div><div class="label">体重 kg</div></div>
 <div class="card"><div class="metric" id="latestFat">--</div><div class="label">体脂肪率 %</div></div>
@@ -180,80 +180,30 @@ function toggleChatVoice(){chatVoiceOn=!chatVoiceOn;document.getElementById('cha
 function clearChat(){if(!confirm('アルベドとの会話履歴を消去しますか？'))return;chatHistory=[];localStorage.removeItem(CHAT_KEY);drawChat()}
 document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
 
+// 2D Albedo portrait: GIF supplies frame animation; touch zones add distinct reactions.
+const albedoStage=document.getElementById('albedoStage');
+let albedoTouchTimer;
+function reactToAlbedo(event){
+ const r=albedoStage.getBoundingClientRect();
+ const x=(event.clientX-r.left)/r.width, y=(event.clientY-r.top)/r.height;
+ albedoStage.classList.remove('is-head','is-cheek','is-wing','is-chest');
+ let kind, line;
+ if(y<.34){kind='is-head';line='まあ……頭を撫でてくださるのですね、ケイ様♡ とても嬉しゅうございます。';}
+ else if(x>.76 || x<.18){kind='is-wing';line='あっ……翼に触れるのですか？ ふふ、少しくすぐったいですわ。';}
+ else if(y>.55){kind='is-chest';line='ひゃっ……！ ケイ様、そんなところに触れられると……恥ずかしいですわ……♡';}
+ else {kind='is-cheek';line='んっ……頬は少し恥ずかしいです、ケイ様……♡';}
+ albedoStage.classList.add(kind);
+ document.getElementById('albedoLine').textContent=line;
+ speak(line);
+ clearTimeout(albedoTouchTimer);
+ albedoTouchTimer=setTimeout(()=>albedoStage.classList.remove(kind),kind==='is-chest'?1500:850);
+}
+albedoStage.addEventListener('pointerup',reactToAlbedo);
 localStorage.removeItem('nazarick-pin-v1');localStorage.removeItem('nazarick-pin-fail-v1');
 render();resetTimer(false);drawChat();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-(()=>{
- const canvas=document.getElementById('albedo3d'); if(!canvas)return;
- const scene=new THREE.Scene(); scene.background=null;
- const camera=new THREE.PerspectiveCamera(32,1,.1,100); camera.position.set(0,1.45,7.6);
- let renderer;try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});}catch(err){const stage=document.getElementById('albedoStage');stage.innerHTML='<img src="albedo-home.jpg" alt="アルベド" style="width:100%;height:100%;object-fit:cover">';return;} renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.SRGBColorSpace;
- scene.add(new THREE.HemisphereLight(0xffe8ce,0x171020,2.1));
- const key=new THREE.DirectionalLight(0xffe6c0,3);key.position.set(-3,5,5);scene.add(key);
- const rim=new THREE.DirectionalLight(0x8b9dff,1.6);rim.position.set(4,2,-3);scene.add(rim);
- const root=new THREE.Group();scene.add(root);
- const mat=(color,rough=.75,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
- const skin=mat(0xffdfd2), hair=mat(0xf7f5f2,.52), hairShade=mat(0xc9c6c5), dress=mat(0xf8f4ec,.6), gold=mat(0xd5b15e,.32,.72), black=mat(0x17131b), wingMat=mat(0x17141d,.82), eye=mat(0xd6a52d,.22), white=mat(0xffffff,.22), blush=mat(0xe98b91,.9);
- const sph=(parent,x,y,z,sx,sy,sz,m)=>{let o=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o};
- const cyl=(parent,x,y,z,rt,rb,h,m,seg=32)=>{let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);parent.add(o);return o};
- const cone=(parent,x,y,z,r,h,m,rx=0,rz=0)=>{let o=new THREE.Mesh(new THREE.ConeGeometry(r,h,20),m);o.position.set(x,y,z);o.rotation.x=rx;o.rotation.z=rz;parent.add(o);return o};
- // Smooth tapered feather mesh, used to give the wings a layered silhouette.
- const feather=(parent,a,b,width,material,curve=0)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),dir=B.clone().sub(A),side=new THREE.Vector3(-dir.y,dir.x,0).normalize();const verts=[],idx=[];for(let i=0;i<=8;i++){let t=i/8,center=A.clone().lerp(B,t);center.x+=Math.sin(t*Math.PI)*curve;let w=width*Math.pow(1-t,.72)*Math.sin(Math.PI*(.08+t*.92));for(let j=-1;j<=1;j++){let v=center.clone().addScaledVector(side,w*j);v.z+=Math.sin(t*Math.PI)*.035;verts.push(v.x,v.y,v.z);}}for(let i=0;i<8;i++)for(let j=0;j<2;j++){let q=i*3+j;idx.push(q,q+1,q+3,q+1,q+4,q+3);}let geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(idx);geo.computeVertexNormals();let mesh=new THREE.Mesh(geo,material);parent.add(mesh);return mesh;};
- // torso and dress
- sph(root,0,.15,0,.53,.82,.34,dress); cyl(root,0,-.45,0,.48,.28,.6,dress);
- // shoulders / arms
- for(const side of [-1,1]){let arm=sph(root,side*.57,.05,0,.17,.58,.18,skin);arm.rotation.z=side*-.22; sph(root,side*.59,-.39,.02,.16,.18,.16,skin);}
- // neck and face
- cyl(root,0,.82,0,.16,.17,.34,skin); sph(root,0,1.48,.03,.57,.72,.48,skin);
- // hair cap and long side locks
- sph(root,0,1.84,-.03,.62,.48,.53,hair);
- // Long flowing back hair, with tapered locks framing the shoulders.
- sph(root,0,1.18,-.34,.66,1.02,.24,hair);
- for(let side of [-1,1]){let back=sph(root,side*.43,.62,-.27,.19,.88,.17,hair);back.rotation.z=side*-.12;cone(root,side*.47,-.18,-.27,.16,.48,hair,0,side*.08);}
- for(let side of [-1,1]){let lock=sph(root,side*.48,1.25,.02,.18,.78,.2,hair);lock.rotation.z=side*.12;cone(root,side*.46,.63,.02,.17,.43,hair,0,side*-.07);}
- // bangs
- for(let i=-2;i<=2;i++){let x=i*.19;let b=cone(root,x,1.67,.43,.19,.54,hair,0,x*.35);b.rotation.x=.13;}
- // eyes, brows, lashes, blush and mouth
- const eyes=[],blushes=[];for(let side of [-1,1]){sph(root,side*.22,1.49,.46,.145,.105,.055,white);let iris=sph(root,side*.22,1.49,.508,.071,.083,.025,eye);let pupil=sph(root,side*.22,1.49,.53,.027,.06,.014,black);eyes.push({iris,pupil,side});sph(root,side*.22,1.66,.48,.15,.025,.035,hairShade);let lash=sph(root,side*.22,1.585,.493,.15,.018,.018,black);lash.rotation.z=side*-.08;let cheek=sph(root,side*.34,1.34,.445,.105,.045,.012,blush);cheek.visible=false;blushes.push(cheek);}
- // Eye glints and a subtle nose bridge make the face read more clearly at phone size.
- for(let side of [-1,1]){sph(root,side*.245,1.525,.535,.022,.025,.012,white);sph(root,side*.19,1.465,.535,.012,.014,.008,white);}
- sph(root,0,1.39,.49,.025,.035,.025,skin);
- const mouth=sph(root,0,1.27,.494,.07,.018,.014,mat(0x9c5559));
- // ornate bodice and gold waist details
- const bodice=sph(root,0,.28,.325,.29,.43,.045,mat(0xe7e0d4,.5));
- const waist=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,48),gold);waist.position.set(0,-.28,.05);root.add(waist);
- // fine hair side strands
- for(let side of [-1,1]){for(let j=0;j<3;j++){let strand=sph(root,side*(.48+j*.045),1.18-j*.13,.18,.045,.58,.045,j===0?hair:hairShade);strand.rotation.z=side*(.10+j*.045);}}
- // Layered black feather wings with individually tapered feathers.
- const wings=[];for(let side of [-1,1]){let g=new THREE.Group();g.position.set(side*.43,.57,-.2);g.rotation.z=side*.06;root.add(g);sph(g,side*.12,.02,-.025,.19,.38,.10,wingMat);
-  for(let i=0;i<9;i++){let spread=i/8;let x=side*(.08+spread*.66),y=.22-spread*.82;feather(g,[side*.04,.16,-.01],[x,y-.56,-.035],.105,wingMat,side*.055);}
-  for(let i=0;i<6;i++){let x=side*(.12+i*.085),y=.08-i*.09;feather(g,[side*.06,.08,.025],[x,y-.34,.018],.075,black,side*.025);}
-  wings.push(g);}
- // halo ornament / collar gold accents
- let halo=new THREE.Mesh(new THREE.TorusGeometry(.18,.018,8,48),gold);halo.position.set(0,2.2,-.12);halo.rotation.x=.35;root.add(halo);
- let collar=cyl(root,0,.84,.02,.23,.19,.09,gold);collar.rotation.x=Math.PI/2;
- root.position.y=-.35;
- const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let reactionUntil=0,reaction='idle',lastTap=0;
- function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
- new ResizeObserver(resize).observe(canvas);resize();
- function react(ev){const rect=canvas.getBoundingClientRect();pointer.x=((ev.clientX-rect.left)/rect.width)*2-1;pointer.y=-((ev.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(root.children,true);let msg='まあ、ケイ様♡';reaction='happy';let px=pointer.x,py=pointer.y;if(hits.length){const p=hits[0].point;if(Math.abs(p.x)>.62&&p.y<1.45){msg='翼に触れてくださるのですね……ふふ♡';reaction='wing'}else if(p.y>1.48){msg='ん……頭を撫でてくださるのですか？♡';reaction='head'}else{msg='ケイ様、くすぐったいです……♡';reaction='cheek'}}else if(py>.25){msg='頭を撫でてくださるのですか？♡';reaction='head'}else{msg='そんなに見つめられると照れてしまいます……♡';reaction='cheek'}
- reactionUntil=performance.now()+2600;const line=document.getElementById('albedoLine');if(line)line.textContent=msg;
- if(typeof speak==='function'&&voiceOn)speak(msg);
- }
- canvas.addEventListener('pointerdown',react);
- let start=performance.now();function animate(now){requestAnimationFrame(animate);let t=(now-start)/1000;root.position.y=-.35+Math.sin(t*1.7)*.035;root.rotation.y=Math.sin(t*.45)*.045;root.rotation.z=Math.sin(t*.8)*.012;root.position.x=Math.sin(t*.55)*.012;
- const active=now<reactionUntil;root.rotation.y+=active&&reaction==='head'?.12:active&&reaction==='cheek'?-.08:0;root.rotation.x=active&&reaction==='wing'?-.035:Math.sin(t*.7)*.008;
- wings.forEach((w,i)=>{w.rotation.z=(i===0?-1:1)*(.04+Math.sin(t*1.3+i)*.055+(active&&reaction==='wing'?.24:0));w.rotation.x=Math.sin(t*.8+i)*.018;});
- const blink=(Math.sin(t*1.35+1.2)>.985)?0.12:1;eyes.forEach(e=>{e.iris.scale.y=.083*blink;e.pupil.position.x=e.side*.22+Math.sin(t*.55)*.012;});
- blushes.forEach(b=>b.visible=active&&(reaction==='cheek'||reaction==='head'));
- mouth.scale.x=active?.09:.07;mouth.scale.y=active&&Math.sin(t*18)>.2?.035:.018;
- renderer.render(scene,camera);
- }requestAnimationFrame(animate);
-})();
-</script>
+
 
 </body></html>
