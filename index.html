@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#090909">
 <meta name="description" content="NAZARICK TRAINING - ケイ様のためのトレーニング記録アプリ">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=6" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=6">
+<link rel="icon" href="icon.svg?v=8" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=8">
 <title>NAZARICK TRAINING</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#c8a85a;--gold2:#f0d58a;--text:#f5f0e5;--muted:#a9a18f;--line:#393124;--red:#a33b37}
@@ -190,13 +190,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const canvas=document.getElementById('albedo3d'); if(!canvas)return;
  const scene=new THREE.Scene(); scene.background=null;
  const camera=new THREE.PerspectiveCamera(32,1,.1,100); camera.position.set(0,1.45,7.6);
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.SRGBColorSpace;
+ let renderer;try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});}catch(err){const stage=document.getElementById('albedoStage');stage.innerHTML='<img src="albedo-home.jpg" alt="アルベド" style="width:100%;height:100%;object-fit:cover">';return;} renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setClearColor(0x000000,0); renderer.outputColorSpace=THREE.SRGBColorSpace;
  scene.add(new THREE.HemisphereLight(0xffe8ce,0x171020,2.1));
  const key=new THREE.DirectionalLight(0xffe6c0,3);key.position.set(-3,5,5);scene.add(key);
  const rim=new THREE.DirectionalLight(0x8b9dff,1.6);rim.position.set(4,2,-3);scene.add(rim);
  const root=new THREE.Group();scene.add(root);
  const mat=(color,rough=.75,metal=0)=>new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal});
- const skin=mat(0xffdfd2), hair=mat(0xf0eee8), hairShade=mat(0xc9c6c5), dress=mat(0xf5f0e8), gold=mat(0xd5b15e,.35,.7), black=mat(0x17131b), wingMat=mat(0x17141d), eye=mat(0xd6a52d,.28), white=mat(0xffffff,.25);
+ const skin=mat(0xffdfd2), hair=mat(0xf7f5f2,.52), hairShade=mat(0xc9c6c5), dress=mat(0xf8f4ec,.6), gold=mat(0xd5b15e,.32,.72), black=mat(0x17131b), wingMat=mat(0x17141d,.82), eye=mat(0xd6a52d,.22), white=mat(0xffffff,.22), blush=mat(0xe98b91,.9);
  const sph=(parent,x,y,z,sx,sy,sz,m)=>{let o=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);parent.add(o);return o};
  const cyl=(parent,x,y,z,rt,rb,h,m,seg=32)=>{let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),m);o.position.set(x,y,z);parent.add(o);return o};
  const cone=(parent,x,y,z,r,h,m,rx=0,rz=0)=>{let o=new THREE.Mesh(new THREE.ConeGeometry(r,h,20),m);o.position.set(x,y,z);o.rotation.x=rx;o.rotation.z=rz;parent.add(o);return o};
@@ -211,9 +211,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  for(let side of [-1,1]){let lock=sph(root,side*.48,1.25,.02,.18,.78,.2,hair);lock.rotation.z=side*.12;cone(root,side*.46,.63,.02,.17,.43,hair,0,side*-.07);}
  // bangs
  for(let i=-2;i<=2;i++){let x=i*.19;let b=cone(root,x,1.67,.43,.19,.54,hair,0,x*.35);b.rotation.x=.13;}
- // eyes, brows, mouth
- const eyes=[];for(let side of [-1,1]){sph(root,side*.22,1.49,.46,.145,.105,.055,white);let iris=sph(root,side*.22,1.49,.508,.071,.083,.025,eye);sph(root,side*.22,1.49,.53,.027,.06,.014,black);eyes.push({iris,side});sph(root,side*.22,1.66,.48,.15,.025,.035,hairShade);}
+ // eyes, brows, lashes, blush and mouth
+ const eyes=[],blushes=[];for(let side of [-1,1]){sph(root,side*.22,1.49,.46,.145,.105,.055,white);let iris=sph(root,side*.22,1.49,.508,.071,.083,.025,eye);let pupil=sph(root,side*.22,1.49,.53,.027,.06,.014,black);eyes.push({iris,pupil,side});sph(root,side*.22,1.66,.48,.15,.025,.035,hairShade);let lash=sph(root,side*.22,1.585,.493,.15,.018,.018,black);lash.rotation.z=side*-.08;let cheek=sph(root,side*.34,1.34,.445,.105,.045,.012,blush);cheek.visible=false;blushes.push(cheek);}
  const mouth=sph(root,0,1.27,.494,.07,.018,.014,mat(0x9c5559));
+ // ornate bodice and gold waist details
+ const bodice=sph(root,0,.28,.325,.29,.43,.045,mat(0xe7e0d4,.5));
+ const waist=new THREE.Mesh(new THREE.TorusGeometry(.34,.025,8,48),gold);waist.position.set(0,-.28,.05);root.add(waist);
+ // fine hair side strands
+ for(let side of [-1,1]){for(let j=0;j<3;j++){let strand=sph(root,side*(.48+j*.045),1.18-j*.13,.18,.045,.58,.045,j===0?hair:hairShade);strand.rotation.z=side*(.10+j*.045);}}
  // black feather wings, fan of tapered feathers
  const wings=[];for(let side of [-1,1]){let g=new THREE.Group();g.position.set(side*.42,.56,-.18);g.rotation.z=side*.08;root.add(g);sph(g,side*.18,.05,-.02,.24,.45,.12,wingMat);for(let i=0;i<7;i++){let f=cone(g,side*(.24+i*.055),-.05-i*.13,-.03,.115,.68,wingMat,0,side*(.45+i*.055));f.rotation.x=-.18; }wings.push(g);}
  // halo ornament / collar gold accents
@@ -223,16 +228,17 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();let reactionUntil=0,reaction='idle',lastTap=0;
  function resize(){const r=canvas.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
  new ResizeObserver(resize).observe(canvas);resize();
- function react(ev){const rect=canvas.getBoundingClientRect();pointer.x=((ev.clientX-rect.left)/rect.width)*2-1;pointer.y=-((ev.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(root.children,true);let msg='まあ、ケイ様♡';reaction='happy';if(hits.length){const y=hits[0].point.y;if(hits[0].point.x<-.48||hits[0].point.x>.48){msg='翼に触れてくださるのですね……ふふ♡';reaction='wing'}else if(y>1.15){msg='ん……頭を撫でてくださるのですか？♡';reaction='head'}else{msg='ケイ様、くすぐったいです……♡';reaction='cheek'}}
- reactionUntil=performance.now()+2200;const line=document.getElementById('albedoLine');if(line)line.textContent=msg;
+ function react(ev){const rect=canvas.getBoundingClientRect();pointer.x=((ev.clientX-rect.left)/rect.width)*2-1;pointer.y=-((ev.clientY-rect.top)/rect.height)*2+1;ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(root.children,true);let msg='まあ、ケイ様♡';reaction='happy';let px=pointer.x,py=pointer.y;if(hits.length){const p=hits[0].point;if(Math.abs(p.x)>.62&&p.y<1.45){msg='翼に触れてくださるのですね……ふふ♡';reaction='wing'}else if(p.y>1.48){msg='ん……頭を撫でてくださるのですか？♡';reaction='head'}else{msg='ケイ様、くすぐったいです……♡';reaction='cheek'}}else if(py>.25){msg='頭を撫でてくださるのですか？♡';reaction='head'}else{msg='そんなに見つめられると照れてしまいます……♡';reaction='cheek'}
+ reactionUntil=performance.now()+2600;const line=document.getElementById('albedoLine');if(line)line.textContent=msg;
  if(typeof speak==='function'&&voiceOn)speak(msg);
  }
  canvas.addEventListener('pointerdown',react);
  let start=performance.now();function animate(now){requestAnimationFrame(animate);let t=(now-start)/1000;root.position.y=-.35+Math.sin(t*1.7)*.035;root.rotation.y=Math.sin(t*.45)*.045;root.rotation.z=Math.sin(t*.8)*.012;
- const active=now<reactionUntil;root.rotation.y+=active&&reaction==='head'?.12:0;
- wings.forEach((w,i)=>{w.rotation.z=(i===0?-1:1)*(.04+Math.sin(t*1.3+i)*.035+(active&&reaction==='wing'?.17:0));});
- const blink=(Math.sin(t*1.35+1.2)>.985)?0.12:1;eyes.forEach(e=>e.iris.scale.y=.083*blink);
- mouth.scale.x=active&&reaction==='happy'?.11:.07;
+ const active=now<reactionUntil;root.rotation.y+=active&&reaction==='head'?.12:active&&reaction==='cheek'?-.08:0;root.rotation.x=active&&reaction==='wing'?-.035:Math.sin(t*.7)*.008;
+ wings.forEach((w,i)=>{w.rotation.z=(i===0?-1:1)*(.04+Math.sin(t*1.3+i)*.045+(active&&reaction==='wing'?.22:0));});
+ const blink=(Math.sin(t*1.35+1.2)>.985)?0.12:1;eyes.forEach(e=>{e.iris.scale.y=.083*blink;e.pupil.position.x=e.side*.22+Math.sin(t*.55)*.012;});
+ blushes.forEach(b=>b.visible=active&&(reaction==='cheek'||reaction==='head'));
+ mouth.scale.x=active?.09:.07;mouth.scale.y=active&&Math.sin(t*18)>.2?.035:.018;
  renderer.render(scene,camera);
  }requestAnimationFrame(animate);
 })();
