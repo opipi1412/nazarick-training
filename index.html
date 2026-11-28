@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="NAZARICK TRAINING - ケイ様のためのトレーニング記録アプリ">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg?v=11" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.png?v=11">
+<link rel="icon" href="icon.svg?v=13" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=13">
 <title>NAZARICK TRAINING</title>
 <style>
 :root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#c8a85a;--gold2:#f0d58a;--text:#f5f0e5;--muted:#a9a18f;--line:#393124;--red:#a33b37}
@@ -17,7 +17,7 @@ header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--li
 .brand{font-family:Georgia,serif;letter-spacing:.16em;color:var(--gold2);font-size:19px}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
 main{width:100%;max-width:720px;margin:auto;padding:clamp(10px,3.8vw,16px)}
 .hero{min-width:0;position:relative;overflow:hidden;border:1px solid #9b7837;border-radius:16px;padding:10px;background:linear-gradient(110deg,#21180f,#101010 72%);display:grid;grid-template-columns:minmax(0,50%) minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 10px 35px #0008}.hero:before,.hero:after{content:'✧';position:absolute;color:var(--gold);font-size:20px;left:50%;transform:translateX(-50%)}.hero:before{top:2px}.hero:after{bottom:0}
-.portrait{width:100%;height:310px;border:1px solid var(--gold);border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#342a25,#09090d 75%);position:relative;touch-action:pan-y}.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%;border:0;touch-action:pan-y;animation:albedoFloat 4.8s ease-in-out infinite;transform-origin:50% 60%}.portrait.is-head img{filter:brightness(1.08) saturate(1.08);transform:scale(1.035)}.portrait.is-cheek img{filter:brightness(1.08) sepia(.12) saturate(1.15);transform:scale(1.045) translateY(-2px)}.portrait.is-wing img{filter:contrast(1.08) brightness(.94)}.portrait.is-chest img{filter:brightness(1.12) saturate(1.18) sepia(.12)}.portrait.is-chest:before{content:"♡";position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);font-size:38px;color:#ff9db4;text-shadow:0 2px 12px #6b102b;animation:fluster .65s ease-in-out infinite alternate;pointer-events:none}.portrait.is-chest:after{content:"///";font-size:23px;right:12px;top:55%;color:#ffb4c4;text-shadow:0 1px 5px #6b102b}@keyframes fluster{from{opacity:.55;scale:.88}to{opacity:1;scale:1.12}}@keyframes albedoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.touch-hint{font-size:10px;text-align:center;color:#cdb77f;margin-top:5px}.portrait:after{content:"✧";position:absolute;right:9px;top:5px;color:#d6b76a;pointer-events:none}
+.portrait{width:100%;height:310px;border:1px solid var(--gold);border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#342a25,#09090d 75%);position:relative;touch-action:pan-y}.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%;border:0;touch-action:pan-y;animation:none;transform-origin:50% 60%}.portrait.is-head img{filter:brightness(1.08) saturate(1.08);transform:scale(1.035)}.portrait.is-cheek img{filter:brightness(1.08) sepia(.12) saturate(1.15);transform:scale(1.045) translateY(-2px)}.portrait.is-wing img{filter:contrast(1.08) brightness(.94)}.portrait.is-chest img{filter:brightness(1.12) saturate(1.18) sepia(.12)}.portrait.is-chest:before{content:"♡";position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);font-size:38px;color:#ff9db4;text-shadow:0 2px 12px #6b102b;pointer-events:none}.portrait.is-chest:after{content:"///";font-size:23px;right:12px;top:55%;color:#ffb4c4;text-shadow:0 1px 5px #6b102b}.touch-hint{font-size:10px;text-align:center;color:#cdb77f;margin-top:5px}.portrait:after{content:"✧";position:absolute;right:9px;top:5px;color:#d6b76a;pointer-events:none}
 .hero h1{font-family:Georgia,serif;color:var(--gold2);font-size:clamp(16px,4.5vw,20px);margin:0 0 8px}.hero p{margin:0;color:#e8dfcc;font-size:13px;line-height:1.7}
 h2{font-size:15px;color:var(--gold2);letter-spacing:.08em;margin:24px 2px 12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,button,.hero>div{min-width:0;overflow-wrap:anywhere}
@@ -42,7 +42,7 @@ canvas{width:100%;height:170px;background:#0d0d0d;border:1px solid var(--line);b
 .msg{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.albedo{background:#211b11;border:1px solid #65502b;color:#f3e5c2;margin-right:auto}
 .msg.user{background:#292929;border:1px solid #555;color:#fff;margin-left:auto}
-.msg small{display:block;color:#b9a77d;font-size:10px;margin-bottom:3px}
+.chat-albedo{display:block;width:100%;max-height:150px;object-fit:cover;object-position:center 22%;border-radius:9px;margin:0 0 8px;border:1px solid #806a3c}.msg small{display:block;color:#b9a77d;font-size:10px;margin-bottom:3px}
 .chat-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.chat-input button{padding:11px 10px}
 .chat-input textarea{width:100%;min-height:48px;max-height:120px;resize:vertical;background:#090909;border:1px solid #514630;color:var(--text);border-radius:9px;padding:12px;font:inherit;font-size:15px}
 .chat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -58,7 +58,7 @@ footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
 <header><div class="brand">NAZARICK TRAINING</div><div class="sub">TRAIN UNDER THE WATCH OF ALBEDO</div></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><div><div class="portrait" id="albedoStage"><img id="albedo2d" src="albedo-animated.gif?v=11" alt="アルベドのアニメ調2Dイラスト。タッチすると反応します" draggable="false"></div><div class="touch-hint">頭・頬・胸元・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
+<div class="hero"><div><div class="portrait" id="albedoStage"><img id="albedo2d" src="albedo-home.jpg?v=13" alt="アルベドのアニメ調2Dイラスト。タッチすると反応します" draggable="false"></div><div class="touch-hint">頭・頬・胸元・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
 <h2>STATUS</h2><div class="grid">
 <div class="card"><div class="metric" id="latestWeight">--</div><div class="label">体重 kg</div></div>
 <div class="card"><div class="metric" id="latestFat">--</div><div class="label">体脂肪率 %</div></div>
@@ -147,7 +147,7 @@ function saveChatHistory(){localStorage.setItem(CHAT_KEY,JSON.stringify(chatHist
 function drawChat(){
  const box=document.getElementById('chatMessages');if(!box)return;
  if(!chatHistory.length)chatHistory=[{role:'albedo',text:'お帰りなさいませ、ケイ様♡ 本日はどのようなお話をいたしましょう？筋トレのことでも、何気ない雑談でも、私にお聞かせくださいませ。',time:Date.now()}];
- box.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'albedo'}"><small>${m.role==='user'?'ケイ様':'アルベド'}</small>${esc(m.text)}</div>`).join('');
+ box.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'albedo'}">${m.role==='user'?'':`<img class="chat-albedo" src="albedo-home.jpg?v=13" alt="アルベド">`}<small>${m.role==='user'?'ケイ様':'アルベド'}</small>${esc(m.text)}</div>`).join('');
  box.scrollTop=box.scrollHeight;saveChatHistory();
 }
 function albedoReply(q){
@@ -170,9 +170,9 @@ function sendChat(){
 }
 function chatSpeak(text){
  if(!('speechSynthesis'in window)){alert('この端末では読み上げ機能を利用できません。');return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;u.pitch=1.12;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.86;u.pitch=1.02;
  const ja=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));
- if(ja.length)u.voice=ja.find(v=>/female|woman|kyoko|nanami/i.test(v.name))||ja[0];
+ if(ja.length)u.voice=ja.find(v=>/kyoko|nanami|female|woman/i.test(v.name))||ja[0];
  speechSynthesis.speak(u);
 }
 function testAlbedoVoice(){chatSpeak('お帰りなさいませ、ケイ様。今日もお会いできて光栄です。今宵は私と、ゆっくりお話しいたしましょう。')}
