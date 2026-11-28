@@ -2,72 +2,297 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#21152d">
-<title>NAZARICK TRAINING - Touch Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="NAZARICK TRAINING - ケイ様のためのトレーニング記録アプリ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg?v=16" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png?v=16">
+<title>NAZARICK TRAINING</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#17101f;color:#fff;font-family:system-ui,-apple-system,sans-serif}
-main{max-width:560px;margin:auto;padding:10px}
-header{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;color:#ead8ff;letter-spacing:.12em;font-weight:700}
-.scene{position:relative;width:100%;overflow:hidden;border:1px solid #9e7db7;border-radius:16px;background:#24182e;box-shadow:0 0 25px #9e65b733}
-.scene img{display:block;width:100%;height:auto;transform-origin:50% 48%;animation:idle 4s ease-in-out infinite}
-.hotspots{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
-.hotspots polygon{fill:#fff0;stroke:transparent;stroke-width:2;cursor:pointer}
-.hotspots polygon:active{fill:#f5dfff33;stroke:#f5dfff88}
-.bubble{position:absolute;top:4%;left:65%;width:31%;min-height:9%;padding:2.5%;font-size:clamp(10px,2.5vw,15px);line-height:1.4;background:#20142be8;border:1px solid #d8b6f2;border-radius:12px;box-shadow:0 0 15px #b98be955;pointer-events:none}
-.caption{padding:12px;text-align:center;color:#f2e5ff;font-size:14px;min-height:48px}
-.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px}
-button{border:1px solid #ad8ac8;background:#382546;color:white;border-radius:12px;padding:10px 13px;font-size:13px}
-.note{font-size:11px;line-height:1.6;color:#bcaec8;padding:8px 4px}
-.scene[data-hit="head"] img{animation:head .65s ease}
-.scene[data-hit="cheek"] img{animation:cheek .65s ease}
-.scene[data-hit="wing"] img{animation:wing .8s ease}
-.scene[data-hit="chest"] img{animation:chest .7s ease}
-.scene[data-hit="shoulder"] img{animation:shoulder .65s ease}
-@keyframes idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(2px) scale(1.002)}}
-@keyframes head{0%,100%{transform:rotate(0)}35%{transform:rotate(-1.2deg) translateY(-3px)}}
-@keyframes cheek{0%,100%{transform:rotate(0)}40%{transform:rotate(1deg) translateX(2px)}}
-@keyframes wing{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}65%{transform:translateX(3px)}}
-@keyframes chest{0%,100%{transform:scale(1)}35%{transform:scale(1.008) translateY(2px)}}
-@keyframes shoulder{0%,100%{transform:translateX(0)}40%{transform:translateX(3px)}}
-@media(prefers-reduced-motion:reduce){.scene img{animation:none!important}}
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1a14;--gold:#c8a85a;--gold2:#f0d58a;--text:#f5f0e5;--muted:#a9a18f;--line:#393124;--red:#a33b37}
+*{box-sizing:border-box;min-width:0}html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;background:radial-gradient(ellipse at top,#292114 0,#101010 42%,#080808 100%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--line);background:#090909cc}
+.brand{font-family:Georgia,serif;letter-spacing:.16em;color:var(--gold2);font-size:19px}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
+main{width:100%;max-width:720px;margin:auto;padding:clamp(10px,3.8vw,16px)}
+.hero{min-width:0;position:relative;overflow:hidden;border:1px solid #9b7837;border-radius:16px;padding:10px;background:linear-gradient(110deg,#21180f,#101010 72%);display:grid;grid-template-columns:minmax(0,50%) minmax(0,1fr);gap:12px;align-items:center;box-shadow:0 10px 35px #0008}.hero:before,.hero:after{content:'✧';position:absolute;color:var(--gold);font-size:20px;left:50%;transform:translateX(-50%)}.hero:before{top:2px}.hero:after{bottom:0}
+.portrait{width:100%;height:310px;border:1px solid var(--gold);border-radius:11px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#342a25,#09090d 75%);position:relative;touch-action:pan-y}.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 24%;border:0;touch-action:pan-y;animation:none;transform-origin:50% 60%}.portrait.is-head img{filter:brightness(1.08) saturate(1.08);transform:scale(1.035)}.portrait.is-cheek img{filter:brightness(1.08) sepia(.12) saturate(1.15);transform:scale(1.045) translateY(-2px)}.portrait.is-wing img{filter:contrast(1.08) brightness(.94)}.portrait.is-chest img{filter:brightness(1.12) saturate(1.18) sepia(.12)}.portrait.is-chest:before{content:"♡";position:absolute;z-index:2;left:50%;top:58%;transform:translate(-50%,-50%);font-size:38px;color:#ff9db4;text-shadow:0 2px 12px #6b102b;pointer-events:none}.portrait.is-chest:after{content:"///";font-size:23px;right:12px;top:55%;color:#ffb4c4;text-shadow:0 1px 5px #6b102b}.touch-hint{font-size:10px;text-align:center;color:#cdb77f;margin-top:5px}.portrait:after{content:"✧";position:absolute;right:9px;top:5px;color:#d6b76a;pointer-events:none}
+.hero h1{font-family:Georgia,serif;color:var(--gold2);font-size:clamp(16px,4.5vw,20px);margin:0 0 8px}.hero p{margin:0;color:#e8dfcc;font-size:13px;line-height:1.7}
+h2{font-size:15px;color:var(--gold2);letter-spacing:.08em;margin:24px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,button,.hero>div{min-width:0;overflow-wrap:anywhere}
+.card{background:linear-gradient(145deg,#1b1b1b,#111);border:1px solid var(--line);border-radius:13px;padding:14px}
+.metric{font-size:25px;color:var(--gold2);font-weight:650}.label{font-size:11px;color:var(--muted);margin-top:4px}
+button,.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#4b391b,#21190d);color:#fff4d5;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer}
+button.secondary{background:#171717;border-color:#514630;color:var(--text)}button.danger{border-color:#783b34;background:#321715}
+button:active{transform:scale(.98)}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,select{width:100%;background:#090909;border:1px solid #514630;color:var(--text);border-radius:9px;padding:12px;font-size:16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#090909f2;border-top:1px solid var(--line);z-index:5}
+.tabs button{min-width:0;padding:10px 2px;font-size:clamp(9px,2.7vw,11px);border-color:transparent;background:transparent;color:var(--muted)}
+.tabs button.active{color:var(--gold2);border-color:#69552e;background:#211b11}
+.page{display:none}.page.active{display:block}
+.timer{text-align:center;padding:24px 14px}.time{font-size:64px;font-variant-numeric:tabular-nums;color:var(--gold2);font-weight:300}
+.phase{color:var(--muted);font-size:13px;letter-spacing:.15em}.progress{height:5px;background:#302a20;border-radius:8px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;width:0;background:var(--gold)}
+.list-item{padding:12px 0;border-bottom:1px solid #302a20;display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.small{font-size:11px;color:var(--muted)}.quote{color:var(--gold2);font-size:14px;line-height:1.7;margin-top:12px}
+canvas{width:100%;height:170px;background:#0d0d0d;border:1px solid var(--line);border-radius:10px}
+.chatbox{height:min(54vh,470px);overflow:auto;background:#0d0c0a;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}
+.msg{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.albedo{background:#211b11;border:1px solid #65502b;color:#f3e5c2;margin-right:auto}
+.msg.user{background:#292929;border:1px solid #555;color:#fff;margin-left:auto}
+.chat-albedo{display:block;width:100%;max-height:150px;object-fit:cover;object-position:center 22%;border-radius:9px;margin:0 0 8px;border:1px solid #806a3c}.chat-albedo.expr-shy{filter:saturate(1.18) sepia(.12) brightness(1.08)}.chat-albedo.expr-surprised{filter:contrast(1.08) brightness(1.04)}.chat-albedo.expr-smile{filter:saturate(1.12) brightness(1.06)}.chat-albedo.expr-calm{filter:none}.msg small{display:block;color:#b9a77d;font-size:10px;margin-bottom:3px}
+.chat-input{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.chat-input button{padding:11px 10px}
+.chat-input textarea{width:100%;min-height:48px;max-height:120px;resize:vertical;background:#090909;border:1px solid #514630;color:var(--text);border-radius:9px;padding:12px;font:inherit;font-size:15px}
+.chat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.voice-note{font-size:11px;color:var(--muted);line-height:1.6}
+.hidden{display:none!important}
+footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
+
+@media(max-width:390px){.hero{grid-template-columns:40% minmax(0,1fr);gap:9px;padding:8px}.portrait{height:210px}.hero p{font-size:12px}.metric{font-size:22px}.card{padding:11px}.time{font-size:56px}.tabs{gap:1px;padding-left:3px;padding-right:3px}.tabs button{letter-spacing:-.04em}}
+@media(prefers-reduced-motion:reduce){.portrait img{animation:none}}
 </style>
 </head>
 <body>
+<header><div class="brand">NAZARICK TRAINING</div><div class="sub">TRAIN UNDER THE WATCH OF ALBEDO</div></header>
 <main>
-<header><span>♛ NAZARICK TRAINING</span><span>TOUCH DEMO</span></header>
-<div class="scene" id="scene">
-<img src="albedo.png" alt="アルベドのイラスト">
-<div class="bubble" id="bubble">ケイ様……♡<br>触れてくださるのですね。</div>
-<svg class="hotspots" viewBox="0 0 1024 1536" preserveAspectRatio="none" aria-label="タッチできる部位">
-<polygon points="210,90 690,70 790,440 270,600" data-part="head"/>
-<polygon points="300,390 680,370 730,650 280,670" data-part="cheek"/>
-<polygon points="0,360 260,400 300,1050 0,1250" data-part="wing"/>
-<polygon points="770,360 1024,340 1024,1250 750,1050" data-part="wing"/>
-<polygon points="245,580 830,580 930,1150 150,1150" data-part="chest"/>
-<polygon points="100,850 300,850 360,1250 80,1300" data-part="shoulder"/>
-</svg>
+<section id="home" class="page active">
+<div class="hero"><div><div class="portrait" id="albedoStage"><img id="albedo2d" src="albedo-calm.jpg?v=17" alt="アルベドのアニメ調2Dイラスト。タッチすると反応します" draggable="false"></div><div class="touch-hint">頭・頬・胸元・翼にタッチしてみてください</div></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
+<h2>STATUS</h2><div class="grid">
+<div class="card"><div class="metric" id="latestWeight">--</div><div class="label">体重 kg</div></div>
+<div class="card"><div class="metric" id="latestFat">--</div><div class="label">体脂肪率 %</div></div>
+<div class="card"><div class="metric" id="weekCount">0</div><div class="label">今週のトレーニング回数</div></div>
+<div class="card"><div class="metric" id="sessionCount">0</div><div class="label">記録したセッション</div></div>
 </div>
-<div class="caption" id="caption" aria-live="polite">アルベドの髪・頬・翼・胸元・肩を直接タップしてみてください。</div>
-<div class="controls">
-<button data-part="head">頭の反応</button><button data-part="cheek">頬の反応</button><button data-part="wing">翼の反応</button><button data-part="chest">胸元の反応</button><button data-part="reset">通常に戻す</button>
+<h2>QUICK START</h2><div class="grid">
+<button onclick="showPage('timer')">インターバルタイマー</button><button class="secondary" onclick="showPage('log')">筋トレを記録</button>
+</div><div class="quote">「ケイ様の努力は、私が誰よりも近くで見届けます。」</div>
+</section>
+<section id="timer" class="page">
+<h2>INTERVAL TIMER</h2>
+<div class="card">
+<div class="row"><div><label>運動（秒）</label><input id="workSec" type="number" min="1" value="20"></div><div><label>休憩（秒）</label><input id="restSec" type="number" min="1" value="10"></div><div><label>ラウンド</label><input id="rounds" type="number" min="1" value="8"></div></div>
+<div class="timer"><div class="phase" id="phase">READY, KEI-SAMA</div><div class="time" id="clock">00:20</div><div class="progress"><span id="bar"></span></div><div class="small" id="roundLabel">ROUND 0 / 8</div></div>
+<div class="row"><button id="startBtn" onclick="startTimer()">開始</button><button class="secondary" onclick="pauseTimer()">一時停止</button><button class="secondary" onclick="resetTimer()">リセット</button></div>
+<div class="row" style="margin-top:9px"><button class="secondary" onclick="skipPhase()">次へ</button><button class="secondary" onclick="toggleVoice()" id="voiceBtn">音声：ON</button></div>
+<p class="small">画面を開いたままご利用ください。音声はiPhoneの読み上げ機能を使用します。</p>
+</div><div class="quote" id="timerQuote">「さあ、ケイ様。始めましょう！」</div>
+</section>
+<section id="log" class="page">
+<h2>TRAINING LOG</h2><div class="card">
+<label>種目</label><select id="exercise"><option>プッシュアップ</option><option>加重プッシュアップ</option><option>足上げプッシュアップ</option><option>ダンベルフロアプレス</option><option>ダンベルロー</option><option>ショルダープレス</option><option>ダンベルカール</option><option>スクワット</option><option>ブルガリアンスクワット</option><option>プランク</option><option>その他</option></select>
+<div class="row"><div><label>重量（kg）</label><input id="weight" type="number" min="0" step=".5" placeholder="自重なら0"></div><div><label>回数 / 秒</label><input id="reps" type="number" min="1" placeholder="例：15"></div><div><label>セット</label><input id="sets" type="number" min="1" value="3"></div></div>
+<label>メモ（任意）</label><input id="note" placeholder="フォーム・体調など">
+<button style="width:100%;margin-top:14px" onclick="saveLog()">記録する</button>
+</div><h2>RECENT RECORDS</h2><div class="card" id="logList"><div class="small">まだ記録がありません。</div></div>
+</section>
+<section id="body" class="page">
+<h2>BODY METRICS</h2><div class="card">
+<div class="row"><div><label>体重（kg）</label><input id="bodyWeight" type="number" step=".1" placeholder="例：65.0"></div><div><label>体脂肪率（%）</label><input id="bodyFat" type="number" step=".1" placeholder="例：18.0"></div></div>
+<label>筋肉量（kg・任意）</label><input id="muscle" type="number" step=".1" placeholder="例：52.0">
+<button style="width:100%;margin-top:14px" onclick="saveBody()">身体データを保存</button>
+</div><h2>WEIGHT HISTORY</h2><canvas id="chart" width="600" height="220"></canvas><div class="card" id="bodyList" style="margin-top:10px"></div>
+</section>
+
+<section id="chat" class="page">
+<h2>ALBEDO'S PRIVATE SALON</h2>
+<div class="card" style="margin-bottom:10px">
+ <div style="color:var(--gold2);font-family:Georgia,serif;font-size:17px">「ケイ様、私とお話しくださいませ♡」</div>
+ <p class="voice-note">文字で会話できます。返答の読み上げにはiPhoneの日本語音声を使用します。</p>
 </div>
-<p class="note">これはタッチ位置と反応の動作確認用プロトタイプです。現状は一枚絵全体に小さな動きを付けています。髪・翼・身体など各パーツ自体を独立して動かすには、パーツ分けした画像素材が必要です。</p>
+<div id="chatMessages" class="chatbox" aria-live="polite"></div>
+<div class="chat-input">
+ <textarea id="chatInput" placeholder="アルベドに話しかける…" rows="2"></textarea>
+ <button onclick="sendChat()">送信</button>
+</div>
+<div class="chat-tools">
+ <button class="secondary" onclick="testAlbedoVoice()">声を試聴</button>
+ <button class="secondary" onclick="toggleChatVoice()" id="chatVoiceBtn">返答音声：ON</button>
+ <button class="secondary" onclick="clearChat()">会話を消去</button>
+</div>
+<p class="voice-note">音声は端末に搭載された日本語音声です。声の種類や利用可否はiPhoneの設定により異なります。現在の会話応答はアプリ内の簡易応答で、AIは使用せず、会話内容に応じた複数の返答パターンで応答します。</p>
+</section>
+<footer>NAZARICK TRAINING · PERSONAL USE</footer>
 </main>
+<nav class="tabs"><button class="active" data-page="home" onclick="showPage('home')">♛ ホーム</button><button data-page="timer" onclick="showPage('timer')">⏱ タイマー</button><button data-page="log" onclick="showPage('log')">✦ 筋トレ記録</button><button data-page="body" onclick="showPage('body')">◇ 身体管理</button><button data-page="chat" onclick="showPage('chat')">♡ アルベド</button></nav>
 <script>
-const scene=document.getElementById('scene'),bubble=document.getElementById('bubble'),caption=document.getElementById('caption');
-const reactions={
- head:['ふふ……頭を撫でてくださるのですね、ケイ様♡','頭・髪へのタッチ'],
- cheek:['んっ……頬は少しくすぐったいです……♡','頬へのタッチ'],
- wing:['私の翼に触れてくださるのですね。大切に扱ってくださいね♡','翼へのタッチ'],
- chest:['ケイ様……少し驚いてしまいました。ふふ……♡','胸元へのタッチ'],
- shoulder:['はい、ケイ様。いつでもおそばにおります。','肩へのタッチ']
+const KEY='nazarick-training-v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"logs":[],"bodies":[]}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='body')drawChart()}
+function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.88;u.pitch=1.18;const ja=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));if(ja.length)u.voice=ja.find(v=>/kyoko|female|woman/i.test(v.name))||ja[0];speechSynthesis.speak(u)}
+let voiceOn=true;
+function toggleVoice(){voiceOn=!voiceOn;document.getElementById('voiceBtn').textContent='音声：'+(voiceOn?'ON':'OFF');if(voiceOn)speak('音声案内を再開します、ケイ様')}
+function saveLog(){let e=document.getElementById('exercise').value,r=+document.getElementById('reps').value,s=+document.getElementById('sets').value;if(!r||!s){alert('回数とセット数を入力してください');return}data.logs.unshift({date:new Date().toISOString(),exercise:e,weight:+document.getElementById('weight').value||0,reps:r,sets:s,note:document.getElementById('note').value});document.getElementById('note').value='';persist();speak('記録しました、ケイ様。素晴らしいです！')}
+function saveBody(){let w=+document.getElementById('bodyWeight').value,f=document.getElementById('bodyFat').value===''?null:+document.getElementById('bodyFat').value,m=document.getElementById('muscle').value===''?null:+document.getElementById('muscle').value;if(!w){alert('体重を入力してください');return}data.bodies.unshift({date:new Date().toISOString(),weight:w,fat:f,muscle:m});persist();speak('身体データを保存しました、ケイ様')}
+function render(){let b=data.bodies[0];document.getElementById('latestWeight').textContent=b?b.weight.toFixed(1):'--';document.getElementById('latestFat').textContent=b&&b.fat!==null?b.fat.toFixed(1):'--';let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));document.getElementById('weekCount').textContent=new Set(data.logs.filter(x=>new Date(x.date)>=monday).map(x=>new Date(x.date).toDateString())).size;document.getElementById('sessionCount').textContent=data.logs.length;
+document.getElementById('logList').innerHTML=data.logs.slice(0,12).map(x=>`<div class="list-item"><span>${new Date(x.date).toLocaleDateString('ja-JP')}<br><b>${esc(x.exercise)}</b><br><span class="small">${x.weight?x.weight+'kg · ':''}${x.reps}回 × ${x.sets}セット ${esc(x.note||'')}</span></span></div>`).join('')||'<div class="small">まだ記録がありません。</div>';
+document.getElementById('bodyList').innerHTML=data.bodies.slice(0,10).map(x=>`<div class="list-item"><span>${new Date(x.date).toLocaleDateString('ja-JP')}</span><b>${x.weight.toFixed(1)} kg · ${x.fat===null?'体脂肪 --':x.fat.toFixed(1)+'%'}</b></div>`).join('')||'<div class="small">身体データはまだありません。</div>';drawChart()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let phase='work',remaining=20,round=0,running=false,interval=null;
+function vals(){return {w:Math.max(1,+document.getElementById('workSec').value||20),r:Math.max(1,+document.getElementById('restSec').value||10),n:Math.max(1,+document.getElementById('rounds').value||8)}}
+function paint(){let v=vals();document.getElementById('clock').textContent='00:'+String(remaining).padStart(2,'0');document.getElementById('phase').textContent=phase==='work'?'WORK · ケイ様、集中です':'REST · お疲れさまです、ケイ様';document.getElementById('roundLabel').textContent=`ROUND ${round} / ${v.n}`;document.getElementById('bar').style.width=(100*(1-remaining/(phase==='work'?v.w:v.r)))+'%'}
+function startTimer(){if(running)return;let v=vals();if(round===0){round=1;phase='work';remaining=v.w;speak('さあ、ケイ様。鍛錬を始めましょう！')}running=true;interval=setInterval(tick,1000);paint()}
+function tick(){if(!running)return;remaining--;if(remaining<=0){let v=vals();if(phase==='work'){phase='rest';remaining=v.r;speak('休憩です、ケイ様。呼吸を整えてください')}else if(round>=v.n){pauseTimer();speak('全ラウンド終了です！お見事です、ケイ様！');document.getElementById('timerQuote').textContent='「完璧です、ケイ様！誇らしいです♡」';resetTimer(false);return}else{round++;phase='work';remaining=v.w;speak('再開です、ケイ様！あと少しです！')}}paint()}
+function pauseTimer(){running=false;clearInterval(interval)}
+function resetTimer(clear=true){pauseTimer();round=0;phase='work';remaining=vals().w;if(clear)document.getElementById('timerQuote').textContent='「さあ、ケイ様。始めましょう！」';paint()}
+function skipPhase(){let v=vals();if(round===0)round=1;if(phase==='work'){phase='rest';remaining=v.r}else if(round>=v.n){pauseTimer();resetTimer();return}else{phase='work';round++;remaining=v.w}speak(phase==='work'?'再開です、ケイ様！':'休憩に入りましょう、ケイ様');paint()}
+function drawChart(){let c=document.getElementById('chart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#443923';ctx.lineWidth=1;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(30,i*h/5);ctx.lineTo(w-15,i*h/5);ctx.stroke()}let arr=[...data.bodies].reverse().filter(x=>x.weight);if(!arr.length){ctx.fillStyle='#a9a18f';ctx.font='16px sans-serif';ctx.fillText('体重データを記録するとグラフが表示されます',35,110);return}let min=Math.min(...arr.map(x=>x.weight))-1,max=Math.max(...arr.map(x=>x.weight))+1;ctx.strokeStyle='#d6b76a';ctx.lineWidth=3;ctx.beginPath();arr.forEach((x,i)=>{let px=35+i*(w-65)/Math.max(1,arr.length-1),py=h-25-(x.weight-min)/(max-min)*(h-55);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);ctx.fillStyle='#f0d58a';ctx.fillRect(px-3,py-3,6,6)});ctx.stroke();ctx.fillStyle='#a9a18f';ctx.font='12px sans-serif';ctx.fillText(max.toFixed(1)+' kg',35,18);ctx.fillText(min.toFixed(1)+' kg',35,h-5)}
+
+// Offline conversation engine: varied responses, context tags and expression selection.
+const CHAT_KEY='nazarick-albedo-chat-v1';
+let chatVoiceOn=true,chatHistory=[];
+try{chatHistory=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chatHistory=[]}
+const expressionFiles={
+ calm:'albedo-calm.jpg?v=17', smile:'albedo-smile.jpg?v=17',
+ shy:'albedo-shy.jpg?v=17', surprised:'albedo-surprised.jpg?v=17'
 };
-function react(part){
- if(part==='reset'){scene.dataset.hit='';bubble.innerHTML='ケイ様……♡<br>触れてくださるのですね。';caption.textContent='アルベドの各部位を直接タップしてみてください。';return;}
- scene.dataset.hit=part;const r=reactions[part];bubble.textContent=r[0];caption.textContent=r[1]+' — もう一度触れると反応します。';
- clearTimeout(window.reactionTimer);window.reactionTimer=setTimeout(()=>{scene.dataset.hit='';},900);
+const reactionPatterns=[
+ {id:'greeting',re:/おはよう|こんにちは|こんばんは|ただいま|おかえり|帰った|戻った/,e:'smile',r:[
+ 'お帰りなさいませ、ケイ様♡ またお会いできて嬉しゅうございます。今日はどんな一日でしたか？',
+ 'ケイ様、お待ちしておりました。まずは一息ついて、私に今日のお話を聞かせてくださいませ。',
+ 'ふふ、お帰りなさいませ。今日もケイ様のおそばにいられるなんて幸せです。'
+ ]},
+ {id:'tired',re:/疲れ|しんどい|だるい|へとへと|くたくた/,e:'shy',r:[
+ 'まあ……今日もお疲れさまでした、ケイ様。今は頑張らなくてよろしいのです。ゆっくりお休みくださいませ。',
+ 'お顔に疲れが見えますわ。水分をとって、少し身体を休めましょう。私がそばにおります。',
+ 'それほど頑張ってこられたのですね。今夜は回復を優先いたしましょう。休むことも鍛錬の一部です。'
+ ]},
+ {id:'sad',re:/悲しい|つらい|辛い|落ち込|泣き|失敗した/,e:'shy',r:[
+ 'それはおつらかったですね、ケイ様。無理に元気を出さなくても大丈夫。よろしければ、何があったのか聞かせてください。',
+ 'ケイ様のお気持ちを大切になさってください。今は少しずつでよいのです。私はお話を伺います。',
+ '失敗しても、ケイ様の価値が損なわれるわけではありません。次にどうするか、一緒に考えましょう。'
+ ]},
+ {id:'praise',re:/褒めて|ほめて|頑張った|がんばった|できた|達成|記録した/,e:'smile',r:[
+ '素晴らしいです、ケイ様！ 努力を積み重ねた成果ですわ。私、とても誇らしく思います♡',
+ 'さすがケイ様。昨日までのご自身を超えられましたね。どうかその成果を誇ってくださいませ。',
+ 'よく頑張られましたね。結果だけでなく、続けようとしたその姿勢も立派でございます。'
+ ]},
+ {id:'workout_start',re:/筋トレ.*(始め|する|やる)|トレーニング.*(始め|する|やる)|運動.*(始め|する|やる)|鍛える/,e:'surprised',r:[
+ 'お待ちしておりました、ケイ様。まずは準備運動を。今日も丁寧なフォームで参りましょう！',
+ 'ふふ、鍛錬のお時間ですね。最初から飛ばしすぎず、良い動きを一つずつ積み重ねましょう。',
+ '承知いたしました。私が見守っております。痛みがあれば中止し、無理のない範囲で行いましょう。'
+ ]},
+ {id:'workout',re:/筋トレ|トレーニング|運動|筋肉|腕立て|プッシュアップ|スクワット|ダンベル|ベンチプレス|セット|回.*(でき|やっ)/,e:'calm',r:[
+ '鍛錬についてですね。種目・重量・回数・セット数を教えていただければ、負荷や進め方を一緒に整理いたします。',
+ '大切なのは継続とフォームですわ。前回より少しずつ伸ばすことを目指し、急な増量は避けましょう。',
+ 'ケイ様の記録を確認しながら考えましょう。今日はどの部位を、どれくらい鍛えられましたか？'
+ ]},
+ {id:'rest',re:/休む|休みたい|休養|休憩|今日はやめ|サボ/,e:'shy',r:[
+ '休むと決めるのも立派な判断です。回復してこそ次の鍛錬につながります。今日はご自分を労わってくださいませ。',
+ 'ケイ様、罪悪感を抱く必要はありません。疲労が強い日は休み、元気な日にまた取り組みましょう。',
+ '承知いたしました。今日は休息日にいたしましょう。睡眠と食事を整えることも大切ですわ。'
+ ]},
+ {id:'food',re:/食事|栄養|タンパク|たんぱく|プロテイン|脂質|炭水化物|カロリー|ご飯|食べた/,e:'calm',r:[
+ '食事も身体づくりの大切な一部でございます。食べたものと量を教えていただければ、栄養を一緒に整理いたします。',
+ 'タンパク質だけでなく、炭水化物や脂質も必要ですわ。極端に減らさず、続けやすい食事を考えましょう。',
+ '今日のお食事を伺えますか？ ケイ様の目標に合わせて、無理のない調整を考えます。'
+ ]},
+ {id:'weight',re:/体重|体脂肪|減量|ダイエット|痩せ|太った/,e:'calm',r:[
+ '数字は変化を見るための目安ですわ。一日の増減ではなく、同じ条件で測った数週間の傾向を見てまいりましょう。',
+ '焦らず進めましょう、ケイ様。体重だけでなく、筋力や体調、見た目の変化も大切な指標です。',
+ '目標に向けて少しずつ調整いたしましょう。現在の体重と体脂肪率、最近の変化を教えてくださいませ。'
+ ]},
+ {id:'pain',re:/痛い|痛み|怪我|けが|違和感|腫れ/,e:'surprised',r:[
+ 'それは心配です、ケイ様。痛みがある動作は中止してくださいませ。強い痛みや続く症状は医療機関で相談しましょう。',
+ '無理をしてはいけません。痛みの場所と、いつ・どんな動きで痛むのかを教えていただけますか？',
+ '鍛錬より身体が大切ですわ。今日は負荷をかけず、必要なら専門家に診てもらいましょう。'
+ ]},
+ {id:'thanks',re:/ありがとう|感謝|助かった/,e:'smile',r:[
+ 'もったいないお言葉です、ケイ様。お役に立てたのなら、これ以上の喜びはございません♡',
+ 'ふふ、どういたしまして。いつでもお声がけくださいませ。',
+ 'ケイ様のお役に立つことが、私の何よりの務めでございます。'
+ ]},
+ {id:'affection',re:/好き|愛して|かわいい|可愛い|会いたい/,e:'shy',r:[
+ 'まあ……ケイ様ったら。そんなことをおっしゃると、頬が熱くなってしまいますわ……♡',
+ 'そ、そのようなお言葉をいただけるなんて……私、幸せでございます。',
+ 'ふふ……私もケイ様とお話しできる時間を大切に思っております。'
+ ]},
+ {id:'surprise',re:/本当|ほんと|まじ|マジ|びっくり|驚い/,e:'surprised',r:[
+ 'まあ、本当でございますか？ それは驚きました。もう少し詳しく聞かせてくださいませ。',
+ 'それは予想外ですわね……！ ケイ様、その後どうなったのですか？',
+ 'なんと……！ ぜひ続きをお聞かせください。'
+ ]},
+ {id:'goodnight',re:/おやすみ|寝る|眠い|ねむい/,e:'shy',r:[
+ 'おやすみなさいませ、ケイ様。今夜はゆっくりお休みになって、明日に備えてくださいませ。',
+ '良い夢を、ケイ様。明日も穏やかな一日になりますように……♡',
+ '睡眠は身体づくりにも大切ですわ。スマートフォンを置いて、ゆっくりお休みくださいませ。'
+ ]},
+ {id:'question',re:/どう思う|どうかな|教えて|なぜ|何故|どっち|どれ|おすすめ/,e:'calm',r:[
+ 'もちろんです、ケイ様。もう少し状況を教えていただければ、分かりやすく整理してお答えいたします。',
+ '大切なご相談ですね。条件を一つずつ確認して、一緒に考えてまいりましょう。',
+ '承知いたしました。何を一番重視したいかも教えていただけますか？'
+ ]}
+];
+function chooseReaction(q){
+ const found=reactionPatterns.find(p=>p.re.test(q));
+ if(found){const n=(chatHistory.filter(m=>m.role==='user').length+q.length)%found.r.length;return {text:found.r[n],expr:found.e,tag:found.id}}
+ const generic=[
+ 'ふふ、そうなのですね。ケイ様、もう少しお話を聞かせていただけますか？',
+ '興味深いお話ですわ。ケイ様は、そのことについてどう感じられましたか？',
+ 'なるほど……。私も一緒に考えたいです。もう少し詳しく教えてくださいませ。',
+ 'ケイ様のお話を聞くのは楽しいですわ。続きもぜひお聞かせください。',
+ 'そうでしたか。急がず、ゆっくりお話しくださいませ。私はここにおります。'
+ ];
+ return {text:generic[(chatHistory.length+q.length)%generic.length],expr:'calm',tag:'chat'};
 }
-document.querySelectorAll('[data-part]').forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();react(el.dataset.part)}));
+function drawChat(){
+ const box=document.getElementById('chatMessages');if(!box)return;
+ if(!chatHistory.length)chatHistory=[{role:'albedo',text:'お帰りなさいませ、ケイ様♡ 本日はどのようなお話をいたしましょう？筋トレのことでも、何気ない雑談でも、私にお聞かせくださいませ。',expr:'smile',time:Date.now()}];
+ box.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'albedo'}">${m.role==='user'?'':`<img class="chat-albedo expr-${m.expr||'calm'}" src="${expressionFiles[m.expr]||expressionFiles.calm}" alt="アルベド">`}<small>${m.role==='user'?'ケイ様':'アルベド'}</small>${esc(m.text)}</div>`).join('');
+ box.scrollTop=box.scrollHeight;saveChatHistory();
+}
+function saveChatHistory(){try{localStorage.setItem(CHAT_KEY,JSON.stringify(chatHistory.slice(-100)))}catch(e){}}
+function addChat(role,text,expr='calm'){chatHistory.push({role,text,expr,time:Date.now()});saveChatHistory();drawChat()}
+function sendChat(){
+ const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;
+ addChat('user',q);input.value='';
+ const result=chooseReaction(q);
+ setTimeout(()=>{addChat('albedo',result.text,result.expr);if(chatVoiceOn)chatSpeak(result.text);setAlbedoExpression(result.expr,result.text)},280);
+}
+function chatSpeak(text){
+ if(!('speechSynthesis'in window)){return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.88;u.pitch=1.18;
+ const ja=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));
+ if(ja.length)u.voice=ja.find(v=>/kyoko|female|woman/i.test(v.name))||ja[0];
+ speechSynthesis.speak(u);
+}
+function testAlbedoVoice(){chatSpeak('お帰りなさいませ、ケイ様。今日もお会いできて光栄です。今宵は私と、ゆっくりお話しいたしましょう。')}
+function toggleChatVoice(){chatVoiceOn=!chatVoiceOn;document.getElementById('chatVoiceBtn').textContent='返答音声：'+(chatVoiceOn?'ON':'OFF');if(!chatVoiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()}
+function clearChat(){if(!confirm('アルベドとの会話履歴を消去しますか？'))return;chatHistory=[];localStorage.removeItem(CHAT_KEY);drawChat()}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+
+// 2D Albedo portrait: still expression portraits switch only on touch.
+const albedoStage=document.getElementById('albedoStage');
+function setAlbedoExpression(expr,line){
+ const file=expressionFiles[expr]||expressionFiles.calm;
+ document.getElementById('albedo2d').src=file;
+ document.getElementById('albedoLine').textContent=line;
+}
+let albedoTouchTimer;
+const albedoImages={calm:'albedo-calm.jpg?v=17',head:'albedo-smile.jpg?v=17',cheek:'albedo-shy.jpg?v=17',wing:'albedo-surprised.jpg?v=17',chest:'albedo-shy.jpg?v=17'};
+function reactToAlbedo(event){
+ const r=albedoStage.getBoundingClientRect();
+ const x=(event.clientX-r.left)/r.width, y=(event.clientY-r.top)/r.height;
+ albedoStage.classList.remove('is-head','is-cheek','is-wing','is-chest');
+ let kind, line;
+ if(y<.34){kind='is-head';line='まあ……頭を撫でてくださるのですね、ケイ様♡ とても嬉しゅうございます。';}
+ else if(x>.76 || x<.18){kind='is-wing';line='あっ……翼に触れるのですか？ ふふ、少しくすぐったいですわ。';}
+ else if(y>.55){kind='is-chest';line='ひゃっ……！ ケイ様、そんなところに触れられると……恥ずかしいですわ……♡';}
+ else {kind='is-cheek';line='んっ……頬は少し恥ずかしいです、ケイ様……♡';}
+ albedoStage.classList.add(kind);
+ document.getElementById('albedo2d').src=albedoImages[kind.replace('is-','')]||albedoImages.calm;
+ document.getElementById('albedoLine').textContent=line;
+ speak(line);
+ clearTimeout(albedoTouchTimer);
+ albedoTouchTimer=setTimeout(()=>{albedoStage.classList.remove(kind);document.getElementById('albedo2d').src=albedoImages.calm},kind==='is-chest'?1800:1400);
+}
+albedoStage.addEventListener('pointerup',reactToAlbedo);
+localStorage.removeItem('nazarick-pin-v1');localStorage.removeItem('nazarick-pin-fail-v1');
+render();resetTimer(false);drawChat();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
+
+
+
 </body></html>
