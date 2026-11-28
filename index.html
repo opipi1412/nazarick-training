@@ -14,8 +14,8 @@
 header{padding:22px 18px 14px;text-align:center;border-bottom:1px solid var(--line);background:#090909cc}
 .brand{font-family:Georgia,serif;letter-spacing:.16em;color:var(--gold2);font-size:19px}.sub{font-size:10px;letter-spacing:.2em;color:var(--muted);margin-top:5px}
 main{max-width:720px;margin:auto;padding:16px}
-.hero{border:1px solid #6b552c;border-radius:16px;padding:18px;background:linear-gradient(135deg,#211b11,#111 70%);display:grid;grid-template-columns:94px 1fr;gap:15px;align-items:center;box-shadow:0 10px 35px #0008}
-.portrait{width:94px;height:112px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(145deg,#302517,#090909);display:grid;place-items:center;color:var(--gold2);font-size:42px}
+.hero{position:relative;overflow:hidden;border:1px solid #9b7837;border-radius:16px;padding:10px;background:linear-gradient(110deg,#21180f,#101010 72%);display:grid;grid-template-columns:43% 1fr;gap:12px;align-items:center;box-shadow:0 10px 35px #0008}.hero:before,.hero:after{content:'✧';position:absolute;color:var(--gold);font-size:20px;left:50%;transform:translateX(-50%)}.hero:before{top:2px}.hero:after{bottom:0}
+.portrait{width:100%;height:220px;border:1px solid var(--gold);border-radius:11px;overflow:hidden;background:#100d12}.portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%}
 .hero h1{font-family:Georgia,serif;color:var(--gold2);font-size:20px;margin:0 0 8px}.hero p{margin:0;color:#e8dfcc;font-size:13px;line-height:1.7}
 h2{font-size:15px;color:var(--gold2);letter-spacing:.08em;margin:24px 2px 12px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -27,7 +27,7 @@ button:active{transform:scale(.98)}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
 label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
 input,select{width:100%;background:#090909;border:1px solid #514630;color:var(--text);border-radius:9px;padding:12px;font-size:16px}
-.tabs{position:fixed;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:#090909f2;border-top:1px solid var(--line);z-index:5}
+.tabs{position:fixed;bottom:0;left:0;right:0;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#090909f2;border-top:1px solid var(--line);z-index:5}
 .tabs button{padding:10px 3px;font-size:11px;border-color:transparent;background:transparent;color:var(--muted)}
 .tabs button.active{color:var(--gold2);border-color:#69552e;background:#211b11}
 .page{display:none}.page.active{display:block}
@@ -36,6 +36,15 @@ input,select{width:100%;background:#090909;border:1px solid #514630;color:var(--
 .list-item{padding:12px 0;border-bottom:1px solid #302a20;display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .small{font-size:11px;color:var(--muted)}.quote{color:var(--gold2);font-size:14px;line-height:1.7;margin-top:12px}
 canvas{width:100%;height:170px;background:#0d0d0d;border:1px solid var(--line);border-radius:10px}
+.chatbox{height:min(54vh,470px);overflow:auto;background:#0d0c0a;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:10px}
+.msg{max-width:88%;padding:10px 12px;border-radius:13px;margin:8px 0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.albedo{background:#211b11;border:1px solid #65502b;color:#f3e5c2;margin-right:auto}
+.msg.user{background:#292929;border:1px solid #555;color:#fff;margin-left:auto}
+.msg small{display:block;color:#b9a77d;font-size:10px;margin-bottom:3px}
+.chat-input{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.chat-input textarea{width:100%;min-height:48px;max-height:120px;resize:vertical;background:#090909;border:1px solid #514630;color:var(--text);border-radius:9px;padding:12px;font:inherit;font-size:15px}
+.chat-tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.voice-note{font-size:11px;color:var(--muted);line-height:1.6}
 .hidden{display:none!important}
 footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
 
@@ -60,7 +69,7 @@ footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
 </div>
 <main>
 <section id="home" class="page active">
-<div class="hero"><div class="portrait" aria-label="アルベドのイメージ">♛</div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
+<div class="hero"><div class="portrait"><img src="albedo-home.jpg" alt="アルベドのホーム画面イラスト"></div><div><h1>お帰りなさいませ、ケイ様♡</h1><p id="albedoLine">本日も鍛錬のお時間です。私がそばで見守っております。</p></div></div>
 <h2>STATUS</h2><div class="grid">
 <div class="card"><div class="metric" id="latestWeight">--</div><div class="label">体重 kg</div></div>
 <div class="card"><div class="metric" id="latestFat">--</div><div class="label">体脂肪率 %</div></div>
@@ -101,9 +110,28 @@ footer{text-align:center;color:#766e60;font-size:10px;padding:22px}
 <button style="width:100%;margin-top:14px" onclick="saveBody()">身体データを保存</button>
 </div><h2>WEIGHT HISTORY</h2><canvas id="chart" width="600" height="220"></canvas><div class="card" id="bodyList" style="margin-top:10px"></div>
 </section>
+
+<section id="chat" class="page">
+<h2>ALBEDO'S PRIVATE SALON</h2>
+<div class="card" style="margin-bottom:10px">
+ <div style="color:var(--gold2);font-family:Georgia,serif;font-size:17px">「ケイ様、私とお話しくださいませ♡」</div>
+ <p class="voice-note">文字で会話できます。返答の読み上げにはiPhoneの日本語音声を使用します。</p>
+</div>
+<div id="chatMessages" class="chatbox" aria-live="polite"></div>
+<div class="chat-input">
+ <textarea id="chatInput" placeholder="アルベドに話しかける…" rows="2"></textarea>
+ <button onclick="sendChat()">送信</button>
+</div>
+<div class="chat-tools">
+ <button class="secondary" onclick="testAlbedoVoice()">声を試聴</button>
+ <button class="secondary" onclick="toggleChatVoice()" id="chatVoiceBtn">返答音声：ON</button>
+ <button class="secondary" onclick="clearChat()">会話を消去</button>
+</div>
+<p class="voice-note">音声は端末に搭載された日本語音声です。声の種類や利用可否はiPhoneの設定により異なります。現在の会話応答はアプリ内の簡易応答で、AIによる自由会話にはまだ接続していません。</p>
+</section>
 <footer>NAZARICK TRAINING · PERSONAL USE</footer>
 </main>
-<nav class="tabs"><button class="active" data-page="home" onclick="showPage('home')">♛ ホーム</button><button data-page="timer" onclick="showPage('timer')">⏱ タイマー</button><button data-page="log" onclick="showPage('log')">✦ 筋トレ記録</button><button data-page="body" onclick="showPage('body')">◇ 身体管理</button></nav>
+<nav class="tabs"><button class="active" data-page="home" onclick="showPage('home')">♛ ホーム</button><button data-page="timer" onclick="showPage('timer')">⏱ タイマー</button><button data-page="log" onclick="showPage('log')">✦ 筋トレ記録</button><button data-page="body" onclick="showPage('body')">◇ 身体管理</button><button data-page="chat" onclick="showPage('chat')">♡ アルベド</button></nav>
 <script>
 const KEY='nazarick-training-v1';let data=JSON.parse(localStorage.getItem(KEY)||'{"logs":[],"bodies":[]}');
 function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
@@ -178,7 +206,49 @@ function changePin(){
  document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')handlePin()});
 })();
 
-render();resetTimer(false);
+
+// Local prototype chat with saved history and iOS speech synthesis; no generative AI connection yet.
+const CHAT_KEY='nazarick-albedo-chat-v1';
+let chatVoiceOn=true,chatHistory=[];
+try{chatHistory=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]')}catch(e){chatHistory=[]}
+function saveChatHistory(){localStorage.setItem(CHAT_KEY,JSON.stringify(chatHistory.slice(-100)))}
+function drawChat(){
+ const box=document.getElementById('chatMessages');if(!box)return;
+ if(!chatHistory.length)chatHistory=[{role:'albedo',text:'お帰りなさいませ、ケイ様♡ 本日はどのようなお話をいたしましょう？筋トレのことでも、何気ない雑談でも、私にお聞かせくださいませ。',time:Date.now()}];
+ box.innerHTML=chatHistory.map(m=>`<div class="msg ${m.role==='user'?'user':'albedo'}"><small>${m.role==='user'?'ケイ様':'アルベド'}</small>${esc(m.text)}</div>`).join('');
+ box.scrollTop=box.scrollHeight;saveChatHistory();
+}
+function albedoReply(q){
+ const t=q.toLowerCase();
+ if(/筋トレ|トレーニング|運動|筋肉|腕立て|スクワット|ダンベル/.test(t))return '素晴らしいご相談です、ケイ様。大切なのは、無理を重ねることではなく、良いフォームで少しずつ積み重ねることです。今日の疲労や痛みも考慮して、丁寧に鍛錬いたしましょう♡';
+ if(/食事|栄養|タンパク|たんぱく|プロテイン|脂質|炭水化物/.test(t))return '食事も鍛錬の大切な一部でございますね。タンパク質を確保しつつ、炭水化物も運動のための大切な燃料として考えましょう。具体的なお食事を教えていただければ、一緒に整理いたします。';
+ if(/体重|体脂肪|減量|ダイエット/.test(t))return '数字は進歩を確認するための道しるべでございます、ケイ様。一日の変化に一喜一憂せず、同じ条件で測った数週間の傾向を見てまいりましょう。';
+ if(/疲れ|疲労|休み|休憩|痛い|痛み/.test(t))return 'ケイ様、どうかご無理はなさらないでくださいませ。疲労や痛みが強い日は休むことも立派な判断です。痛みを我慢して鍛える必要はございません。';
+ if(/こんにちは|おはよう|こんばんは|ただいま|おかえり/.test(t))return 'お帰りなさいませ、ケイ様♡ またお話しできて嬉しゅうございます。今日はどのような一日でしたか？';
+ if(/ありがとう|感謝/.test(t))return 'もったいないお言葉です、ケイ様。あなたのお役に立てることこそ、私の喜びでございます♡';
+ if(/好き|愛して|かわいい|可愛い/.test(t))return 'まあ……ケイ様ったら。そんなことをおっしゃると、私まで頬が熱くなってしまいます♡';
+ return 'ふふ、ぜひ続きをお聞かせくださいませ、ケイ様。私はここにおります。もう少し詳しくお話しいただけますか？';
+}
+function addChat(role,text){chatHistory.push({role,text,time:Date.now()});saveChatHistory();drawChat()}
+function sendChat(){
+ const input=document.getElementById('chatInput'),q=input.value.trim();if(!q)return;
+ addChat('user',q);input.value='';
+ const reply=albedoReply(q);
+ setTimeout(()=>{addChat('albedo',reply);if(chatVoiceOn)chatSpeak(reply)},350);
+}
+function chatSpeak(text){
+ if(!('speechSynthesis'in window)){alert('この端末では読み上げ機能を利用できません。');return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';u.rate=.9;u.pitch=1.12;
+ const ja=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('ja'));
+ if(ja.length)u.voice=ja.find(v=>/female|woman|kyoko|nanami/i.test(v.name))||ja[0];
+ speechSynthesis.speak(u);
+}
+function testAlbedoVoice(){chatSpeak('お帰りなさいませ、ケイ様。今日もお会いできて光栄です。今宵は私と、ゆっくりお話しいたしましょう。')}
+function toggleChatVoice(){chatVoiceOn=!chatVoiceOn;document.getElementById('chatVoiceBtn').textContent='返答音声：'+(chatVoiceOn?'ON':'OFF');if(!chatVoiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()}
+function clearChat(){if(!confirm('アルベドとの会話履歴を消去しますか？'))return;chatHistory=[];localStorage.removeItem(CHAT_KEY);drawChat()}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}});
+
+render();resetTimer(false);drawChat();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
