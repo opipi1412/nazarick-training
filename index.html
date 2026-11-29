@@ -89,7 +89,8 @@ canvas{width:100%;height:150px;display:block}
   </div>
   <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">ケイ様、お帰りなさいませ。今日も鍛錬を始めましょう。</span></div>
   <div style="display:flex;justify-content:center;margin:10px 0 4px"><button class="btn secondary" type="button" id="playAlbedoVoice">▶ アルベドの声を聴く</button></div>
-  <audio id="albedoVoiceSample" preload="none" src="albedo-voice-sample.mp3"></audio>
+  <audio id="albedoVoiceSample" preload="none" src="audio/01.m4a"></audio>
+  <div class="small muted" id="voiceStatus" style="text-align:center;margin-top:5px">アルベドの個別ボイス 52種</div>
   <div class="small muted" style="text-align:center">アルベドの画像を直接タップしてください</div>
  
  </div>
@@ -203,7 +204,12 @@ function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions)
 function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})}
 $('todayLabel').textContent=today().toUpperCase();
 const voiceSample=$('albedoVoiceSample');
-$('playAlbedoVoice').addEventListener('click',async()=>{try{voiceSample.currentTime=0;await voiceSample.play()}catch(e){toast('音声を再生できませんでした。もう一度お試しください。')}});
+function playVoice(id){
+ const n=Math.max(1,Math.min(52,Number(id)||1));
+ voiceSample.pause();voiceSample.src=`audio/${String(n).padStart(2,'0')}.m4a`;voiceSample.load();
+ voiceSample.play().catch(()=>toast('音声を再生できませんでした。'));
+}
+$('playAlbedoVoice').addEventListener('click',()=>playVoice(1));
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();window.scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
 $('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
@@ -227,18 +233,18 @@ function clearData(){if(confirm('トレーニング履歴と身体データを�
 
 
 const albedoLines={
- head:'ふふっ…頭を撫でてくださるのですね、ケイ様。',
- cheek:'もう…頬に触れるなんて。少し照れてしまいますわ。',
- wing:'私の翼がお気に召しましたか？どうぞ優しくお願いいたします。',
- chest:'ケイ様ったら…！もう、意地悪なお方です。',
- shoulder:'はい、ケイ様。いつでもおそばにおります。',
+ head:'ふふっ、頭を撫でてくださるのですね。もっとお願いいたします。',
+ cheek:'頬に触れるなんて……ケイ様は本当にお優しいのですね。',
+ wing:'翼に触れてみたいのですか？どうぞ、優しくお願いいたします。',
+ chest:'もう……いたずら好きなのですね、ケイ様。',
+ shoulder:'そんなに構っていただけるなんて、私は幸せ者です。',
 };
-function playSample(){try{voiceSample.pause();voiceSample.currentTime=0;voiceSample.play().catch(()=>{});}catch(e){}}
+const touchVoice={head:22,cheek:23,wing:25,chest:26,shoulder:27};
 function reactAlbedo(part){
  const stage=$('albedoStage'), line=albedoLines[part]||'ケイ様、どうかなさいましたか？';
  stage.classList.remove('react-head','react-cheek','react-wing','react-chest','react-shoulder');
  void stage.offsetWidth;stage.classList.add('react-'+part);
- $('albedoLine').textContent=line;playSample();
+ $('albedoLine').textContent=line;playVoice(touchVoice[part]||4);
 }
 document.querySelectorAll('.touch-map path').forEach(path=>path.addEventListener('pointerdown',()=>reactAlbedo(path.dataset.part)));
 function addChatBubble(text,who){
@@ -259,11 +265,24 @@ function albedoReply(message){
  let next=(last+1+Math.floor(Math.random()*(replies.length-1)))%replies.length;
  sessionStorage.setItem('albedoReplyIndex',String(next));return replies[next];
 }
+
+function voiceForMessage(message){
+ const m=message.toLowerCase();
+ if(/疲れ|しんど|だる|眠い|つかれ/.test(m)) return 15;
+ if(/トレ|筋トレ|運動|鍛錬|腕立て|スクワット/.test(m)) return 29;
+ if(/褒め|ほめ|頑張|がんば|できた|成功/.test(m)) return 44;
+ if(/おやすみ|寝る|ねる/.test(m)) return 50;
+ if(/好き|大好き/.test(m)) return 14;
+ if(/おはよう/.test(m)) return 2;
+ if(/こんにちは|こんばんは/.test(m)) return 3;
+ return 5;
+}
+
 function sendChat(text){
  const message=(text||$('chatInput').value).trim();if(!message)return;
  addChatBubble(message,'user');$('chatInput').value='';
  const reply=albedoReply(message);
- window.setTimeout(()=>{addChatBubble(reply,'albedo');$('albedoLine').textContent=reply;},350);
+ window.setTimeout(()=>{addChatBubble(reply,'albedo');$('albedoLine').textContent=reply;playVoice(voiceForMessage(message));},350);
 }
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat();});
 document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>sendChat(b.dataset.chat)));
