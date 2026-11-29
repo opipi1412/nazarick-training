@@ -1,329 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#160f20">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d17"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>NAZARICK TRAINING</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
-:root{--bg:#0b0d0e;--panel:#15191b;--panel2:#1c2224;--line:#293033;--text:#f1f4f3;--muted:#899496;--lime:#c6f36a;--red:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
-header{padding:22px 20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,14,.94);backdrop-filter:blur(14px);z-index:5}
-.brand{font-weight:900;letter-spacing:2.8px;font-size:18px}.brand span{color:var(--lime)}.date{font-size:11px;color:var(--muted);letter-spacing:1px}
-main{max-width:650px;margin:auto;padding:20px 16px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--lime);font-weight:800;margin-bottom:8px}
-h1{font-size:28px;line-height:1.15;margin:0 0 18px;font-weight:850;letter-spacing:-.6px}
-h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px}
-.card{background:linear-gradient(145deg,#191f20,#121617);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}
-.hero{background:linear-gradient(130deg,#202a1c,#14191a 65%);border-color:#39452a;padding:20px}
-.hero .big{font-size:30px;font-weight:900;letter-spacing:-1px;margin:8px 0}.hero p{font-size:12px;color:#b7c0b2;margin:0 0 16px}
-.btn{border:0;border-radius:12px;padding:13px 16px;background:var(--lime);color:#11160b;font-weight:850;font-size:13px;cursor:pointer}
-.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.btn.ghost{background:transparent;color:var(--lime);border:1px solid #58683c}
-.row{display:flex;gap:10px;align-items:center}.between{display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{font-size:23px;display:block;margin-top:7px}.stat span{font-size:11px;color:var(--muted)}
-.progress{height:6px;background:#30383a;border-radius:9px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:9px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(15,18,19,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(16px)}
-.tab{border:0;background:none;color:#788385;font-size:10px;font-weight:700;display:flex;flex-direction:column;gap:5px;align-items:center;min-width:62px}.tab b{font-size:19px;font-weight:500}.tab.active{color:var(--lime)}
-.view{display:none}.view.active{display:block}
-.field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
-input,select{width:100%;background:#0d1112;color:var(--text);border:1px solid #303a3d;border-radius:10px;padding:12px;font-size:15px;outline:none}
-input:focus,select:focus{border-color:var(--lime)}
-.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.exercise{padding:13px;border:1px solid var(--line);border-radius:13px;background:#121718;margin:8px 0}
-.exercise .name{font-weight:750;font-size:14px}.exercise small{color:var(--muted)}
-.chip{font-size:10px;color:var(--lime);border:1px solid #455333;padding:4px 7px;border-radius:20px}
-.listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
-.empty{text-align:center;padding:28px 12px;color:var(--muted);font-size:13px}
-.sectionhead{margin:23px 0 11px;display:flex;justify-content:space-between;align-items:center}
-canvas{width:100%;height:150px;display:block}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#e2f7b6;color:#17200c;padding:10px 16px;border-radius:30px;font-size:12px;font-weight:800;opacity:0;transition:.2s;z-index:20;pointer-events:none}.toast.show{opacity:1}
-.danger{color:var(--red);font-size:12px;background:none;border:0}
-@media(min-width:600px){main{padding-top:28px}.hero{padding:25px}}
-
-.albedo-card{background:#111018;border:1px solid #8c713c;border-radius:16px;padding:9px;margin:0 0 16px;overflow:hidden}
-.albedo-stage{position:relative;width:100%;max-width:440px;margin:auto;overflow:hidden;border-radius:11px;touch-action:manipulation}
-.albedo-stage img{display:block;width:100%;height:auto;transition:transform .28s ease,filter .28s ease;transform-origin:50% 45%}
-.touch-map{position:absolute;inset:0;width:100%;height:100%}
-.touch-map path{fill:transparent;stroke:transparent;stroke-width:3;cursor:pointer;pointer-events:all}
-.touch-map path:active{fill:rgba(230,190,100,.16);stroke:rgba(230,190,100,.6)}
-.albedo-stage.react-head img{transform:translateY(-3px) rotate(-1deg)}
-.albedo-stage.react-cheek img{filter:saturate(1.18) brightness(1.06);transform:scale(1.025)}
-.albedo-stage.react-wing img{transform:rotate(-1deg) scale(1.015)}
-.albedo-stage.react-chest img{transform:scale(1.018)}
-.albedo-stage.react-shoulder img{transform:translateX(3px) rotate(.5deg)}
-.albedo-caption{padding:10px 5px 6px;color:#f1e4c4;display:flex;flex-direction:column;gap:5px}
-.albedo-caption b{color:#d9b66d;font-size:13px}
-.albedo-caption span{font-size:13px;line-height:1.6}
-
-.chat-panel{background:linear-gradient(145deg,#1a171d,#111316);border:1px solid #57472d;border-radius:16px;padding:14px;margin:0 0 18px}
-.chat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.chat-head b{color:#dfc17d;font-size:13px;letter-spacing:1px}
-.chat-log{display:flex;flex-direction:column;gap:9px;max-height:260px;overflow:auto;padding:4px 2px 12px}
-.chat-bubble{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
-.chat-bubble.albedo{align-self:flex-start;background:#27232a;border:1px solid #514332;color:#f3e9d6;border-bottom-left-radius:4px}
-.chat-bubble.user{align-self:flex-end;background:#d9bd7a;color:#211b10;border-bottom-right-radius:4px}
-.chat-compose{display:flex;gap:8px;align-items:center}
-.chat-compose input{min-width:0;flex:1}
-.chat-compose button{white-space:nowrap;padding:12px 14px}
-.chat-hints{display:flex;gap:7px;overflow-x:auto;padding:10px 0 0}
-.chat-hints button{flex:0 0 auto;border:1px solid #514332;background:#1c1a1d;color:#dfc17d;border-radius:20px;padding:7px 10px;font-size:11px}
-
-
-/* V24: calm single-image home, no rotating portraits or decorative touch buttons */
-html,body{min-height:100%;background:#100b18;color:#f7f1fa}
-body{padding:0}
-header{display:none}
-main{max-width:none;margin:0;padding:0}
-.tabs{display:none}
-#home.view.active{display:block;position:relative;min-height:100svh;height:100svh;overflow:hidden;background:#100b18}
-#home .eyebrow,#home>.hero,#home>.grid,#home>.sectionhead,#home>#recentList,#home>.card.small{display:none!important}
-#home .albedo-card{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;z-index:1}
-#home .albedo-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#392642,#100b18 72%)}
-#home .albedo-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;transition:transform .2s ease,filter .2s ease}
-#home .albedo-caption{position:absolute;top:12px;left:12px;right:12px;width:auto;max-width:520px;margin:auto;padding:9px 13px;text-align:center;background:rgba(18,12,24,.72);border:1px solid rgba(225,203,160,.45);border-radius:13px;color:#fff;backdrop-filter:blur(8px);z-index:3}
-#home .albedo-caption b{display:block;color:#f1d8a0;font-size:12px;letter-spacing:1px;margin-bottom:3px}
-#home .albedo-caption span{font-size:13px;line-height:1.45}
-#home .touch-map{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#home .touch-map path{fill:transparent;stroke:transparent;stroke-width:0;pointer-events:all;cursor:pointer}
-#home .touch-map path:active{fill:rgba(230,190,100,.12)}
-#home .chat-panel{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;padding:11px 12px;background:rgba(24,17,30,.94);border:1px solid rgba(210,185,145,.55);border-radius:17px;backdrop-filter:blur(12px);z-index:5}
-#home .chat-head{margin:0 0 6px}
-#home .chat-head b{font-size:10px;letter-spacing:1.1px}
-#home .chat-log{max-height:92px;min-height:30px;overflow:auto;padding:2px 1px 6px}
-#home .chat-bubble{font-size:12px;padding:7px 9px}
-#home .chat-compose input{min-width:0;flex:1;background:rgba(255,255,255,.1);border-color:#8b7897;color:#fff;border-radius:22px;padding:12px 14px;font-size:16px}
-#home .chat-compose input::placeholder{color:#c8b9d0}
-#home .chat-compose .btn{border-radius:12px;background:#8052a8;color:#fff;padding:12px 15px}
-#home .chat-hints{display:none!important}
-#train.view.active,#body.view.active,#history.view.active,#settings.view.active{display:block;min-height:100svh;padding:20px 16px 100px;max-width:680px;margin:0 auto;background:#100b18}
-body:not(:has(#home.view.active)) .tabs{display:flex}
-@media(max-height:680px){#home .chat-log{max-height:62px}#home .albedo-caption{top:7px;padding:7px 10px}}
-
+:root{color-scheme:dark;--bg:#100d17;--panel:#1b1722;--panel2:#241e2b;--gold:#c7a66a;--lime:#c9ef78;--text:#f5f0e8;--muted:#aaa1b1;--line:#403647;--danger:#e58d8d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--line);background:#100d17} .brand{font-size:18px;font-weight:900;letter-spacing:.13em}.brand span{color:var(--lime)}#dateLabel{font-size:11px;color:var(--muted)}
+main{max-width:720px;margin:0 auto;padding:16px 14px 20px}.view{display:none}.view.active{display:block}.hero-title{font-size:11px;letter-spacing:.22em;color:var(--lime);font-weight:800;margin:2px 0 12px}.albedo-card{max-width:460px;margin:0 auto;background:#17121d;border:1px solid #806b49;border-radius:16px;overflow:hidden}.stage{position:relative;width:100%;line-height:0;background:#17121d;touch-action:manipulation}.stage img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:none}.hotspots{position:absolute;inset:0;width:100%;height:100%;z-index:2}.hotspots path{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer;touch-action:manipulation}.hotspots path:active{fill:#d7b66a33;stroke:#d7b66a88;stroke-width:2}.stage.pulse{animation:softPulse .28s ease-out}@keyframes softPulse{50%{filter:brightness(1.12)}}
+.caption{padding:13px 15px 15px;line-height:1.6}.caption b{display:block;color:#e5c98d;font-size:14px;margin-bottom:3px}.caption p{margin:0;font-size:14px}.hint{font-size:11px;color:var(--muted);text-align:center;padding:7px 12px 12px}
+.chat{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#15111c;border-top:1px solid #594b5d;box-shadow:0 -8px 24px #0005}.chat-inner{max-width:720px;margin:auto}.chat-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.16em;color:var(--gold);margin:0 2px 6px}.chat-log{max-height:116px;overflow:auto;display:flex;flex-direction:column;gap:5px;margin-bottom:7px}.bubble{max-width:88%;padding:7px 10px;border-radius:12px;font-size:12px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.albedo{align-self:flex-start;background:#292231;border:1px solid #504253}.bubble.user{align-self:flex-end;background:#34402a;border:1px solid #65744c}.compose{display:flex;gap:7px}.compose input{min-width:0;flex:1;background:#241f2b;border:1px solid #594e5f;border-radius:12px;color:var(--text);padding:12px;font-size:16px;outline:none}.compose input:focus{border-color:var(--lime)}button{font:inherit}.send{border:0;border-radius:12px;background:var(--lime);color:#17200e;font-weight:800;padding:0 17px;min-width:62px}.chat-note{font-size:10px;color:var(--muted);margin:5px 2px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--lime);font-weight:800}h1{font-size:24px;margin:5px 0 15px}h2{font-size:16px;margin:0 0 12px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;min-height:44px;background:#211b29;color:var(--text);border:1px solid #514657;border-radius:9px;padding:10px;font-size:16px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.primary,.secondary,.danger{min-height:42px;border-radius:10px;padding:9px 13px;font-weight:700}.primary{background:var(--lime);color:#17200e;border:0}.secondary{background:#302838;color:var(--text);border:1px solid #65566a}.danger{background:#3a242a;color:#ffd7d7;border:1px solid #85565d}.full{width:100%}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.item{padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}.muted{color:var(--muted);font-size:12px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.metric{font-size:24px;font-weight:800;color:var(--lime)}canvas{width:100%;height:170px;display:block}.toast{position:fixed;z-index:50;left:50%;bottom:145px;transform:translateX(-50%);background:#342c3a;border:1px solid #77647c;padding:10px 15px;border-radius:12px;font-size:12px;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+@media(min-width:600px){main{padding-top:22px}.chat-log{max-height:140px}.bubble{font-size:13px}.stage{max-height:68vh}.stage img{max-height:68vh;object-fit:contain}}
 </style>
-
-<style id="v25-overrides">
-html,body{background:#09080d!important;color:#f5eee2!important;min-height:100%;}
-body{padding-bottom:0!important;}
-body>header{display:none!important}
-main{padding:0!important;margin:0!important;max-width:none!important}
-#home.view.active{display:flex;flex-direction:column;min-height:100svh;height:100svh;max-width:none;padding:0 0 env(safe-area-inset-bottom)!important;background:#09080d;overflow:hidden}
-.home-scene{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:8px 12px 4px}
-.home-albedo{position:relative;flex:1;min-height:0;max-width:560px;width:100%;margin:0 auto;overflow:hidden;border:1px solid #6c5734;border-radius:16px;background:#17111d}
-.home-albedo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:filter .18s ease,transform .18s ease}
-.touch-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.touch-map path{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer;touch-action:manipulation}
-.home-albedo.react-head img,.home-albedo.react-cheek img,.home-albedo.react-wing img,.home-albedo.react-chest img,.home-albedo.react-shoulder img{filter:brightness(1.07) saturate(1.08);transform:scale(1.012)}
-.albedo-caption{flex:0 0 auto;padding:8px 8px 5px;color:#f2e6d1;display:flex;gap:5px;flex-direction:column}
-.albedo-caption b{color:#e1c27e;font-size:13px}.albedo-caption span{font-size:13px;line-height:1.45}
-.home-chat{flex:0 0 auto;margin:0!important;border-radius:16px 16px 0 0!important;border-bottom:0!important;padding:9px 12px calc(10px + env(safe-area-inset-bottom))!important;background:#15131a!important}
-.home-chat .chat-head{margin-bottom:5px}.home-chat .chat-log{max-height:96px;min-height:42px;padding:3px 2px 7px;gap:5px}.home-chat .chat-bubble{font-size:12px;padding:7px 10px}
-.home-chat .chat-compose input{font-size:16px;min-height:42px}.home-chat .chat-compose button{min-height:42px;padding:8px 13px}
-.home-chat .chat-hints{font-size:11px;color:#a9a2ad;padding:5px 2px 0;white-space:normal}
-.home-legacy{display:none!important}
-.tabs{display:none!important}
-#train.view.active,#body.view.active,#history.view.active,#settings.view.active{min-height:100svh;padding:18px 14px 30px!important;max-width:680px;margin:0 auto;background:#100b18}
-@media(max-height:700px){.home-chat .chat-log{max-height:62px}.home-scene{padding-top:4px}.albedo-caption{padding-top:4px}}
-</style>
-
 </head>
 <body>
-<header><div class="brand">NAZARICK <span>TRAINING</span></div><div class="date" id="todayLabel"></div></header>
+<header><div class="brand">NAZARICK <span>TRAINING</span></div><div id="dateLabel"></div></header>
 <main>
 <section class="view active" id="home">
- <div class="home-scene">
-  <div class="home-albedo" id="albedoStage">
-   <img src="albedo-home-clean.jpg" alt="アルベド" id="albedoImg">
-   <svg class="touch-map" viewBox="0 0 412 512" preserveAspectRatio="none" aria-label="アルベドに触れる">
-    <path data-part="head" d="M70 15 L330 15 L390 170 L330 245 L100 245 L25 150Z"/>
-    <path data-part="cheek" d="M80 120 L230 115 L250 245 L75 260Z"/>
-    <path data-part="shoulder" d="M5 245 L105 235 L140 370 L25 410Z M300 230 L410 245 L410 410 L285 375Z"/>
-    <path data-part="chest" d="M105 245 L310 245 L360 410 L65 410Z"/>
-    <path data-part="wing" d="M0 180 L45 190 L60 500 L0 512Z M360 170 L412 180 L412 512 L350 500Z"/>
+ <div class="hero-title">YOUR GUARDIAN IS WAITING</div>
+ <article class="albedo-card">
+  <div class="stage" id="albedoStage">
+   <img id="albedoImage" src="./albedo-home-clean.jpg" alt="アルベド" draggable="false">
+   <svg class="hotspots" viewBox="0 0 346 420" preserveAspectRatio="none" aria-label="アルベドのタッチ領域">
+    <path data-part="hair" aria-label="髪" d="M48 0H298L346 155 300 236 42 230 0 130Z"/>
+    <path data-part="face" aria-label="顔" d="M102 75L254 68 280 188 230 236 105 220 72 150Z"/>
+    <path data-part="shoulder" aria-label="肩" d="M0 202L95 185 135 292 45 330 0 300Z M250 185L346 205V320L290 300Z"/>
+    <path data-part="arm" aria-label="腕" d="M0 285L65 280 102 420H0Z M260 280L346 290V420H290Z"/>
+    <path data-part="torso" aria-label="上半身" d="M95 220L260 220 300 420H55Z"/>
    </svg>
   </div>
-  <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">お帰りなさいませ、ケイ様。今日もおそばにおります。</span></div>
- </div>
- <section class="chat-panel home-chat" aria-label="アルベドとの会話">
-  <div class="chat-head"><b>NAZARICK PRIVATE CHAT</b><span class="small muted">ALBEDO</span></div>
-  <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-bubble albedo">お帰りなさいませ、ケイ様。今日は何をいたしましょう？</div></div>
-  <form class="chat-compose" id="chatForm">
-   <input id="chatInput" maxlength="180" autocomplete="off" placeholder="アルベドに話しかける… 例：筋トレ記録" aria-label="メッセージ">
-   <button class="btn" type="submit">送信</button>
-  </form>
-  <div class="chat-hints"><span>「筋トレ記録」「身体データ」「履歴」と話しかけてください</span></div>
- </section>
- <div class="home-legacy" aria-hidden="true">
-  <div id="homeWorkout"></div><div id="homeSub"></div><div id="weekCount"></div><div id="totalCount"></div><div id="latestWeight"></div><div id="latestFat"></div><div id="recentList"></div>
- </div>
+  <div class="caption"><b>アルベド</b><p id="albedoLine">お帰りなさいませ、ケイ様。今日もおそばにおります。</p></div>
+  <div class="hint">画像の髪・顔・肩・腕・上半身に直接触れてください</div>
+ </article>
 </section>
-<section class="view" id="train">
- <div class="eyebrow">WORKOUT TRACKER</div><h1>トレーニング</h1>
- <div class="card">
-  <div class="field"><label>メニュー名</label><input id="sessionName" value="自宅トレーニング" placeholder="例：全身トレーニング"></div>
-  <div class="field"><label>種目を選択</label><select id="exerciseSelect"></select></div>
-  <div class="formgrid">
-   <div class="field"><label>重量 kg</label><input id="weight" type="number" min="0" step="0.5" placeholder="0"></div>
-   <div class="field"><label>回数</label><input id="reps" type="number" min="1" placeholder="10"></div>
-   <div class="field"><label>セット</label><input id="sets" type="number" min="1" placeholder="3" value="3"></div>
-  </div>
-  <button class="btn" style="width:100%" onclick="addExercise()">＋ 種目を追加</button>
- </div>
- <div class="sectionhead"><h2>今回のメニュー</h2><span class="chip" id="draftCount">0 EXERCISES</span></div>
- <div class="card" id="draftList"><div class="empty">種目を追加するとここに表示されます。</div></div>
- <button class="btn" style="width:100%;padding:16px" onclick="saveSession()">トレーニングを保存する</button>
- <p class="small muted" style="text-align:center;margin-top:12px">保存すると履歴と成長記録に反映されます。</p>
+<section class="view" id="train"><div class="eyebrow">WORKOUT LOG</div><h1>トレーニング記録</h1>
+ <div class="panel"><div class="field"><label for="sessionName">メニュー名</label><input id="sessionName" value="自宅トレーニング"></div><div class="field"><label for="exerciseSelect">種目</label><select id="exerciseSelect"></select></div><div class="grid"><div class="field"><label for="weight">重量 kg</label><input id="weight" type="number" min="0" step="0.5" placeholder="0"></div><div class="field"><label for="reps">回数</label><input id="reps" type="number" min="1" placeholder="10"></div><div class="field"><label for="sets">セット</label><input id="sets" type="number" min="1" value="3"></div></div><button class="primary full" id="addExercise">種目を追加</button></div>
+ <div class="panel"><div class="row"><h2>今回のメニュー</h2><span class="muted" id="draftCount">0種目</span></div><div id="draftList" class="empty">種目を追加してください。</div></div><button class="primary full" id="saveSession">トレーニングを保存</button>
 </section>
-
-<section class="view" id="body">
- <div class="eyebrow">BODY METRICS</div><h1>身体データ</h1>
- <div class="card">
-  <h2>今日の身体を記録</h2>
-  <div class="formgrid">
-   <div class="field"><label>体重 kg</label><input id="bodyWeight" type="number" step="0.1" placeholder="65.0"></div>
-   <div class="field"><label>体脂肪率 %</label><input id="bodyFat" type="number" step="0.1" placeholder="20.0"></div>
-   <div class="field"><label>筋肉量 kg</label><input id="muscle" type="number" step="0.1" placeholder="--"></div>
-  </div>
-  <button class="btn" style="width:100%" onclick="saveBody()">身体データを保存</button>
- </div>
- <div class="sectionhead"><h2>体重の推移</h2><span class="small muted">LATEST</span></div>
- <div class="card"><canvas id="weightChart" width="600" height="180"></canvas><div id="weightSummary" class="small muted">記録が増えるとグラフが表示されます。</div></div>
- <div class="sectionhead"><h2>記録履歴</h2></div><div class="card" id="bodyHistory"><div class="empty">身体データはまだありません。</div></div>
-</section>
-
-<section class="view" id="history">
- <div class="eyebrow">YOUR JOURNEY</div><h1>トレーニング履歴</h1>
- <div class="card" id="historyList"><div class="empty">まだ履歴がありません。</div></div>
-</section>
-
-<section class="view" id="settings">
- <div class="eyebrow">PREFERENCES</div><h1>設定</h1>
- <div class="card">
-  <h2>アプリについて</h2><p class="small muted">IRON LOG / HOME TRAINING EDITION<br>個人利用向けのシンプルな筋トレ記録アプリ。</p>
-  <div class="listitem small">保存先 <span style="float:right">このiPhoneのブラウザ内</span></div>
-  <div class="listitem small">対応器具 <span style="float:right">自重・ダンベル・バー・ベスト</span></div>
- </div>
- <div class="card">
-  <h2>データ管理</h2><p class="small muted">機種変更やブラウザのデータ消去で記録が失われる場合があります。</p>
-  <button class="btn secondary" style="width:100%;margin-bottom:9px" onclick="exportData()">データを書き出す（JSON）</button>
-  <button class="danger" onclick="clearData()">すべてのデータを削除</button>
- </div>
-</section>
+<section class="view" id="body"><div class="eyebrow">BODY METRICS</div><h1>身体データ</h1><div class="panel"><h2>今日の身体を記録</h2><div class="grid"><div class="field"><label for="bodyWeight">体重 kg</label><input id="bodyWeight" type="number" step="0.1" placeholder="65.0"></div><div class="field"><label for="bodyFat">体脂肪率 %</label><input id="bodyFat" type="number" step="0.1" placeholder="20.0"></div><div class="field"><label for="muscle">筋肉量 kg</label><input id="muscle" type="number" step="0.1" placeholder="--"></div></div><button class="primary full" id="saveBody">身体データを保存</button></div><div class="panel"><h2>体重の推移</h2><canvas id="weightChart" width="600" height="180"></canvas><div id="weightSummary" class="muted">記録すると推移が表示されます。</div></div><div class="panel"><h2>身体データ履歴</h2><div id="bodyHistory"></div></div></section>
+<section class="view" id="history"><div class="eyebrow">YOUR JOURNEY</div><h1>トレーニング履歴</h1><div class="panel" id="historyList"></div></section>
+<section class="view" id="settings"><div class="eyebrow">SETTINGS</div><h1>設定・データ管理</h1><div class="panel"><h2>画面の使い方</h2><p class="muted">ホームのアルベドに直接触れると反応します。チャットに「トレーニング」「身体データ」「履歴」と入力すると各機能を開けます。</p><button class="secondary full" id="testVoice">音声テスト</button><p class="muted" id="voiceStatus">音声ファイルは audio/01.m4a〜52.m4a を使用します。</p></div><div class="panel"><h2>データ管理</h2><button class="secondary full" id="exportData">記録データを書き出す</button><div style="height:8px"></div><label class="secondary full" style="display:block;text-align:center;padding:12px;border-radius:10px">バックアップを読み込む<input id="importData" type="file" accept="application/json" hidden></label><div style="height:8px"></div><button class="danger full" id="clearData">全データを削除</button></div></section>
 </main>
-<nav class="tabs" aria-hidden="true">
- <button class="tab active" data-view="home" onclick="showView('home')"><b>⌂</b>ホーム</button>
- <button class="tab" data-view="train" onclick="showView('train')"><b>＋</b>記録</button>
- <button class="tab" data-view="body" onclick="showView('body')"><b>◒</b>身体</button>
- <button class="tab" data-view="history" onclick="showView('history')"><b>▤</b>履歴</button>
- <button class="tab" data-view="settings" onclick="showView('settings')"><b>⚙</b>設定</button>
-</nav>
-<div class="toast" id="toast"></div>
-<audio id="albedoVoiceSample" preload="none" playsinline></audio>
+<div class="chat"><div class="chat-inner"><div class="chat-head"><b>ALBEDO PRIVATE CHAT</b><span>ケイ様専用</span></div><div class="chat-log" id="chatLog" aria-live="polite"><div class="bubble albedo">お帰りなさいませ、ケイ様。今日は何をいたしましょう？</div></div><form class="compose" id="chatForm"><input id="chatInput" maxlength="180" autocomplete="off" placeholder="アルベドに話しかける…" aria-label="メッセージ"><button class="send" type="submit">送信</button></form><div class="chat-note">「トレーニング」「身体データ」「履歴」と入力すると開けます</div></div></div>
+<div class="toast" id="toast" role="status"></div><audio id="voicePlayer" preload="none" playsinline></audio>
 <script>
-const exercises=[
- ['腕立て伏せ','胸'],['加重腕立て伏せ','胸'],['足上げ腕立て伏せ','胸'],['ダンベルフロアプレス','胸'],
- ['ダンベルローイング','背中'],['ワンハンドローイング','背中'],['ダンベルプルオーバー','背中'],
- ['ダンベルショルダープレス','肩'],['サイドレイズ','肩'],['リアレイズ','肩'],
- ['ダンベルカール','腕'],['ハンマーカール','腕'],['トライセプスエクステンション','腕'],
- ['スクワット','脚'],['ブルガリアンスクワット','脚'],['ダンベルスクワット','脚'],['カーフレイズ','脚'],
- ['クランチ','腹筋'],['レッグレイズ','腹筋'],['プランク','腹筋']
-];
-let sessions=JSON.parse(localStorage.getItem('iron_sessions')||'[]');
-let bodies=JSON.parse(localStorage.getItem('iron_bodies')||'[]');
-let draft=[];
+'use strict';
 const $=id=>document.getElementById(id);
-function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions));localStorage.setItem('iron_bodies',JSON.stringify(bodies))}
-function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})}
-$('todayLabel').textContent=today().toUpperCase();
-const voiceSample=$('albedoVoiceSample');
-voiceSample.addEventListener('error',()=>toast('音声ファイルを読み込めません。GitHubのaudioフォルダを確認してください。'));
-function playVoice(id){
- const n=Math.max(1,Math.min(52,Number(id)||1));
- voiceSample.pause();voiceSample.src=`./audio/${String(n).padStart(2,'0')}.m4a`;voiceSample.load();
- const attempt=voiceSample.play(); if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>toast(`音声${String(n).padStart(2,'0')}を再生できません。音声ファイルの公開状態を確認してください。`));
-}
-// 音声は会話・タッチ内容に応じて個別クリップを再生
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();window.scrollTo(0,0)}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
-$('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
-function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft()}
-function renderDraft(){$('draftCount').textContent=draft.length+' EXERCISES';$('draftList').innerHTML=draft.length?draft.map((x,i)=>`<div class="listitem between"><div><b>${x.name}</b><div class="small muted">${x.weight?x.weight+' kg × ':''}${x.reps} 回 × ${x.sets} セット</div></div><button class="danger" onclick="draft.splice(${i},1);renderDraft()">削除</button></div>`).join(''):'<div class="empty">種目を追加するとここに表示されます。</div>'}
-function saveSession(){
- if(!draft.length){toast('種目を1つ以上追加してください');return}
- sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});
- persist();draft=[];renderDraft();renderHome();$('sessionName').value='自宅トレーニング';
- toast('トレーニングを保存しました！');showView('home');
-}
-function saveBody(){let w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(!Number.isFinite(w)&&!Number.isFinite(f)&&!Number.isFinite(m)){toast('数値を1つ以上入力してください');return}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();$('bodyWeight').value='';$('bodyFat').value='';$('muscle').value='';renderBody();renderHome();toast('身体データを保存しました')}
-function fmt(d){return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
-function renderHome(){let now=new Date(),week=sessions.filter(s=>(now-new Date(s.date))/86400000<7 && new Date(s.date)<=now).length;$('weekCount').innerHTML=week+'<span class="small"> 回</span>';$('totalCount').innerHTML=sessions.length+'<span class="small"> 回</span>';let b=bodies[0];$('latestWeight').innerHTML=(b&&b.weight!=null?b.weight:'--')+'<span class="small"> kg</span>';$('latestFat').innerHTML=(b&&b.fat!=null?b.fat:'--')+'<span class="small"> %</span>';$('recentList').innerHTML=sessions.length?sessions.slice(0,3).map(s=>`<div class="listitem"><div class="between"><b>${s.name}</b><span class="small muted">${fmt(s.date)}</span></div><div class="small muted">${s.items.map(i=>i.name).join('・')}</div></div>`).join(''):'<div class="empty">まだ記録がありません。最初のセッションを始めよう。</div>'}
-function renderHistory(){$('historyList').innerHTML=sessions.length?sessions.map(s=>`<div class="listitem"><div class="between"><b>${s.name}</b><span class="small muted">${fmt(s.date)}</span></div>${s.items.map(i=>`<div class="small muted" style="margin-top:6px">${i.name}　${i.weight?i.weight+'kg × ':''}${i.reps}回 × ${i.sets}セット</div>`).join('')}<div class="between" style="margin-top:8px"><span></span><button class="danger" onclick="deleteSession(${s.id})">削除</button></div></div>`).join(''):'<div class="empty">まだ履歴がありません。</div>'}
-function deleteSession(id){if(confirm('この記録を削除しますか？')){sessions=sessions.filter(s=>s.id!==id);persist();renderHistory();renderHome()}}
-function renderBody(){let valid=bodies.filter(b=>b.weight!=null).slice(0,12).reverse();let c=$('weightChart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);if(valid.length){let vals=valid.map(x=>x.weight),min=Math.min(...vals)-1,max=Math.max(...vals)+1;if(max===min)max=min+1;ctx.strokeStyle='#394347';ctx.lineWidth=1;for(let n=0;n<4;n++){let y=15+n*48;ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(580,y);ctx.stroke()}ctx.strokeStyle='#c6f36a';ctx.lineWidth=4;ctx.lineJoin='round';ctx.beginPath();valid.forEach((b,i)=>{let x=30+i*(540/Math.max(1,valid.length-1)),y=155-(b.weight-min)/(max-min)*130;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle='#c6f36a';valid.forEach((b,i)=>{let x=30+i*(540/Math.max(1,valid.length-1)),y=155-(b.weight-min)/(max-min)*130;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()});$('weightSummary').textContent=`最新 ${valid[valid.length-1].weight} kg　／　記録 ${valid.length} 件`}else $('weightSummary').textContent='体重を記録すると推移が表示されます。';$('bodyHistory').innerHTML=bodies.length?bodies.map((b,i)=>`<div class="listitem between"><div><b>${fmt(b.date)}</b><div class="small muted">${b.weight??'--'} kg　・　${b.fat??'--'} %　・　筋肉量 ${b.muscle??'--'} kg</div></div><button class="danger" onclick="deleteBody(${i})">削除</button></div>`).join(''):'<div class="empty">身体データはまだありません。</div>'}
-function deleteBody(i){bodies.splice(i,1);persist();renderBody();renderHome()}
-function exportData(){let blob=new Blob([JSON.stringify({sessions,bodies},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-log-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function clearData(){if(confirm('トレーニング履歴と身体データをすべて削除します。よろしいですか？')){sessions=[];bodies=[];persist();renderHome();renderHistory();renderBody();toast('データを削除しました')}}
-
-
-const albedoLines={
- head:'ふふっ、頭を撫でてくださるのですね。もっとお願いいたします。',
- cheek:'頬に触れるなんて……ケイ様は本当にお優しいのですね。',
- wing:'翼に触れてみたいのですか？どうぞ、優しくお願いいたします。',
- chest:'もう……いたずら好きなのですね、ケイ様。',
- shoulder:'そんなに構っていただけるなんて、私は幸せ者です。',
-};
-const touchVoice={head:22,cheek:23,wing:25,chest:26,shoulder:27};
-function reactAlbedo(part){
- const stage=$('albedoStage'), line=albedoLines[part]||'ケイ様、どうかなさいましたか？';
- stage.classList.remove('react-head','react-cheek','react-wing','react-chest','react-shoulder');
- void stage.offsetWidth;stage.classList.add('react-'+part);
- $('albedoLine').textContent=line;playVoice(touchVoice[part]||4);
-}
-document.querySelectorAll('.touch-map path').forEach(path=>{let lastTouch=0;path.addEventListener('touchstart',e=>{lastTouch=Date.now();e.preventDefault();reactAlbedo(path.dataset.part)},{passive:false});path.addEventListener('click',e=>{e.preventDefault();if(Date.now()-lastTouch>500)reactAlbedo(path.dataset.part)});});
-function addChatBubble(text,who){
- const node=document.createElement('div');node.className='chat-bubble '+who;node.textContent=text;
- $('chatLog').appendChild(node);$('chatLog').scrollTop=$('chatLog').scrollHeight;
-}
-function albedoReply(message){
- const m=message.toLowerCase();
- if(/疲れ|しんど|だる|眠い|つかれ/.test(m)) return 'まあ、ケイ様。今日はよく頑張られましたね。無理は禁物です。少し休んでくださいませ。';
- if(/トレ|筋トレ|運動|鍛錬|腕立て|スクワット/.test(m)) return '素晴らしい心掛けです、ケイ様！まずはフォームと呼吸を大切に。痛みがあれば中断してくださいね。私がそばで見守っております。';
- if(/褒め|ほめ|頑張|がんば|できた|成功/.test(m)) return 'さすがはケイ様！日々の積み重ねを、私はちゃんと見ております。今日の努力も誇らしいですわ。';
- if(/おやすみ|寝る|ねる/.test(m)) return '本日も一日お疲れさまでございました。どうかゆっくりお休みくださいませ。良い夢を、ケイ様。';
- if(/好き|大好き/.test(m)) return 'まあ……そのようなお言葉をいただけるなんて。私もケイ様と過ごす時間が何より大切です。';
- if(/おはよう/.test(m)) return 'おはようございます、ケイ様。よくお休みになれましたか？今日もご無理のない範囲で参りましょう。';
- if(/こんにちは|こんばんは/.test(m)) return 'ごきげんよう、ケイ様。今日もお会いできて嬉しゅうございます。';
- const replies=['ふふっ、ケイ様のお話をもっと聞かせてくださいませ。','なるほど……ケイ様はそのようにお考えなのですね。','私はいつでもケイ様の味方です。焦らず、一歩ずつ進みましょう。','まあ！それは興味深いお話ですね。もう少し詳しく聞かせていただけますか？'];
- let last=Number(sessionStorage.getItem('albedoReplyIndex')||'-1');
- let next=(last+1+Math.floor(Math.random()*(replies.length-1)))%replies.length;
- sessionStorage.setItem('albedoReplyIndex',String(next));return replies[next];
-}
-
-function voiceForMessage(message){
- const m=message.toLowerCase();
- if(/疲れ|しんど|だる|眠い|つかれ/.test(m)) return 15;
- if(/トレ|筋トレ|運動|鍛錬|腕立て|スクワット/.test(m)) return 29;
- if(/褒め|ほめ|頑張|がんば|できた|成功/.test(m)) return 44;
- if(/おやすみ|寝る|ねる/.test(m)) return 50;
- if(/好き|大好き/.test(m)) return 14;
- if(/おはよう/.test(m)) return 2;
- if(/こんにちは|こんばんは/.test(m)) return 3;
- return 1+Math.floor(Math.random()*52);
-}
-
-function sendChat(text){
- const message=(text||$('chatInput').value).trim();if(!message)return;
- if(/筋トレ記録|トレーニング記録|記録を開|記録/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('かしこまりました、ケイ様。トレーニング記録をお開きします。','albedo');playVoice(29);setTimeout(()=>showView('train'),250);return}
- if(/身体データ|体重.*記録|身体/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('身体の記録ですね。こちらへどうぞ、ケイ様。','albedo');playVoice(44);setTimeout(()=>showView('body'),250);return}
- if(/履歴|過去.*記録/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('これまでの歩みを一緒に振り返りましょう。','albedo');playVoice(9);setTimeout(()=>showView('history'),250);return}
- addChatBubble(message,'user');$('chatInput').value='';
- const reply=albedoReply(message);
- window.setTimeout(()=>{addChatBubble(reply,'albedo');$('albedoLine').textContent=reply;playVoice(voiceForMessage(message));},350);
-}
+const exerciseList=[['腕立て伏せ','胸'],['加重腕立て伏せ','胸'],['足上げ腕立て伏せ','胸'],['ダンベルフロアプレス','胸'],['ダンベルローイング','背中'],['ワンハンドローイング','背中'],['ダンベルプルオーバー','背中'],['ショルダープレス','肩'],['サイドレイズ','肩'],['リアレイズ','肩'],['ダンベルカール','腕'],['ハンマーカール','腕'],['トライセプスエクステンション','腕'],['スクワット','脚'],['ブルガリアンスクワット','脚'],['ダンベルスクワット','脚'],['カーフレイズ','脚'],['クランチ','腹筋'],['レッグレイズ','腹筋'],['プランク','腹筋']];
+function readStore(k){try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch(_){return []}}
+let sessions=readStore('iron_sessions'),bodies=readStore('iron_bodies'),draft=[];
+const player=$('voicePlayer');let lastVoice=0;
+const lines={hair:'髪に触れてくださるのですね。ふふ、嬉しゅうございます。',face:'まあ、ケイ様。そんなに優しく見つめられると照れてしまいます。',shoulder:'肩を気遣ってくださるのですか？ありがとうございます。',arm:'腕に触れるのですね。今日の鍛錬の成果をご覧になりますか？',torso:'ケイ様、驚きました。どうかなさいましたか？'};
+const touchVoice={hair:22,face:23,shoulder:27,arm:25,torso:26};
+function toast(t){const n=$('toast');n.textContent=t;n.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>n.classList.remove('show'),2600)}
+function playVoice(id){const n=Math.max(1,Math.min(52,Number(id)||1));const src=`./audio/${String(n).padStart(2,'0')}.m4a`;player.pause();player.currentTime=0;player.src=src;player.load();lastVoice=n;const p=player.play();if(p&&p.catch)p.catch(()=>{ $('voiceStatus').textContent=`音声${String(n).padStart(2,'0')}を再生できません。audioフォルダとファイル名を確認してください。`;toast('音声を再生できません。ページを一度タップしてから再試行してください。');});}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));window.scrollTo({top:0,behavior:'smooth'});if(name==='body')renderBody();if(name==='history')renderHistory();if(name==='train')renderDraft();}
+function addBubble(text,who){const el=document.createElement('div');el.className='bubble '+who;el.textContent=text;$('chatLog').appendChild(el);$('chatLog').scrollTop=$('chatLog').scrollHeight;}
+function replyFor(text){if(/疲れ|しんど|だる|眠い|つかれ/.test(text))return ['ケイ様、本日もよく頑張られましたね。無理をせず、今は身体を休めてくださいませ。',15];if(/褒め|ほめ|頑張|がんば|できた|成功/.test(text))return ['さすがケイ様です。日々の積み重ねを、私は誇らしく思います。',44];if(/おやすみ|寝る/.test(text))return ['本日もお疲れさまでございました。どうか良い夢を。',50];if(/おはよう/.test(text))return ['おはようございます、ケイ様。今日もご無理のない範囲で参りましょう。',2];if(/こんにちは|こんばんは/.test(text))return ['ごきげんよう、ケイ様。またお会いできて嬉しゅうございます。',3];if(/筋トレ|トレーニング|運動|腕立て|スクワット/.test(text))return ['素晴らしい心掛けです。フォームを大切に、痛みがあれば中断してくださいね。',29];const pool=[['ふふっ、ケイ様のお話をもっと聞かせてくださいませ。',1],['なるほど……ケイ様はそのようにお考えなのですね。',7],['私はいつでもケイ様の味方です。一歩ずつ進みましょう。',12],['まあ！それは興味深いお話ですね。',18],['ケイ様のお役に立てることが、私の喜びです。',34]];return pool[Math.floor(Math.random()*pool.length)];}
+function sendChat(text){const msg=(text||$('chatInput').value).trim();if(!msg)return;addBubble(msg,'user');$('chatInput').value='';const routes=[[/筋トレ記録|トレーニング|運動記録|記録を開/,'train','トレーニング記録をお開きします。',29],[/身体データ|体重|体脂肪|筋肉量/,'body','身体データですね。こちらで記録いたしましょう。',44],[/履歴|過去の記録/,'history','これまでの歩みを振り返りましょう。',9],[/設定|バックアップ/,'settings','設定をお開きします。',3]];const route=routes.find(r=>r[0].test(msg));if(route){addBubble(route[2],'albedo');playVoice(route[3]);setTimeout(()=>showView(route[1]),220);return;}const [reply,voice]=replyFor(msg);setTimeout(()=>{addBubble(reply,'albedo');$('albedoLine').textContent=reply;playVoice(voice);},180);}
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat();});
-document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>sendChat(b.dataset.chat)));
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26').catch(()=>{}));}
-renderDraft();renderHome();
-
+function react(part){$('albedoLine').textContent=lines[part]||'ケイ様、どうかなさいましたか？';$('albedoStage').classList.remove('pulse');void $('albedoStage').offsetWidth;$('albedoStage').classList.add('pulse');playVoice(touchVoice[part]||4);}
+document.querySelectorAll('.hotspots [data-part]').forEach(p=>{p.addEventListener('pointerdown',e=>{e.preventDefault();react(p.dataset.part);});});
+function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions));localStorage.setItem('iron_bodies',JSON.stringify(bodies));}
+function fmt(d){return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'});}
+$('dateLabel').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
+$('exerciseSelect').innerHTML=exerciseList.map((e,i)=>`<option value="${i}">${e[0]} / ${e[1]}</option>`).join('');
+function renderDraft(){$('draftCount').textContent=draft.length+'種目';$('draftList').innerHTML=draft.length?draft.map((x,i)=>`<div class="item row"><div><b>${x.name}</b><div class="muted">${x.weight?x.weight+'kg × ':''}${x.reps}回 × ${x.sets}セット</div></div><button class="danger" data-remove="${i}">削除</button></div>`).join(''):'<div class="empty">種目を追加してください。</div>';document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{draft.splice(+b.dataset.remove,1);renderDraft();}));}
+$('addExercise').addEventListener('click',()=>{const idx=+$('exerciseSelect').value,reps=+$('reps').value,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps||reps<1||sets<1){toast('回数とセット数を入力してください');return;}draft.push({name:exerciseList[idx][0],part:exerciseList[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft();});
+$('saveSession').addEventListener('click',()=>{if(!draft.length){toast('種目を追加してください');return;}sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});persist();draft=[];renderDraft();toast('トレーニングを保存しました');showView('home');});
+$('saveBody').addEventListener('click',()=>{const w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(![w,f,m].some(Number.isFinite)){toast('数値を1つ以上入力してください');return;}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();['bodyWeight','bodyFat','muscle'].forEach(id=>$(id).value='');renderBody();toast('身体データを保存しました');});
+function renderHistory(){$('historyList').innerHTML=sessions.length?sessions.map(s=>`<div class="item"><div class="row"><b>${escapeHtml(s.name)}</b><span class="muted">${fmt(s.date)}</span></div>${(s.items||[]).map(i=>`<div class="muted">${escapeHtml(i.name)}　${i.weight?i.weight+'kg × ':''}${i.reps}回 × ${i.sets}セット</div>`).join('')}<div style="text-align:right;margin-top:8px"><button class="danger" data-delete-session="${s.id}">削除</button></div></div>`).join(''):'<div class="empty">まだ履歴がありません。</div>';document.querySelectorAll('[data-delete-session]').forEach(b=>b.addEventListener('click',()=>{if(confirm('この記録を削除しますか？')){sessions=sessions.filter(s=>String(s.id)!==b.dataset.deleteSession);persist();renderHistory();}}));}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderBody(){const c=$('weightChart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);const valid=bodies.filter(b=>Number.isFinite(b.weight)).slice(0,12).reverse();if(valid.length){const vals=valid.map(x=>x.weight),min=Math.min(...vals)-1,max=Math.max(...vals)+1;ctx.strokeStyle='#514657';for(let n=0;n<4;n++){const y=15+n*48;ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(580,y);ctx.stroke();}ctx.strokeStyle='#c9ef78';ctx.lineWidth=3;ctx.beginPath();valid.forEach((b,i)=>{const x=30+i*540/Math.max(1,valid.length-1),y=155-(b.weight-min)/(max-min)*130;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();$('weightSummary').textContent=`最新 ${valid[valid.length-1].weight} kg ／ ${valid.length}件`; }else $('weightSummary').textContent='体重を記録すると推移が表示されます。';$('bodyHistory').innerHTML=bodies.length?bodies.map((b,i)=>`<div class="item row"><div><b>${fmt(b.date)}</b><div class="muted">${b.weight??'--'}kg ・ ${b.fat??'--'}% ・ 筋肉量 ${b.muscle??'--'}kg</div></div><button class="danger" data-delete-body="${i}">削除</button></div>`).join(''):'<div class="empty">身体データはまだありません。</div>';document.querySelectorAll('[data-delete-body]').forEach(b=>b.addEventListener('click',()=>{bodies.splice(+b.dataset.deleteBody,1);persist();renderBody();}));}
+$('testVoice').addEventListener('click',()=>playVoice(1));
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({sessions,bodies},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nazarick-training-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('importData').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.sessions)||!Array.isArray(data.bodies))throw new Error();if(!confirm('現在の記録を読み込んだデータで置き換えますか？'))return;sessions=data.sessions;bodies=data.bodies;persist();renderHistory();renderBody();toast('バックアップを読み込みました');}catch(_){toast('バックアップファイルを読み込めませんでした');}e.target.value='';});
+$('clearData').addEventListener('click',()=>{if(confirm('筋トレ履歴と身体データをすべて削除します。よろしいですか？')){sessions=[];bodies=[];persist();renderHistory();renderBody();toast('記録を削除しました');}});
+renderDraft();renderHistory();renderBody();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=27').catch(()=>{}));}
 </script>
 </body></html>
