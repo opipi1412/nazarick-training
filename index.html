@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0e">
-<title>NAZARICK TRAINING</title>\n<link rel="manifest" href="manifest.json">
+<title>NAZARICK TRAINING</title>
+<link rel="manifest" href="manifest.json">
 <style>
 :root{--bg:#0b0d0e;--panel:#15191b;--panel2:#1c2224;--line:#293033;--text:#f1f4f3;--muted:#899496;--lime:#c6f36a;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
@@ -54,6 +55,20 @@ canvas{width:100%;height:150px;display:block}
 .albedo-caption{padding:10px 5px 6px;color:#f1e4c4;display:flex;flex-direction:column;gap:5px}
 .albedo-caption b{color:#d9b66d;font-size:13px}
 .albedo-caption span{font-size:13px;line-height:1.6}
+
+.chat-panel{background:linear-gradient(145deg,#1a171d,#111316);border:1px solid #57472d;border-radius:16px;padding:14px;margin:0 0 18px}
+.chat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.chat-head b{color:#dfc17d;font-size:13px;letter-spacing:1px}
+.chat-log{display:flex;flex-direction:column;gap:9px;max-height:260px;overflow:auto;padding:4px 2px 12px}
+.chat-bubble{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.chat-bubble.albedo{align-self:flex-start;background:#27232a;border:1px solid #514332;color:#f3e9d6;border-bottom-left-radius:4px}
+.chat-bubble.user{align-self:flex-end;background:#d9bd7a;color:#211b10;border-bottom-right-radius:4px}
+.chat-compose{display:flex;gap:8px;align-items:center}
+.chat-compose input{min-width:0;flex:1}
+.chat-compose button{white-space:nowrap;padding:12px 14px}
+.chat-hints{display:flex;gap:7px;overflow-x:auto;padding:10px 0 0}
+.chat-hints button{flex:0 0 auto;border:1px solid #514332;background:#1c1a1d;color:#dfc17d;border-radius:20px;padding:7px 10px;font-size:11px}
+
 </style>
 </head>
 <body>
@@ -63,7 +78,7 @@ canvas{width:100%;height:150px;display:block}
  <div class="eyebrow">GUARDIAN OF YOUR TRAINING</div>
  <div class="albedo-card" id="albedoCard">
   <div class="albedo-stage" id="albedoStage">
-   <img src="albedo.png" alt="アルベド" id="albedoImg">
+   <img src="albedo.png" alt="アルベドの立ち絵" id="albedoImg">
    <svg class="touch-map" viewBox="0 0 512 512" aria-label="アルベドに触れて反応させる">
     <path data-part="head" d="M95 5 L340 5 370 190 115 220 70 125Z"/>
     <path data-part="cheek" d="M95 170 L210 170 220 275 95 280Z"/>
@@ -76,7 +91,22 @@ canvas{width:100%;height:150px;display:block}
   <div style="display:flex;justify-content:center;margin:10px 0 4px"><button class="btn secondary" type="button" id="playAlbedoVoice">▶ アルベドの声を聴く</button></div>
   <audio id="albedoVoiceSample" preload="none" src="albedo-voice-sample.mp3"></audio>
   <div class="small muted" style="text-align:center">アルベドの画像を直接タップしてください</div>
+ 
  </div>
+ <section class="chat-panel" aria-label="アルベドとの会話">
+  <div class="chat-head"><b>NAZARICK PRIVATE CHAT</b><span class="small muted">ALBEDO</span></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-bubble albedo">お帰りなさいませ、ケイ様。今日もお会いできて幸せです。</div></div>
+  <form class="chat-compose" id="chatForm">
+   <input id="chatInput" maxlength="180" autocomplete="off" placeholder="アルベドに話しかける…" aria-label="メッセージ">
+   <button class="btn" type="submit">送信</button>
+  </form>
+  <div class="chat-hints">
+   <button type="button" data-chat="今日のトレーニングを応援して">トレーニング</button>
+   <button type="button" data-chat="今日は疲れたよ">疲れた</button>
+   <button type="button" data-chat="褒めてほしいな">褒めて</button>
+   <button type="button" data-chat="おやすみ">おやすみ</button>
+  </div>
+ </section>
  <div class="eyebrow">YOUR TRAINING SPACE</div><h1>積み重ねを、<br>記録に変える。</h1>
  <div class="card hero">
   <div class="eyebrow">TODAY'S SESSION</div><div class="big" id="homeWorkout">今日のトレーニング</div>
@@ -179,27 +209,12 @@ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setT
 $('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
 function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft()}
 function renderDraft(){$('draftCount').textContent=draft.length+' EXERCISES';$('draftList').innerHTML=draft.length?draft.map((x,i)=>`<div class="listitem between"><div><b>${x.name}</b><div class="small muted">${x.weight?x.weight+' kg × ':''}${x.reps} 回 × ${x.sets} セット</div></div><button class="danger" onclick="draft.splice(${i},1);renderDraft()">削除</button></div>`).join(''):'<div class="empty">種目を追加するとここに表示されます。</div>'}
-function saveSession(){if(!draft.length){toast('種目を1つ以上追加してください');return}sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});persist();draft=[];
-const albedoLines={
- head:'ふふっ…頭を撫でてくださるのですね、ケイ様♡',
- cheek:'もう…頬に触れるなんて。少し照れてしまいますわ。',
- wing:'私の翼がお気に召しましたか？どうぞご覧くださいませ。',
- chest:'ケイ様ったら…！もう、意地悪なお方です。',
- shoulder:'はい、ケイ様。いつでもおそばにおります。',
-};
-document.querySelectorAll('.touch-map path').forEach(path=>{
- path.addEventListener('pointerdown',()=>{
-  const part=path.dataset.part, stage=document.getElementById('albedoStage');
-  stage.classList.remove('react-head','react-cheek','react-wing','react-chest','react-shoulder');
-  void stage.offsetWidth;
-  stage.classList.add('react-'+part);
-  document.getElementById('albedoLine').textContent=albedoLines[part]||'ケイ様♡';
-  if(window.speechSynthesis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(albedoLines[part]);u.lang='ja-JP';u.rate=1.02;speechSynthesis.speak(u)}catch(e){}
-  }
- });
-});
-\nrenderDraft();renderHome();$('sessionName').value='自宅トレーニング';toast('トレーニングを保存しました！');showView('home')}
+function saveSession(){
+ if(!draft.length){toast('種目を1つ以上追加してください');return}
+ sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});
+ persist();draft=[];renderDraft();renderHome();$('sessionName').value='自宅トレーニング';
+ toast('トレーニングを保存しました！');showView('home');
+}
 function saveBody(){let w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(!Number.isFinite(w)&&!Number.isFinite(f)&&!Number.isFinite(m)){toast('数値を1つ以上入力してください');return}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();$('bodyWeight').value='';$('bodyFat').value='';$('muscle').value='';renderBody();renderHome();toast('身体データを保存しました')}
 function fmt(d){return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
 function renderHome(){let now=new Date(),week=sessions.filter(s=>(now-new Date(s.date))/86400000<7 && new Date(s.date)<=now).length;$('weekCount').innerHTML=week+'<span class="small"> 回</span>';$('totalCount').innerHTML=sessions.length+'<span class="small"> 回</span>';let b=bodies[0];$('latestWeight').innerHTML=(b&&b.weight!=null?b.weight:'--')+'<span class="small"> kg</span>';$('latestFat').innerHTML=(b&&b.fat!=null?b.fat:'--')+'<span class="small"> %</span>';$('recentList').innerHTML=sessions.length?sessions.slice(0,3).map(s=>`<div class="listitem"><div class="between"><b>${s.name}</b><span class="small muted">${fmt(s.date)}</span></div><div class="small muted">${s.items.map(i=>i.name).join('・')}</div></div>`).join(''):'<div class="empty">まだ記録がありません。最初のセッションを始めよう。</div>'}
@@ -210,25 +225,49 @@ function deleteBody(i){bodies.splice(i,1);persist();renderBody();renderHome()}
 function exportData(){let blob=new Blob([JSON.stringify({sessions,bodies},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-log-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('トレーニング履歴と身体データをすべて削除します。よろしいですか？')){sessions=[];bodies=[];persist();renderHome();renderHistory();renderBody();toast('データを削除しました')}}
 
+
 const albedoLines={
- head:'ふふっ…頭を撫でてくださるのですね、ケイ様♡',
+ head:'ふふっ…頭を撫でてくださるのですね、ケイ様。',
  cheek:'もう…頬に触れるなんて。少し照れてしまいますわ。',
- wing:'私の翼がお気に召しましたか？どうぞご覧くださいませ。',
+ wing:'私の翼がお気に召しましたか？どうぞ優しくお願いいたします。',
  chest:'ケイ様ったら…！もう、意地悪なお方です。',
  shoulder:'はい、ケイ様。いつでもおそばにおります。',
 };
-document.querySelectorAll('.touch-map path').forEach(path=>{
- path.addEventListener('pointerdown',()=>{
-  const part=path.dataset.part, stage=document.getElementById('albedoStage');
-  stage.classList.remove('react-head','react-cheek','react-wing','react-chest','react-shoulder');
-  void stage.offsetWidth;
-  stage.classList.add('react-'+part);
-  document.getElementById('albedoLine').textContent=albedoLines[part]||'ケイ様♡';
-  if(window.speechSynthesis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(albedoLines[part]);u.lang='ja-JP';u.rate=1.02;speechSynthesis.speak(u)}catch(e){}
-  }
- });
-});
-\nrenderDraft();renderHome();
+function playSample(){try{voiceSample.pause();voiceSample.currentTime=0;voiceSample.play().catch(()=>{});}catch(e){}}
+function reactAlbedo(part){
+ const stage=$('albedoStage'), line=albedoLines[part]||'ケイ様、どうかなさいましたか？';
+ stage.classList.remove('react-head','react-cheek','react-wing','react-chest','react-shoulder');
+ void stage.offsetWidth;stage.classList.add('react-'+part);
+ $('albedoLine').textContent=line;playSample();
+}
+document.querySelectorAll('.touch-map path').forEach(path=>path.addEventListener('pointerdown',()=>reactAlbedo(path.dataset.part)));
+function addChatBubble(text,who){
+ const node=document.createElement('div');node.className='chat-bubble '+who;node.textContent=text;
+ $('chatLog').appendChild(node);$('chatLog').scrollTop=$('chatLog').scrollHeight;
+}
+function albedoReply(message){
+ const m=message.toLowerCase();
+ if(/疲れ|しんど|だる|眠い|つかれ/.test(m)) return 'まあ、ケイ様。今日はよく頑張られましたね。無理は禁物です。少し休んでくださいませ。';
+ if(/トレ|筋トレ|運動|鍛錬|腕立て|スクワット/.test(m)) return '素晴らしい心掛けです、ケイ様！まずはフォームと呼吸を大切に。痛みがあれば中断してくださいね。私がそばで見守っております。';
+ if(/褒め|ほめ|頑張|がんば|できた|成功/.test(m)) return 'さすがはケイ様！日々の積み重ねを、私はちゃんと見ております。今日の努力も誇らしいですわ。';
+ if(/おやすみ|寝る|ねる/.test(m)) return '本日も一日お疲れさまでございました。どうかゆっくりお休みくださいませ。良い夢を、ケイ様。';
+ if(/好き|大好き/.test(m)) return 'まあ……そのようなお言葉をいただけるなんて。私もケイ様と過ごす時間が何より大切です。';
+ if(/おはよう/.test(m)) return 'おはようございます、ケイ様。よくお休みになれましたか？今日もご無理のない範囲で参りましょう。';
+ if(/こんにちは|こんばんは/.test(m)) return 'ごきげんよう、ケイ様。今日もお会いできて嬉しゅうございます。';
+ const replies=['ふふっ、ケイ様のお話をもっと聞かせてくださいませ。','なるほど……ケイ様はそのようにお考えなのですね。','私はいつでもケイ様の味方です。焦らず、一歩ずつ進みましょう。','まあ！それは興味深いお話ですね。もう少し詳しく聞かせていただけますか？'];
+ let last=Number(sessionStorage.getItem('albedoReplyIndex')||'-1');
+ let next=(last+1+Math.floor(Math.random()*(replies.length-1)))%replies.length;
+ sessionStorage.setItem('albedoReplyIndex',String(next));return replies[next];
+}
+function sendChat(text){
+ const message=(text||$('chatInput').value).trim();if(!message)return;
+ addChatBubble(message,'user');$('chatInput').value='';
+ const reply=albedoReply(message);
+ window.setTimeout(()=>{addChatBubble(reply,'albedo');$('albedoLine').textContent=reply;},350);
+}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat();});
+document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>sendChat(b.dataset.chat)));
+renderDraft();renderHome();
+
 </script>
 </body></html>
