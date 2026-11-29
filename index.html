@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#160f20">
 <title>NAZARICK TRAINING</title>
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#0b0d0e;--panel:#15191b;--panel2:#1c2224;--line:#293033;--text:#f1f4f3;--muted:#899496;--lime:#c6f36a;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
@@ -70,55 +70,35 @@ canvas{width:100%;height:150px;display:block}
 .chat-hints button{flex:0 0 auto;border:1px solid #514332;background:#1c1a1d;color:#dfc17d;border-radius:20px;padding:7px 10px;font-size:11px}
 
 
-/* V22 immersive Albedo home */
-body{background:#100b18;padding:0;min-height:100%;}
+/* V24: calm single-image home, no rotating portraits or decorative touch buttons */
+html,body{min-height:100%;background:#100b18;color:#f7f1fa}
+body{padding:0}
 header{display:none}
 main{max-width:none;margin:0;padding:0}
-#home.view.active{display:flex;flex-direction:column;position:relative;min-height:100svh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 75% 18%,#56315f 0,#21152c 42%,#100b18 100%);}
-#home .eyebrow,#home>.hero,#home>.grid,#home>.sectionhead,#home>#recentList,#home>.card.small{display:none}
-#home .albedo-card{z-index:1}
-#home .chat-panel{z-index:8}
-#home .v22-menu,#home .v22-touch,#home .v22-brand,#home .v22-gear{display:none!important}
-#home .albedo-caption{top:12px;left:12px;right:12px;width:auto;max-width:430px;margin:auto;text-align:center}
-#home .albedo-stage img{object-fit:cover;object-position:center center}
-#home .touch-map path{pointer-events:all;cursor:pointer}
-#home .chat-panel{bottom:calc(10px + env(safe-area-inset-bottom))}
-#home .chat-hints{gap:6px}
-#home .chat-hints button{font-size:10px;padding:7px 9px}
 .tabs{display:none}
-body:not(:has(#home.view.active)) .tabs{display:flex}
-#home .albedo-card{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;}
-#home .albedo-stage{position:absolute;inset:0;max-width:none;width:100%;height:100%;border-radius:0;overflow:hidden;}
-#home .albedo-stage img{width:100%;height:100%;object-fit:cover;object-position:center 22%;}
-#home .touch-map{inset:0;width:100%;height:100%;}
-#home .touch-map path{stroke-width:0;}
-#home .albedo-caption{position:absolute;top:14px;right:14px;width:min(54%,330px);padding:13px 15px;background:rgba(19,12,25,.76);border:1px solid rgba(245,226,255,.7);border-radius:17px;color:#fff;backdrop-filter:blur(10px);box-shadow:0 8px 28px #0005;}
-#home .albedo-caption b{color:#f1d8a0;font-size:12px;letter-spacing:1px}
-#home .albedo-caption span{font-size:14px;line-height:1.55}
-#home .albedo-card>div[style]{display:none!important}
-#home .albedo-card>.small{display:none!important}
-#home .chat-panel{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;padding:10px 12px;background:rgba(28,17,35,.82);border:1px solid rgba(226,198,255,.55);border-radius:20px;backdrop-filter:blur(14px);z-index:4;}
-#home .chat-head{margin-bottom:4px}
-#home .chat-head b{font-size:10px;letter-spacing:1.4px}
-#home .chat-log{max-height:105px;min-height:36px;overflow:auto;padding:2px 1px 7px}
-#home .chat-bubble{font-size:12px;padding:7px 10px}
-#home .chat-compose input{background:rgba(255,255,255,.12);border-color:#a58ab8;color:white;border-radius:25px;padding:13px 15px;font-size:14px}
+#home.view.active{display:block;position:relative;min-height:100svh;height:100svh;overflow:hidden;background:#100b18}
+#home .eyebrow,#home>.hero,#home>.grid,#home>.sectionhead,#home>#recentList,#home>.card.small{display:none!important}
+#home .albedo-card{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;z-index:1}
+#home .albedo-stage{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#392642,#100b18 72%)}
+#home .albedo-stage img{display:block;width:100%;height:100%;object-fit:contain;object-position:center center;transition:transform .2s ease,filter .2s ease}
+#home .albedo-caption{position:absolute;top:12px;left:12px;right:12px;width:auto;max-width:520px;margin:auto;padding:9px 13px;text-align:center;background:rgba(18,12,24,.72);border:1px solid rgba(225,203,160,.45);border-radius:13px;color:#fff;backdrop-filter:blur(8px);z-index:3}
+#home .albedo-caption b{display:block;color:#f1d8a0;font-size:12px;letter-spacing:1px;margin-bottom:3px}
+#home .albedo-caption span{font-size:13px;line-height:1.45}
+#home .touch-map{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#home .touch-map path{fill:transparent;stroke:transparent;stroke-width:0;pointer-events:all;cursor:pointer}
+#home .touch-map path:active{fill:rgba(230,190,100,.12)}
+#home .chat-panel{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;padding:11px 12px;background:rgba(24,17,30,.94);border:1px solid rgba(210,185,145,.55);border-radius:17px;backdrop-filter:blur(12px);z-index:5}
+#home .chat-head{margin:0 0 6px}
+#home .chat-head b{font-size:10px;letter-spacing:1.1px}
+#home .chat-log{max-height:92px;min-height:30px;overflow:auto;padding:2px 1px 6px}
+#home .chat-bubble{font-size:12px;padding:7px 9px}
+#home .chat-compose input{min-width:0;flex:1;background:rgba(255,255,255,.1);border-color:#8b7897;color:#fff;border-radius:22px;padding:12px 14px;font-size:16px}
 #home .chat-compose input::placeholder{color:#c8b9d0}
-#home .chat-compose .btn{border-radius:14px;background:linear-gradient(135deg,#a45bff,#6d2cc6);color:#fff;padding:13px 17px}
-#home .chat-hints{padding-top:7px}
-#home .chat-hints button{border-color:#80649a;background:#2a1b35;color:#f0d9ff}
-.v22-brand{position:absolute;top:15px;left:14px;z-index:5;padding:8px 10px;border:1px solid #b99562;border-radius:9px;background:#211523c9;color:#f2d8b0;font-family:Georgia,serif;font-weight:800;letter-spacing:1.4px;font-size:14px;text-shadow:0 2px 6px #000}
-.v22-menu{position:absolute;left:12px;top:105px;z-index:5;display:flex;flex-direction:column;gap:9px}
-.v22-menu button,.v22-touch button,.v22-gear{border:1px solid #9a70c7;background:rgba(28,15,44,.78);color:#fff;backdrop-filter:blur(8px);box-shadow:0 4px 16px #0006;cursor:pointer}
-.v22-menu button{width:64px;min-height:64px;border-radius:17px;font-size:11px;font-weight:750;line-height:1.25;padding:6px 3px}
-.v22-menu strong{display:block;font-size:21px;margin-bottom:3px}
-.v22-gear{position:absolute;right:14px;top:14px;z-index:6;width:48px;height:48px;border-radius:50%;font-size:23px}
-.v22-touch{position:absolute;right:10px;top:42%;z-index:5;display:flex;flex-direction:column;gap:8px}
-.v22-touch button{width:54px;min-height:54px;border-radius:50%;font-size:10px;font-weight:700;padding:4px}
-.v22-touch b{display:block;font-size:18px}
-.v22-touch button:active,.v22-menu button:active{background:#7440a5;transform:scale(.96)}
-@media(min-width:700px){#home .albedo-stage img{object-position:center 20%}.v22-menu button{width:76px;min-height:72px}.v22-touch button{width:62px;min-height:62px}}
-@media(max-height:700px){.v22-menu{top:82px;gap:5px}.v22-menu button{min-height:52px}.v22-touch{top:36%;gap:5px}.v22-touch button{min-height:46px;width:48px}#home .chat-log{max-height:70px}}
+#home .chat-compose .btn{border-radius:12px;background:#8052a8;color:#fff;padding:12px 15px}
+#home .chat-hints{display:none!important}
+#train.view.active,#body.view.active,#history.view.active,#settings.view.active{display:block;min-height:100svh;padding:20px 16px 100px;max-width:680px;margin:0 auto;background:#100b18}
+body:not(:has(#home.view.active)) .tabs{display:flex}
+@media(max-height:680px){#home .chat-log{max-height:62px}#home .albedo-caption{top:7px;padding:7px 10px}}
 
 </style>
 </head>
