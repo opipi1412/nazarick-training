@@ -73,6 +73,8 @@ canvas{width:100%;height:150px;display:block}
    </svg>
   </div>
   <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">ケイ様、お帰りなさいませ。今日も鍛錬を始めましょう。</span></div>
+  <div style="display:flex;justify-content:center;margin:10px 0 4px"><button class="btn secondary" type="button" id="playAlbedoVoice">▶ アルベドの声を聴く</button></div>
+  <audio id="albedoVoiceSample" preload="none" src="albedo-voice-sample.mp3"></audio>
   <div class="small muted" style="text-align:center">アルベドの画像を直接タップしてください</div>
  </div>
  <div class="eyebrow">YOUR TRAINING SPACE</div><h1>積み重ねを、<br>記録に変える。</h1>
@@ -170,6 +172,8 @@ const $=id=>document.getElementById(id);
 function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions));localStorage.setItem('iron_bodies',JSON.stringify(bodies))}
 function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})}
 $('todayLabel').textContent=today().toUpperCase();
+const voiceSample=$('albedoVoiceSample');
+$('playAlbedoVoice').addEventListener('click',async()=>{try{voiceSample.currentTime=0;await voiceSample.play()}catch(e){toast('音声を再生できませんでした。もう一度お試しください。')}});
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();window.scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
 $('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
