@@ -44,15 +44,14 @@ canvas{width:100%;height:150px;display:block}
 .brand{letter-spacing:1.8px}.brand span{color:#d7b5ff}
 #home{padding:0;margin:-20px -16px 0}
 .naz-home{position:relative;min-height:calc(100vh - 150px);min-height:680px;overflow:hidden;background:#160d20;border-radius:0 0 22px 22px}
-.naz-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.naz-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;cursor:pointer}
 .naz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,16,.50),transparent 27%,transparent 65%,rgba(10,4,16,.84))}
 .naz-title{position:absolute;top:18px;left:16px;font-weight:900;letter-spacing:1.8px;font-size:20px;text-shadow:0 2px 8px #000}
 .naz-title span{display:block;color:#f4d9b5;font-size:12px;letter-spacing:3px}
-.naz-greeting{position:absolute;right:14px;top:86px;max-width:58%;padding:13px 14px;border:1px solid rgba(255,255,255,.75);border-radius:16px;background:rgba(20,8,28,.72);font-size:14px;line-height:1.65;backdrop-filter:blur(8px)}
+.naz-greeting{position:absolute;right:12px;top:76px;max-width:48%;padding:10px 12px;border:1px solid rgba(255,255,255,.65);border-radius:14px;background:rgba(20,8,28,.76);font-size:13px;line-height:1.55;backdrop-filter:blur(8px);opacity:0;transform:translateY(-5px);transition:opacity .25s,transform .25s;pointer-events:none}.naz-greeting.show{opacity:1;transform:translateY(0)}
 .naz-side{position:absolute;left:12px;top:190px;display:grid;gap:9px;width:105px}
 .naz-action{border:1px solid rgba(221,186,255,.65);background:rgba(22,8,36,.78);color:white;border-radius:15px;padding:12px 7px;text-align:center;font-weight:800;font-size:13px;backdrop-filter:blur(8px);min-height:60px}
-.naz-touch{position:absolute;right:10px;bottom:112px;display:grid;gap:8px}
-.naz-touch button{border:1px solid rgba(221,186,255,.8);background:rgba(22,8,36,.82);color:white;border-radius:50%;width:57px;height:57px;font-size:11px;font-weight:800}
+
 .naz-chat{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:8px;padding:8px;border:1px solid rgba(255,255,255,.75);border-radius:18px;background:rgba(25,12,34,.82);backdrop-filter:blur(10px)}
 .naz-chat input{min-width:0;background:transparent;border:0;color:white}.naz-chat button{border:0;border-radius:12px;background:#8b48ce;color:white;font-size:20px;padding:0 17px}
 .naz-sub{font-size:11px;color:#eadcf5;margin:10px 0 0;text-align:center}
@@ -66,21 +65,14 @@ canvas{width:100%;height:150px;display:block}
 <main>
 <section class="view active" id="home">
  <div class="naz-home">
-  <img class="naz-art" src="assets/albedo-home.png" alt="NAZARICK TRAININGのアルベド">
+  <img class="naz-art" id="albedoArt" src="assets/albedo-home.png" alt="NAZARICK TRAININGのアルベド" role="button" tabindex="0" aria-label="アルベドに触れる">
   <div class="naz-shade"></div>
   <div class="naz-title">NAZARICK <span>TRAINING</span></div>
   <div class="naz-greeting" id="albedoGreeting">ケイ様……♡<br>お帰りなさいませ。今日も私がお側でお支えします。</div>
   <div class="naz-side">
-   <button class="naz-action" onclick="showView('train')">🏋️<br>筋トレ記録</button>
    <button class="naz-action" onclick="showView('body')">📈<br>身体データ</button>
    <button class="naz-action" onclick="showView('history')">📖<br>トレーニング履歴</button>
    <button class="naz-action" onclick="showView('settings')">⚙️<br>設定・バックアップ</button>
-  </div>
-  <div class="naz-touch">
-   <button onclick="albedoTouch('なでる')">✋<br>なでる</button>
-   <button onclick="albedoTouch('ほっぺ')">♡<br>ほっぺ</button>
-   <button onclick="albedoTouch('胸元')">✧<br>胸元</button>
-   <button onclick="albedoTouch('翼')">羽<br>翼</button>
   </div>
   <form class="naz-chat" id="nazChatForm"><input id="nazChatInput" placeholder="アルベドに話しかけてみましょう…" autocomplete="off"><button aria-label="送信">➤</button></form>
  </div>
@@ -93,6 +85,7 @@ canvas{width:100%;height:150px;display:block}
   </div>
   <div class="sectionhead"><h2>最近の記録</h2><button class="btn ghost" onclick="showView('history')">すべて見る</button></div>
   <div class="card" id="recentList"><div class="empty">まだ記録がありません。</div></div>
+  <div style="text-align:right;margin:14px 2px 4px"><button class="btn ghost" style="font-size:11px;padding:9px 12px;opacity:.72" onclick="showView('train')">トレーニングを記録する　→</button></div>
  </div>
 </section>
 <section class="view" id="train">
@@ -172,60 +165,35 @@ const $=id=>document.getElementById(id);
 function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions));localStorage.setItem('iron_bodies',JSON.stringify(bodies))}
 function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})}
 $('todayLabel').textContent=today().toUpperCase();
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();if(v==='train')playAlbedoVoice('trainingStart');window.scrollTo(0,0)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();if(v==='train')playAlbedoVoice('trainingStart','ケイ様、トレーニングを始めましょう。私がお側で見守ります。');window.scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
 $('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
-function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft();playAlbedoVoice('training')}
+function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft();playAlbedoVoice('training','良い調子です、ケイ様。その調子で続けましょう。')}
 function renderDraft(){$('draftCount').textContent=draft.length+' EXERCISES';$('draftList').innerHTML=draft.length?draft.map((x,i)=>`<div class="listitem between"><div><b>${x.name}</b><div class="small muted">${x.weight?x.weight+' kg × ':''}${x.reps} 回 × ${x.sets} セット</div></div><button class="danger" onclick="draft.splice(${i},1);renderDraft()">削除</button></div>`).join(''):'<div class="empty">種目を追加するとここに表示されます。</div>'}
 function saveSession(){
  if(!draft.length){toast('種目を1つ以上追加してください');return}
  sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});
  persist();draft=[];renderDraft();renderHome();$('sessionName').value='自宅トレーニング';
- toast('トレーニングを保存しました！');playAlbedoVoice('finish');showView('home');
+ toast('トレーニングを保存しました！');playAlbedoVoice('finish','本日の鍛錴、お疲れさまでございました。');showView('home');
 }
 
-// アルベド音声台本 第1弾：01〜52を台本番号どおりに分類
-// ファイル名は audio/01.m4a ～ audio/52.m4a
-const voiceGroups={
- greeting:[1,2,3,4,5,6,7,8],
- joy:[9,10,11,12,13,14],
- care:[15,16,17,18,19,20],
- touch:[21,22,23,24,25,26,27,28],
- trainingStart:[29,30,31,32],
- training:[33,34,35,36,37,38],
- finish:[39,40,41,42,43],
- achievement:[44,45,46,47,48],
- bedtime:[49,50,51,52]
-};
-const voiceBags={};
-const albedoAudio=new Audio();
-albedoAudio.preload='none';
-function playAlbedoVoice(scene='greeting'){
- const group=voiceGroups[scene]||voiceGroups.greeting;
- if(!voiceBags[scene]||!voiceBags[scene].length){voiceBags[scene]=[...group].sort(()=>Math.random()-.5)}
- const n=voiceBags[scene].pop();
- albedoAudio.pause();albedoAudio.src='audio/'+String(n).padStart(2,'0')+'.m4a';albedoAudio.currentTime=0;
- albedoAudio.play().catch(()=>toast('音声を再生できません。audioフォルダとファイル名をご確認ください'));
-}
-function albedoTouch(part){
- const lines={
-  なでる:'ふふっ、頭を撫でてくださるのですね。もっとお願いいたします。',
-  ほっぺ:'頬に触れるなんて……ケイ様は本当にお優しいのですね。',
-  胸元:'もう……いたずら好きなのですね、ケイ様。',
-  翼:'翼に触れてみたいのですか？どうぞ、優しくお願いいたします。'
- };
- $('albedoGreeting').textContent=lines[part]||'ケイ様……♡';
- playAlbedoVoice('touch');
-}
+// 音声番号と場面カテゴリを固定対応。各カテゴリ内で重複しにくい順に再生
+const voiceGroups={greeting:[1,2,3,4,5,6,7,8],joy:[9,10,11,12,13,14],care:[15,16,17,18,19,20],touch:[21,22,23,24,25,26,27,28],trainingStart:[29,30,31,32],training:[33,34,35,36,37,38],finish:[39,40,41,42,43],achievement:[44,45,46,47,48],bedtime:[49,50,51,52]};
+const voiceBags={};const albedoAudio=new Audio();albedoAudio.preload='none';let bubbleTimer=null;
+function showAlbedoBubble(text){const b=$('albedoGreeting');b.textContent=text;b.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>b.classList.remove('show'),4200)}
+function playAlbedoVoice(scene='greeting',caption='ケイ様……♡'){const group=voiceGroups[scene]||voiceGroups.greeting;if(!voiceBags[scene]||!voiceBags[scene].length)voiceBags[scene]=[...group].sort(()=>Math.random()-.5);const n=voiceBags[scene].pop();showAlbedoBubble(caption);albedoAudio.pause();albedoAudio.src='audio/'+String(n).padStart(2,'0')+'.m4a';albedoAudio.currentTime=0;albedoAudio.play().catch(()=>toast('音声を再生できません。audioフォルダをご確認ください'));}
+// アルベド画像そのものをタップ（専用タッチボタンなし）
+function touchAlbedo(){playAlbedoVoice('touch','ケイ様……そんなに見つめられると、照れてしまいます……♡')}
+$('albedoArt').addEventListener('click',touchAlbedo);$('albedoArt').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touchAlbedo()}});
 $('nazChatForm').addEventListener('submit',e=>{
  e.preventDefault();const v=$('nazChatInput').value.trim();if(!v)return;
- $('albedoGreeting').textContent='ケイ様、「'+v+'」ですね。承知いたしました。私に何なりとお申し付けくださいませ♡';
+ const reply='ケイ様、「'+v+'」ですね。私に何なりとお申し付けくださいませ♡';
  $('nazChatInput').value='';
  const t=v.toLowerCase();
- if(/おやすみ|寝る|就寝|眠い|ねむい/.test(t))playAlbedoVoice('bedtime');
- else if(/疲れ|つかれ|休み|痛い|大丈夫|失敗|不安/.test(t))playAlbedoVoice('care');
- else if(/褒め|ほめ|好き|かわいい|可愛い|嬉し/.test(t))playAlbedoVoice('joy');
- else playAlbedoVoice('greeting');
+ if(/おやすみ|寝る|就寝|眠い|ねむい/.test(t))playAlbedoVoice('bedtime',reply);
+ else if(/疲れ|つかれ|休み|痛い|大丈夫|失敗|不安/.test(t))playAlbedoVoice('care',reply);
+ else if(/褒め|ほめ|好き|かわいい|可愛い|嬉し/.test(t))playAlbedoVoice('joy',reply);
+ else playAlbedoVoice('greeting',reply);
 });
 
 function saveBody(){let w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(!Number.isFinite(w)&&!Number.isFinite(f)&&!Number.isFinite(m)){toast('数値を1つ以上入力してください');return}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();$('bodyWeight').value='';$('bodyFat').value='';$('muscle').value='';renderBody();renderHome();toast('身体データを保存しました')}
