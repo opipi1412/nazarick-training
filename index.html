@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d0e">
+<meta name="theme-color" content="#160f20">
 <title>NAZARICK TRAINING</title>
 <link rel="manifest" href="manifest.json">
 <style>
@@ -69,6 +69,46 @@ canvas{width:100%;height:150px;display:block}
 .chat-hints{display:flex;gap:7px;overflow-x:auto;padding:10px 0 0}
 .chat-hints button{flex:0 0 auto;border:1px solid #514332;background:#1c1a1d;color:#dfc17d;border-radius:20px;padding:7px 10px;font-size:11px}
 
+
+/* V22 immersive Albedo home */
+body{background:#100b18;padding:0;min-height:100%;}
+header{display:none}
+main{max-width:none;margin:0;padding:0}
+#home.view.active{display:flex;flex-direction:column;position:relative;min-height:100svh;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 75% 18%,#56315f 0,#21152c 42%,#100b18 100%);}
+#home .eyebrow,#home>.hero,#home>.grid,#home>.sectionhead,#home>#recentList,#home>.card.small{display:none}
+#home .albedo-card{position:absolute;inset:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;}
+#home .albedo-stage{position:absolute;inset:0;max-width:none;width:100%;height:100%;border-radius:0;overflow:hidden;}
+#home .albedo-stage img{width:100%;height:100%;object-fit:cover;object-position:center 22%;}
+#home .touch-map{inset:0;width:100%;height:100%;}
+#home .touch-map path{stroke-width:0;}
+#home .albedo-caption{position:absolute;top:14px;right:14px;width:min(54%,330px);padding:13px 15px;background:rgba(19,12,25,.76);border:1px solid rgba(245,226,255,.7);border-radius:17px;color:#fff;backdrop-filter:blur(10px);box-shadow:0 8px 28px #0005;}
+#home .albedo-caption b{color:#f1d8a0;font-size:12px;letter-spacing:1px}
+#home .albedo-caption span{font-size:14px;line-height:1.55}
+#home .albedo-card>div[style]{display:none!important}
+#home .albedo-card>.small{display:none!important}
+#home .chat-panel{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;padding:10px 12px;background:rgba(28,17,35,.82);border:1px solid rgba(226,198,255,.55);border-radius:20px;backdrop-filter:blur(14px);z-index:4;}
+#home .chat-head{margin-bottom:4px}
+#home .chat-head b{font-size:10px;letter-spacing:1.4px}
+#home .chat-log{max-height:105px;min-height:36px;overflow:auto;padding:2px 1px 7px}
+#home .chat-bubble{font-size:12px;padding:7px 10px}
+#home .chat-compose input{background:rgba(255,255,255,.12);border-color:#a58ab8;color:white;border-radius:25px;padding:13px 15px;font-size:14px}
+#home .chat-compose input::placeholder{color:#c8b9d0}
+#home .chat-compose .btn{border-radius:14px;background:linear-gradient(135deg,#a45bff,#6d2cc6);color:#fff;padding:13px 17px}
+#home .chat-hints{padding-top:7px}
+#home .chat-hints button{border-color:#80649a;background:#2a1b35;color:#f0d9ff}
+.v22-brand{position:absolute;top:15px;left:14px;z-index:5;padding:8px 10px;border:1px solid #b99562;border-radius:9px;background:#211523c9;color:#f2d8b0;font-family:Georgia,serif;font-weight:800;letter-spacing:1.4px;font-size:14px;text-shadow:0 2px 6px #000}
+.v22-menu{position:absolute;left:12px;top:105px;z-index:5;display:flex;flex-direction:column;gap:9px}
+.v22-menu button,.v22-touch button,.v22-gear{border:1px solid #9a70c7;background:rgba(28,15,44,.78);color:#fff;backdrop-filter:blur(8px);box-shadow:0 4px 16px #0006;cursor:pointer}
+.v22-menu button{width:64px;min-height:64px;border-radius:17px;font-size:11px;font-weight:750;line-height:1.25;padding:6px 3px}
+.v22-menu strong{display:block;font-size:21px;margin-bottom:3px}
+.v22-gear{position:absolute;right:14px;top:14px;z-index:6;width:48px;height:48px;border-radius:50%;font-size:23px}
+.v22-touch{position:absolute;right:10px;top:42%;z-index:5;display:flex;flex-direction:column;gap:8px}
+.v22-touch button{width:54px;min-height:54px;border-radius:50%;font-size:10px;font-weight:700;padding:4px}
+.v22-touch b{display:block;font-size:18px}
+.v22-touch button:active,.v22-menu button:active{background:#7440a5;transform:scale(.96)}
+@media(min-width:700px){#home .albedo-stage img{object-position:center 20%}.v22-menu button{width:76px;min-height:72px}.v22-touch button{width:62px;min-height:62px}}
+@media(max-height:700px){.v22-menu{top:82px;gap:5px}.v22-menu button{min-height:52px}.v22-touch{top:36%;gap:5px}.v22-touch button{min-height:46px;width:48px}#home .chat-log{max-height:70px}}
+
 </style>
 </head>
 <body>
@@ -77,6 +117,22 @@ canvas{width:100%;height:150px;display:block}
 <section class="view active" id="home">
  <div class="eyebrow">GUARDIAN OF YOUR TRAINING</div>
  <div class="albedo-card" id="albedoCard">
+ <div class="v22-brand">♛ NAZARICK<br>TRAINING</div>
+ <button class="v22-gear" type="button" onclick="showView('settings')" aria-label="設定">⚙</button>
+ <nav class="v22-menu" aria-label="メインメニュー">
+  <button type="button" onclick="showView('train')"><strong>♜</strong>筋トレ<br>記録</button>
+  <button type="button" onclick="showView('body')"><strong>▥</strong>進捗<br>確認</button>
+  <button type="button" onclick="showView('history')"><strong>▤</strong>会話・記録<br>履歴</button>
+  <button type="button" onclick="showView('home');playVoice(9)"><strong>♡</strong>お気に入り</button>
+ </nav>
+ <div class="v22-touch" aria-label="アルベドに触れる">
+  <button type="button" onclick="reactAlbedo('head')"><b>✋</b>なでる</button>
+  <button type="button" onclick="reactAlbedo('cheek')"><b>♡</b>ほっぺ</button>
+  <button type="button" onclick="reactAlbedo('chest')"><b>✧</b>胸</button>
+  <button type="button" onclick="reactAlbedo('wing')"><b>🪽</b>翼</button>
+  <button type="button" onclick="reactAlbedo('shoulder')"><b>↶</b>戻る</button>
+ </div>
+ 
   <div class="albedo-stage" id="albedoStage">
    <img src="albedo.png" alt="アルベドの立ち絵" id="albedoImg">
    <svg class="touch-map" viewBox="0 0 512 512" aria-label="アルベドに触れて反応させる">
@@ -87,7 +143,7 @@ canvas{width:100%;height:150px;display:block}
     <path data-part="shoulder" d="M55 285 L145 275 160 450 55 460Z M365 275 L455 285 455 460 350 450Z"/>
    </svg>
   </div>
-  <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">ケイ様、お帰りなさいませ。今日も鍛錬を始めましょう。</span></div>
+  <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">ケイ様…♡ また来てくださったのですね。嬉しいです…♡</span></div>
   <div style="display:flex;justify-content:center;margin:10px 0 4px"><button class="btn secondary" type="button" id="playAlbedoVoice">▶ アルベドの声を聴く</button></div>
   <audio id="albedoVoiceSample" preload="none" src="audio/01.m4a"></audio>
   <div class="small muted" id="voiceStatus" style="text-align:center;margin-top:5px">アルベドの個別ボイス 52種</div>
