@@ -101,59 +101,62 @@ body:not(:has(#home.view.active)) .tabs{display:flex}
 @media(max-height:680px){#home .chat-log{max-height:62px}#home .albedo-caption{top:7px;padding:7px 10px}}
 
 </style>
+
+<style id="v25-overrides">
+html,body{background:#09080d!important;color:#f5eee2!important;min-height:100%;}
+body{padding-bottom:0!important;}
+body>header{display:none!important}
+main{padding:0!important;margin:0!important;max-width:none!important}
+#home.view.active{display:flex;flex-direction:column;min-height:100svh;height:100svh;max-width:none;padding:0 0 env(safe-area-inset-bottom)!important;background:#09080d;overflow:hidden}
+.home-scene{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:8px 12px 4px}
+.home-albedo{position:relative;flex:1;min-height:0;max-width:560px;width:100%;margin:0 auto;overflow:hidden;border:1px solid #6c5734;border-radius:16px;background:#17111d}
+.home-albedo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:filter .18s ease,transform .18s ease}
+.touch-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.touch-map path{fill:transparent;stroke:transparent;pointer-events:all;cursor:pointer;touch-action:manipulation}
+.home-albedo.react-head img,.home-albedo.react-cheek img,.home-albedo.react-wing img,.home-albedo.react-chest img,.home-albedo.react-shoulder img{filter:brightness(1.07) saturate(1.08);transform:scale(1.012)}
+.albedo-caption{flex:0 0 auto;padding:8px 8px 5px;color:#f2e6d1;display:flex;gap:5px;flex-direction:column}
+.albedo-caption b{color:#e1c27e;font-size:13px}.albedo-caption span{font-size:13px;line-height:1.45}
+.home-chat{flex:0 0 auto;margin:0!important;border-radius:16px 16px 0 0!important;border-bottom:0!important;padding:9px 12px calc(10px + env(safe-area-inset-bottom))!important;background:#15131a!important}
+.home-chat .chat-head{margin-bottom:5px}.home-chat .chat-log{max-height:96px;min-height:42px;padding:3px 2px 7px;gap:5px}.home-chat .chat-bubble{font-size:12px;padding:7px 10px}
+.home-chat .chat-compose input{font-size:16px;min-height:42px}.home-chat .chat-compose button{min-height:42px;padding:8px 13px}
+.home-chat .chat-hints{font-size:11px;color:#a9a2ad;padding:5px 2px 0;white-space:normal}
+.home-legacy{display:none!important}
+.tabs{display:none!important}
+#train.view.active,#body.view.active,#history.view.active,#settings.view.active{min-height:100svh;padding:18px 14px 30px!important;max-width:680px;margin:0 auto;background:#100b18}
+@media(max-height:700px){.home-chat .chat-log{max-height:62px}.home-scene{padding-top:4px}.albedo-caption{padding-top:4px}}
+</style>
+
 </head>
 <body>
 <header><div class="brand">NAZARICK <span>TRAINING</span></div><div class="date" id="todayLabel"></div></header>
 <main>
 <section class="view active" id="home">
- <div class="eyebrow">GUARDIAN OF YOUR TRAINING</div>
- <div class="albedo-card" id="albedoCard">
-
-  <div class="albedo-stage" id="albedoStage">
-   <img src="albedo.png" alt="アルベドの立ち絵" id="albedoImg">
-   <svg class="touch-map" viewBox="0 0 512 512" preserveAspectRatio="none" aria-label="アルベドの身体に直接触れて反応させる">
-    <path data-part="head" d="M112 12 L370 12 410 170 350 238 145 220 78 132Z"/>
-    <path data-part="cheek" d="M110 170 L245 160 250 270 105 282Z"/>
-    <path data-part="wing" d="M0 220 L100 205 125 475 0 500Z M395 205 L512 220 512 500 390 475Z"/>
-    <path data-part="shoulder" d="M35 270 L145 265 165 420 45 440Z M365 265 L477 270 467 440 347 420Z"/>
-    <path data-part="chest" d="M145 270 L370 270 400 430 112 430Z"/>
+ <div class="home-scene">
+  <div class="home-albedo" id="albedoStage">
+   <img src="albedo-home-clean.jpg" alt="アルベド" id="albedoImg">
+   <svg class="touch-map" viewBox="0 0 412 512" preserveAspectRatio="none" aria-label="アルベドに触れる">
+    <path data-part="head" d="M70 15 L330 15 L390 170 L330 245 L100 245 L25 150Z"/>
+    <path data-part="cheek" d="M80 120 L230 115 L250 245 L75 260Z"/>
+    <path data-part="shoulder" d="M5 245 L105 235 L140 370 L25 410Z M300 230 L410 245 L410 410 L285 375Z"/>
+    <path data-part="chest" d="M105 245 L310 245 L360 410 L65 410Z"/>
+    <path data-part="wing" d="M0 180 L45 190 L60 500 L0 512Z M360 170 L412 180 L412 512 L350 500Z"/>
    </svg>
   </div>
-  <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">ケイ様…♡ また来てくださったのですね。嬉しいです…♡</span></div>
-  <audio id="albedoVoiceSample" preload="none"></audio>
- 
+  <div class="albedo-caption"><b>アルベド</b><span id="albedoLine">お帰りなさいませ、ケイ様。今日もおそばにおります。</span></div>
  </div>
- <section class="chat-panel" aria-label="アルベドとの会話">
+ <section class="chat-panel home-chat" aria-label="アルベドとの会話">
   <div class="chat-head"><b>NAZARICK PRIVATE CHAT</b><span class="small muted">ALBEDO</span></div>
-  <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-bubble albedo">お帰りなさいませ、ケイ様。今日もお会いできて幸せです。</div></div>
+  <div class="chat-log" id="chatLog" aria-live="polite"><div class="chat-bubble albedo">お帰りなさいませ、ケイ様。今日は何をいたしましょう？</div></div>
   <form class="chat-compose" id="chatForm">
-   <input id="chatInput" maxlength="180" autocomplete="off" placeholder="アルベドに話しかける…" aria-label="メッセージ">
+   <input id="chatInput" maxlength="180" autocomplete="off" placeholder="アルベドに話しかける… 例：筋トレ記録" aria-label="メッセージ">
    <button class="btn" type="submit">送信</button>
   </form>
-  <div class="chat-hints">
-   <button type="button" data-chat="筋トレ記録を開いて">筋トレ記録</button>
-   <button type="button" data-chat="身体データを開いて">身体データ</button>
-   <button type="button" data-chat="履歴を見せて">履歴</button>
-  </div>
+  <div class="chat-hints"><span>「筋トレ記録」「身体データ」「履歴」と話しかけてください</span></div>
  </section>
- <div class="eyebrow">YOUR TRAINING SPACE</div><h1>積み重ねを、<br>記録に変える。</h1>
- <div class="card hero">
-  <div class="eyebrow">TODAY'S SESSION</div><div class="big" id="homeWorkout">今日のトレーニング</div>
-  <p id="homeSub">自宅で一歩ずつ。前回の自分を超えよう。</p>
-  <button class="btn" onclick="showView('train')">トレーニングを記録する　→</button>
+ <div class="home-legacy" aria-hidden="true">
+  <div id="homeWorkout"></div><div id="homeSub"></div><div id="weekCount"></div><div id="totalCount"></div><div id="latestWeight"></div><div id="latestFat"></div><div id="recentList"></div>
  </div>
- <div class="grid">
-  <div class="stat"><span>今週のトレーニング</span><strong id="weekCount">0<span class="small"> 回</span></strong></div>
-  <div class="stat"><span>累計セッション</span><strong id="totalCount">0<span class="small"> 回</span></strong></div>
-  <div class="stat"><span>最新の体重</span><strong id="latestWeight">--<span class="small"> kg</span></strong></div>
-  <div class="stat"><span>最新の体脂肪率</span><strong id="latestFat">--<span class="small"> %</span></strong></div>
- </div>
- <div class="sectionhead"><h2>最近の記録</h2><button class="btn ghost" onclick="showView('history')">すべて見る</button></div>
- <div class="card" id="recentList"><div class="empty">まだ記録がありません。最初のセッションを始めよう。</div></div>
- <div class="sectionhead"><h2>QUICK NOTE</h2></div>
- <div class="card small muted">記録はこのiPhoneのブラウザ内に保存されます。アカウント登録は不要です。</div>
 </section>
-
 <section class="view" id="train">
  <div class="eyebrow">WORKOUT TRACKER</div><h1>トレーニング</h1>
  <div class="card">
@@ -207,7 +210,7 @@ body:not(:has(#home.view.active)) .tabs{display:flex}
  </div>
 </section>
 </main>
-<nav class="tabs">
+<nav class="tabs" aria-hidden="true">
  <button class="tab active" data-view="home" onclick="showView('home')"><b>⌂</b>ホーム</button>
  <button class="tab" data-view="train" onclick="showView('train')"><b>＋</b>記録</button>
  <button class="tab" data-view="body" onclick="showView('body')"><b>◒</b>身体</button>
@@ -232,10 +235,11 @@ function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions)
 function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})}
 $('todayLabel').textContent=today().toUpperCase();
 const voiceSample=$('albedoVoiceSample');
+voiceSample.addEventListener('error',()=>toast('音声ファイルを読み込めません。GitHubのaudioフォルダを確認してください。'));
 function playVoice(id){
  const n=Math.max(1,Math.min(52,Number(id)||1));
- voiceSample.pause();voiceSample.src=`audio/${String(n).padStart(2,'0')}.m4a`;voiceSample.load();
- voiceSample.play().catch(()=>toast('音声を再生できませんでした。'));
+ voiceSample.pause();voiceSample.src=`./audio/${String(n).padStart(2,'0')}.m4a`;voiceSample.load();
+ const attempt=voiceSample.play(); if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>toast(`音声${String(n).padStart(2,'0')}を再生できません。音声ファイルの公開状態を確認してください。`));
 }
 // 音声は会話・タッチ内容に応じて個別クリップを再生
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();window.scrollTo(0,0)}
@@ -303,13 +307,13 @@ function voiceForMessage(message){
  if(/好き|大好き/.test(m)) return 14;
  if(/おはよう/.test(m)) return 2;
  if(/こんにちは|こんばんは/.test(m)) return 3;
- return [4,6,8,11,12,17,18,20,21,24,28,31,32,33,34,35,36,37,38,40,41,42,43,45,46,47,48,49,51,52][Math.floor(Math.random()*30)];
+ return 1+Math.floor(Math.random()*52);
 }
 
 function sendChat(text){
  const message=(text||$('chatInput').value).trim();if(!message)return;
- if(/筋トレ記録|トレーニング記録|記録を開/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('かしこまりました、ケイ様。トレーニング記録をお開きします。','albedo');playVoice(29);setTimeout(()=>showView('train'),250);return}
- if(/身体データ|体重.*記録/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('身体の記録ですね。こちらへどうぞ、ケイ様。','albedo');playVoice(44);setTimeout(()=>showView('body'),250);return}
+ if(/筋トレ記録|トレーニング記録|記録を開|記録/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('かしこまりました、ケイ様。トレーニング記録をお開きします。','albedo');playVoice(29);setTimeout(()=>showView('train'),250);return}
+ if(/身体データ|体重.*記録|身体/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('身体の記録ですね。こちらへどうぞ、ケイ様。','albedo');playVoice(44);setTimeout(()=>showView('body'),250);return}
  if(/履歴|過去.*記録/.test(message)){addChatBubble(message,'user');$('chatInput').value='';addChatBubble('これまでの歩みを一緒に振り返りましょう。','albedo');playVoice(9);setTimeout(()=>showView('history'),250);return}
  addChatBubble(message,'user');$('chatInput').value='';
  const reply=albedoReply(message);
