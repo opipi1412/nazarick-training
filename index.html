@@ -218,6 +218,7 @@ main{padding:0!important;margin:0!important;max-width:none!important}
  <button class="tab" data-view="settings" onclick="showView('settings')"><b>⚙</b>設定</button>
 </nav>
 <div class="toast" id="toast"></div>
+<audio id="albedoVoiceSample" preload="none" playsinline></audio>
 <script>
 const exercises=[
  ['腕立て伏せ','胸'],['加重腕立て伏せ','胸'],['足上げ腕立て伏せ','胸'],['ダンベルフロアプレス','胸'],
@@ -278,7 +279,7 @@ function reactAlbedo(part){
  void stage.offsetWidth;stage.classList.add('react-'+part);
  $('albedoLine').textContent=line;playVoice(touchVoice[part]||4);
 }
-document.querySelectorAll('.touch-map path').forEach(path=>path.addEventListener('click',e=>{e.preventDefault();reactAlbedo(path.dataset.part)}));
+document.querySelectorAll('.touch-map path').forEach(path=>{let lastTouch=0;path.addEventListener('touchstart',e=>{lastTouch=Date.now();e.preventDefault();reactAlbedo(path.dataset.part)},{passive:false});path.addEventListener('click',e=>{e.preventDefault();if(Date.now()-lastTouch>500)reactAlbedo(path.dataset.part)});});
 function addChatBubble(text,who){
  const node=document.createElement('div');node.className='chat-bubble '+who;node.textContent=text;
  $('chatLog').appendChild(node);$('chatLog').scrollTop=$('chatLog').scrollHeight;
@@ -321,6 +322,7 @@ function sendChat(text){
 }
 $('chatForm').addEventListener('submit',e=>{e.preventDefault();sendChat();});
 document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>sendChat(b.dataset.chat)));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=26').catch(()=>{}));}
 renderDraft();renderHome();
 
 </script>
