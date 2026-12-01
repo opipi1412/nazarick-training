@@ -45,7 +45,7 @@ canvas{width:100%;height:150px;display:block}
 .albedo-caption{padding:13px 15px;background:linear-gradient(90deg,rgba(18,12,25,.97),rgba(39,25,48,.94));display:flex;flex-direction:column;gap:5px}
 .albedo-caption b{color:#e8cd8c;font-size:15px}.albedo-caption span{font-size:12px;color:#ddd1e5}
 .timer-card{text-align:center}.timer-display{font-size:clamp(54px,18vw,82px);font-weight:900;letter-spacing:2px;color:#e8cd8c;font-variant-numeric:tabular-nums;padding:18px 0}
-.timer-card .row{flex-wrap:wrap}.timer-card .row button{min-width:90px}
+.timer-card .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.timer-card .row button{min-width:0;min-height:60px;font-size:17px;padding:16px 12px}.timer-card .row #timerStart{grid-column:1 / -1;min-height:68px;font-size:19px}.timer-card .row #timerReset{min-height:56px;font-size:15px}
 </style>
 </head>
 <body>
@@ -99,9 +99,26 @@ canvas{width:100%;height:150px;display:block}
    <div class="field"><label>休憩 秒</label><input id="restSeconds" type="number" min="1" max="600" value="10"></div>
    <div class="field"><label>セット数</label><input id="rounds" type="number" min="1" max="30" value="3"></div>
   </div>
-  <div class="row"><button class="btn" id="timerStart" style="flex:1" onclick="startTimer()">スタート</button><button class="btn secondary" style="flex:1" onclick="pauseTimer()">一時停止</button><button class="btn ghost" style="flex:1" onclick="resetTimer()">リセット</button></div>
-  <button class="btn secondary" style="width:100%;margin-top:10px" onclick="testSound()">音をテスト</button>
-  <p class="small muted" style="margin:14px 0 0">運動20秒→休憩10秒を指定セット数くり返します。各区間の残り5秒から毎秒音が鳴り、区間切替と終了も音でお知らせします。</p>
+  <div class="row"><button class="btn" id="timerStart" onclick="toggleTimer()">スタート</button><button class="btn ghost" id="timerReset" onclick="resetTimer()">リセット</button></div>
+  <audio id="cueAudio" src="assets/countdown-5s.wav" preload="auto"></audio>
+  <p class="small muted" style="margin:14px 0 0">運動・休憩の各区間で、残り5秒から、動画の「ピッ・ピッ・ピー」の合図を約1秒間隔で再生します。</p>
+ </div>
+ <div class="card" id="musicCard">
+  <div class="eyebrow">NAZARICK MUSIC</div><h2>トレーニングBGM</h2>
+  <p class="small muted" style="margin:0 0 12px">曲を選んで、同じボタンで再生・停止できます。画面を移動せず、この画面内で再生します。</p>
+  <div class="grid" style="grid-template-columns:1fr;gap:8px">
+   <button class="btn secondary music-track" data-video="KTHkVwY5D3Y" data-title="君にこの声が届きますように">君にこの声が届きますように</button>
+   <button class="btn secondary music-track" data-video="wWGs0v0Uh5A" data-title="見えない翼">見えない翼</button>
+   <button class="btn secondary music-track" data-video="TEZ607s_1b4" data-title="カサブタ">カサブタ</button>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="musicToggle" style="width:100%;min-height:56px" type="button" disabled>曲を選択してください</button></div>
+  <div id="musicPlayerWrap" style="display:none;margin-top:12px">
+   <div class="small muted" id="musicNowPlaying" style="margin-bottom:7px">選択中：</div>
+   <div style="position:relative;width:100%;aspect-ratio:16/9;background:#090909;border-radius:12px;overflow:hidden">
+    <iframe id="musicPlayer" title="トレーニングBGM" src="about:blank" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+   </div>
+   <p class="small muted" style="margin:8px 0 0">YouTubeのプレーヤーをアプリ内に表示します。再生できない場合は動画側の埋め込み設定による制限の可能性があります。</p>
+  </div>
  </div>
 </section>
 
@@ -186,12 +203,32 @@ function timerFmt(n){return '00:'+String(n).padStart(2,'0')}
 function drawTimer(){$('timerDisplay').textContent=timerFmt(timerRemaining);$('phaseLabel').textContent=phase==='work'?'運動中　'+roundNow+'/'+totalRounds+' セット':phase==='rest'?'休憩中　'+roundNow+'/'+totalRounds+' セット':'準備完了'}
 async function ensureAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('このブラウザは音声に対応していません');return false}audioCtx=audioCtx||new AC();if(audioCtx.state!=='running'){try{await audioCtx.resume()}catch(e){}}return audioCtx.state==='running'}
 function tone(freq=880,duration=.16){if(!audioCtx||audioCtx.state!=='running')return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.22,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.frequency.setValueAtTime(freq,now);o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+duration+.03)}
-async function testSound(){const ok=await ensureAudio();if(ok){tone(880,.28);toast('音声テストを再生しました')}else toast('音が出ません。消音モード・音量・Safariの設定を確認してください')}
-function finishTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='done';timerRemaining=0;drawTimer();tone(1200,.7);$('timerStart').textContent='もう一度';toast('全セット終了！')}
-function tickTimer(){const left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerRemaining=left;drawTimer();if(left<=5&&left>0&&left!==lastBeep){tone(650+(5-left)*90,.14);lastBeep=left}if(left===0){if(phase==='work'){tone(980,.28);phase='rest';timerRemaining=Math.max(1,Number($('restSeconds').value)||10);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}else{tone(520,.28);if(roundNow>=totalRounds){finishTimer()}else{roundNow++;phase='work';timerRemaining=Math.max(1,Number($('workSeconds').value)||20);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}}}}
-async function startTimer(){if(timerRunning)return;const ok=await ensureAudio();if(!ok){toast('先に「音をテスト」を押して音声を有効にしてください');return}if(phase==='done'||phase==='ready'){totalRounds=Math.max(1,Math.min(30,parseInt($('rounds').value)||3));roundNow=1;phase='work';timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1}timerRunning=true;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='計測中';tone(1000,.2);tickTimer();timerInterval=setInterval(tickTimer,100)}
-function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('timerStart').textContent='再開';drawTimer()}
+function playCue(restart=false){const a=$('cueAudio');if(!a)return;if(restart){a.pause();a.currentTime=0}const p=a.play();if(p&&p.catch)p.catch(()=>toast('カウント音を再生できません。端末の消音・音量設定を確認してください'))}
+function finishTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='done';timerRemaining=0;drawTimer();$('timerStart').textContent='もう一度';toast('全セット終了！')}
+function tickTimer(){let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));if(left===5&&lastBeep!==5){lastBeep=5;timerEnd=Date.now()+5000;left=5;playCue(true)}timerRemaining=left;drawTimer();if(left===0){const a=$('cueAudio');if(a&&a.duration&&a.currentTime+0.04<a.duration){timerEnd=Date.now()+Math.max(50,(a.duration-a.currentTime)*1000);return}if(phase==='work'){phase='rest';timerRemaining=Math.max(1,Number($('restSeconds').value)||10);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}else{if(roundNow>=totalRounds){finishTimer()}else{roundNow++;phase='work';timerRemaining=Math.max(1,Number($('workSeconds').value)||20);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}}}}
+async function startTimer(){if(timerRunning)return;const ok=await ensureAudio();if(!ok){toast('音声を開始できません。端末の音量を確認してください');return}if(phase==='done'||phase==='ready'){totalRounds=Math.max(1,Math.min(30,parseInt($('rounds').value)||3));roundNow=1;phase='work';timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1;const a=$('cueAudio');if(a){a.pause();a.currentTime=0}}timerRunning=true;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='一時停止';if(lastBeep===5){const a=$('cueAudio');if(a&&a.currentTime>0&&a.currentTime<a.duration)playCue(false)}tickTimer();timerInterval=setInterval(tickTimer,25)}
+function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;const a=$('cueAudio');if(a&&!a.paused)a.pause();$('timerStart').textContent='再開';drawTimer()}
+function toggleTimer(){if(timerRunning)pauseTimer();else startTimer()}
 function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='ready';roundNow=1;totalRounds=Math.max(1,parseInt($('rounds').value)||3);timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
 renderDraft();renderHome();drawTimer();
+
+// In-app YouTube music controls
+let selectedMusicId='', selectedMusicTitle='', musicPlaying=false;
+const musicPlayer=$('musicPlayer');
+function musicCommand(command){if(!musicPlayer||!musicPlayer.contentWindow)return;musicPlayer.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[]}), '*')}
+document.querySelectorAll('.music-track').forEach(button=>button.addEventListener('click',()=>{
+ const id=button.dataset.video, title=button.dataset.title;
+ document.querySelectorAll('.music-track').forEach(b=>{b.classList.remove('btn');b.classList.add('btn','secondary');b.setAttribute('aria-pressed','false')});
+ button.classList.remove('secondary');button.setAttribute('aria-pressed','true');
+ selectedMusicId=id;selectedMusicTitle=title;musicPlaying=false;
+ $('musicPlayerWrap').style.display='block';$('musicNowPlaying').textContent='選択中：'+title;
+ $('musicToggle').disabled=false;$('musicToggle').textContent='▶ 再生';
+ musicPlayer.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?enablejsapi=1&playsinline=1&controls=1&rel=0';
+}));
+$('musicToggle').addEventListener('click',()=>{
+ if(!selectedMusicId)return;
+ if(musicPlaying){musicCommand('pauseVideo');musicPlaying=false;$('musicToggle').textContent='▶ 再生'}
+ else{musicCommand('playVideo');musicPlaying=true;$('musicToggle').textContent='■ 停止'}
+});
 </script>
 </body></html>

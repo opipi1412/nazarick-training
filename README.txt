@@ -1,6 +1,8 @@
 NAZARICK TRAINING
-GitHub Pages用ファイルです。
-index.html と assets フォルダをリポジトリ直下に配置してください。
-タイマーは運動秒数・休憩秒数・セット数を設定できます。
-音声はiPhoneのSafariで最初に「音をテスト」を押して有効化してください。
-記録はブラウザのlocalStorage（iron_sessions / iron_bodies）に保存されます。
+
+GitHub Pagesへの反映:
+1. このフォルダ内のファイルをリポジトリ内の NAZARICK_TRAINING 相当の公開フォルダへアップロードしてください。
+2. index.html と assets フォルダを両方アップロードしてください。
+
+タイマー音:
+各運動・休憩区間の残り5秒で、動画から切り出した「ピッ・ピッ・ピー」の合図音シーケンスを再生します。音の間隔は元動画の約1秒間隔を維持しています。BGMは含みません。
