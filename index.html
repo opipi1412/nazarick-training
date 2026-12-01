@@ -44,16 +44,14 @@ canvas{width:100%;height:150px;display:block}
 .brand{letter-spacing:1.8px}.brand span{color:#d7b5ff}
 #home{padding:0;margin:-20px -16px 0}
 .naz-home{position:relative;min-height:calc(100vh - 150px);min-height:680px;overflow:hidden;background:#160d20;border-radius:0 0 22px 22px}
-.naz-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;cursor:pointer}
-.naz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,4,16,.50),transparent 27%,transparent 65%,rgba(10,4,16,.84))}
-.naz-title{position:absolute;top:18px;left:16px;font-weight:900;letter-spacing:1.8px;font-size:20px;text-shadow:0 2px 8px #000}
+.naz-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;cursor:pointer;z-index:1;touch-action:manipulation}
+.naz-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,4,16,.50),transparent 27%,transparent 65%,rgba(10,4,16,.84))}
+.naz-title{position:absolute;z-index:2;pointer-events:none;top:18px;left:16px;font-weight:900;letter-spacing:1.8px;font-size:20px;text-shadow:0 2px 8px #000}
 .naz-title span{display:block;color:#f4d9b5;font-size:12px;letter-spacing:3px}
-.naz-greeting{position:absolute;right:12px;top:76px;max-width:48%;padding:10px 12px;border:1px solid rgba(255,255,255,.65);border-radius:14px;background:rgba(20,8,28,.76);font-size:13px;line-height:1.55;backdrop-filter:blur(8px);opacity:0;transform:translateY(-5px);transition:opacity .25s,transform .25s;pointer-events:none}.naz-greeting.show{opacity:1;transform:translateY(0)}
-.naz-side{position:absolute;left:12px;top:190px;display:grid;gap:9px;width:105px}
+.naz-greeting{position:absolute;z-index:3;right:12px;top:76px;max-width:48%;padding:10px 12px;border:1px solid rgba(255,255,255,.65);border-radius:14px;background:rgba(20,8,28,.76);font-size:13px;line-height:1.55;backdrop-filter:blur(8px);opacity:0;transform:translateY(-5px);transition:opacity .25s,transform .25s;pointer-events:none}.naz-greeting.show{opacity:1;transform:translateY(0)}
+.naz-side{position:absolute;z-index:4;left:12px;top:190px;display:grid;gap:9px;width:105px}
 .naz-action{border:1px solid rgba(221,186,255,.65);background:rgba(22,8,36,.78);color:white;border-radius:15px;padding:12px 7px;text-align:center;font-weight:800;font-size:13px;backdrop-filter:blur(8px);min-height:60px}
 
-.naz-chat{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:8px;padding:8px;border:1px solid rgba(255,255,255,.75);border-radius:18px;background:rgba(25,12,34,.82);backdrop-filter:blur(10px)}
-.naz-chat input{min-width:0;background:transparent;border:0;color:white}.naz-chat button{border:0;border-radius:12px;background:#8b48ce;color:white;font-size:20px;padding:0 17px}
 .naz-sub{font-size:11px;color:#eadcf5;margin:10px 0 0;text-align:center}
 .naz-panels{padding:16px}
 @media(min-width:600px){#home{margin:-28px -16px 0}.naz-home{min-height:820px}.naz-art{object-position:center 25%}}
@@ -68,13 +66,12 @@ canvas{width:100%;height:150px;display:block}
   <img class="naz-art" id="albedoArt" src="assets/albedo-home.png" alt="NAZARICK TRAININGのアルベド" role="button" tabindex="0" aria-label="アルベドに触れる">
   <div class="naz-shade"></div>
   <div class="naz-title">NAZARICK <span>TRAINING</span></div>
-  <div class="naz-greeting" id="albedoGreeting">ケイ様……♡<br>お帰りなさいませ。今日も私がお側でお支えします。</div>
+  <div class="naz-greeting" id="albedoGreeting">アルベドをタップすると声で応えます。</div>
   <div class="naz-side">
    <button class="naz-action" onclick="showView('body')">📈<br>身体データ</button>
    <button class="naz-action" onclick="showView('history')">📖<br>トレーニング履歴</button>
    <button class="naz-action" onclick="showView('settings')">⚙️<br>設定・バックアップ</button>
   </div>
-  <form class="naz-chat" id="nazChatForm"><input id="nazChatInput" placeholder="アルベドに話しかけてみましょう…" autocomplete="off"><button aria-label="送信">➤</button></form>
  </div>
  <div class="naz-panels">
   <div class="grid">
@@ -93,12 +90,22 @@ canvas{width:100%;height:150px;display:block}
  <div class="card">
   <div class="field"><label>メニュー名</label><input id="sessionName" value="自宅トレーニング" placeholder="例：全身トレーニング"></div>
   <div class="field"><label>種目を選択</label><select id="exerciseSelect"></select></div>
+  <div class="small muted" id="lastPerformance" style="margin-top:-5px">種目を選ぶと前回の記録を表示します。</div>
   <div class="formgrid">
    <div class="field"><label>重量 kg</label><input id="weight" type="number" min="0" step="0.5" placeholder="0"></div>
    <div class="field"><label>回数</label><input id="reps" type="number" min="1" placeholder="10"></div>
    <div class="field"><label>セット</label><input id="sets" type="number" min="1" placeholder="3" value="3"></div>
   </div>
   <button class="btn" style="width:100%" onclick="addExercise()">＋ 種目を追加</button>
+ </div>
+ <div class="card" id="restTimerCard">
+  <div class="between"><h2 style="margin:0">インターバルタイマー</h2><span class="chip">休憩管理</span></div>
+  <div class="grid" style="margin-top:12px">
+   <div class="field"><label>休憩時間（秒）</label><select id="restDuration"><option value="60">60秒</option><option value="90" selected>90秒</option><option value="120">120秒</option><option value="150">150秒</option><option value="180">180秒</option></select></div>
+   <div class="field"><label>残り時間</label><div id="timerDisplay" style="font-size:30px;font-weight:900;padding:8px 0;color:var(--lime)">01:30</div></div>
+  </div>
+  <div class="row"><button class="btn" id="timerStart" style="flex:1">開始</button><button class="btn secondary" id="timerReset" style="flex:1">リセット</button></div>
+  <p class="small muted" id="timerStatus" aria-live="polite" style="margin-bottom:0">セット終了後に開始してください。</p>
  </div>
  <div class="sectionhead"><h2>今回のメニュー</h2><span class="chip" id="draftCount">0 EXERCISES</span></div>
  <div class="card" id="draftList"><div class="empty">種目を追加するとここに表示されます。</div></div>
@@ -183,19 +190,19 @@ const voiceBags={};const albedoAudio=new Audio();albedoAudio.preload='none';let 
 function showAlbedoBubble(text){const b=$('albedoGreeting');b.textContent=text;b.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>b.classList.remove('show'),4200)}
 function playAlbedoVoice(scene='greeting',caption='ケイ様……♡'){const group=voiceGroups[scene]||voiceGroups.greeting;if(!voiceBags[scene]||!voiceBags[scene].length)voiceBags[scene]=[...group].sort(()=>Math.random()-.5);const n=voiceBags[scene].pop();showAlbedoBubble(caption);albedoAudio.pause();albedoAudio.src='audio/'+String(n).padStart(2,'0')+'.m4a';albedoAudio.currentTime=0;albedoAudio.play().catch(()=>toast('音声を再生できません。audioフォルダをご確認ください'));}
 // アルベド画像そのものをタップ（専用タッチボタンなし）
-function touchAlbedo(){playAlbedoVoice('touch','ケイ様……そんなに見つめられると、照れてしまいます……♡')}
+function touchAlbedo(){playAlbedoVoice('touch','ケイ様……お呼びでしょうか。♡')}
 $('albedoArt').addEventListener('click',touchAlbedo);$('albedoArt').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touchAlbedo()}});
-$('nazChatForm').addEventListener('submit',e=>{
- e.preventDefault();const v=$('nazChatInput').value.trim();if(!v)return;
- const reply='ケイ様、「'+v+'」ですね。私に何なりとお申し付けくださいませ♡';
- $('nazChatInput').value='';
- const t=v.toLowerCase();
- if(/おやすみ|寝る|就寝|眠い|ねむい/.test(t))playAlbedoVoice('bedtime',reply);
- else if(/疲れ|つかれ|休み|痛い|大丈夫|失敗|不安/.test(t))playAlbedoVoice('care',reply);
- else if(/褒め|ほめ|好き|かわいい|可愛い|嬉し/.test(t))playAlbedoVoice('joy',reply);
- else playAlbedoVoice('greeting',reply);
-});
-
+// 休憩タイマー（画面を切り替えてもカウント継続）
+let timerRemaining=90,timerInterval=null;
+function formatTimer(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function renderTimer(){$('timerDisplay').textContent=formatTimer(timerRemaining)}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+$('restDuration').addEventListener('change',()=>{stopTimer();timerRemaining=+$('restDuration').value;renderTimer();$('timerStart').textContent='開始';$('timerStatus').textContent='休憩時間を設定しました。'})
+$('timerStart').addEventListener('click',()=>{if(timerInterval){stopTimer();$('timerStart').textContent='再開';$('timerStatus').textContent='一時停止中';return}if(timerRemaining<=0)timerRemaining=+$('restDuration').value;$('timerStart').textContent='一時停止';$('timerStatus').textContent='休憩中…';timerInterval=setInterval(()=>{timerRemaining=Math.max(0,timerRemaining-1);renderTimer();if(timerRemaining===0){stopTimer();$('timerStart').textContent='もう一度';$('timerStatus').textContent='休憩終了です。次のセットへ！';playAlbedoVoice('training','休憩終了です、ケイ様。次のセットへ参りましょう。')}},1000)})
+$('timerReset').addEventListener('click',()=>{stopTimer();timerRemaining=+$('restDuration').value;renderTimer();$('timerStart').textContent='開始';$('timerStatus').textContent='リセットしました。'})
+renderTimer();
+function showLastPerformance(){let name=exercises[+$('exerciseSelect').value]?.[0];let found=null;for(const session of sessions){found=session.items?.find(x=>x.name===name);if(found)break} $('lastPerformance').textContent=found?`前回：${found.weight||0} kg × ${found.reps} 回 × ${found.sets} セット`:'この種目の前回記録はありません。'}
+$('exerciseSelect').addEventListener('change',showLastPerformance);
 function saveBody(){let w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(!Number.isFinite(w)&&!Number.isFinite(f)&&!Number.isFinite(m)){toast('数値を1つ以上入力してください');return}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();$('bodyWeight').value='';$('bodyFat').value='';$('muscle').value='';renderBody();renderHome();toast('身体データを保存しました')}
 function fmt(d){return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
 function renderHome(){let now=new Date(),week=sessions.filter(s=>(now-new Date(s.date))/86400000<7 && new Date(s.date)<=now).length;$('weekCount').innerHTML=week+'<span class="small"> 回</span>';$('totalCount').innerHTML=sessions.length+'<span class="small"> 回</span>';let b=bodies[0];$('latestWeight').innerHTML=(b&&b.weight!=null?b.weight:'--')+'<span class="small"> kg</span>';$('latestFat').innerHTML=(b&&b.fat!=null?b.fat:'--')+'<span class="small"> %</span>';$('recentList').innerHTML=sessions.length?sessions.slice(0,3).map(s=>`<div class="listitem"><div class="between"><b>${s.name}</b><span class="small muted">${fmt(s.date)}</span></div><div class="small muted">${s.items.map(i=>i.name).join('・')}</div></div>`).join(''):'<div class="empty">まだ記録がありません。最初のセッションを始めよう。</div>'}
