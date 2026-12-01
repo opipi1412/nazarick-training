@@ -1,1 +1,6 @@
-NAZARICK TRAINING\n\niPhone Safari / GitHub Pages向けの静的Webアプリです。\nindex.html と assets フォルダを同じ階層で公開してください。\nトレーニング・身体データは従来の localStorage キー iron_sessions / iron_bodies を引き継ぎます。\nタイマー音は開始操作後にブラウザ内で生成します。\nチャット機能・キャラクター音声再生は含みません。\n
+NAZARICK TRAINING
+GitHub Pages用ファイルです。
+index.html と assets フォルダをリポジトリ直下に配置してください。
+タイマーは運動秒数・休憩秒数・セット数を設定できます。
+音声はiPhoneのSafariで最初に「音をテスト」を押して有効化してください。
+記録はブラウザのlocalStorage（iron_sessions / iron_bodies）に保存されます。

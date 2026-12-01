@@ -92,11 +92,16 @@ canvas{width:100%;height:150px;display:block}
 <section class="view" id="timer">
  <div class="eyebrow">INTERVAL TIMER</div><h1>インターバルタイマー</h1>
  <div class="card timer-card">
-  <div class="timer-display" id="timerDisplay">03:00</div>
-  <div class="field"><label>時間（分）</label><input id="timerMinutes" type="number" min="0" max="99" value="3"></div>
-  <div class="field"><label>時間（秒）</label><input id="timerSeconds" type="number" min="0" max="59" value="0"></div>
+  <div class="chip" id="phaseLabel">準備完了</div>
+  <div class="timer-display" id="timerDisplay">00:20</div>
+  <div class="formgrid">
+   <div class="field"><label>運動 秒</label><input id="workSeconds" type="number" min="1" max="600" value="20"></div>
+   <div class="field"><label>休憩 秒</label><input id="restSeconds" type="number" min="1" max="600" value="10"></div>
+   <div class="field"><label>セット数</label><input id="rounds" type="number" min="1" max="30" value="3"></div>
+  </div>
   <div class="row"><button class="btn" id="timerStart" style="flex:1" onclick="startTimer()">スタート</button><button class="btn secondary" style="flex:1" onclick="pauseTimer()">一時停止</button><button class="btn ghost" style="flex:1" onclick="resetTimer()">リセット</button></div>
-  <p class="small muted" style="margin:14px 0 0">残り5秒から毎秒カウント音、終了時は長い音でお知らせします。</p>
+  <button class="btn secondary" style="width:100%;margin-top:10px" onclick="testSound()">音をテスト</button>
+  <p class="small muted" style="margin:14px 0 0">運動20秒→休憩10秒を指定セット数くり返します。各区間の残り5秒から毎秒音が鳴り、区間切替と終了も音でお知らせします。</p>
  </div>
 </section>
 
@@ -165,17 +170,7 @@ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setT
 $('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
 function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft()}
 function renderDraft(){$('draftCount').textContent=draft.length+' EXERCISES';$('draftList').innerHTML=draft.length?draft.map((x,i)=>`<div class="listitem between"><div><b>${x.name}</b><div class="small muted">${x.weight?x.weight+' kg × ':''}${x.reps} 回 × ${x.sets} セット</div></div><button class="danger" onclick="draft.splice(${i},1);renderDraft()">削除</button></div>`).join(''):'<div class="empty">種目を追加するとここに表示されます。</div>'}
-function saveSession(){if(!draft.length){toast('種目を1つ以上追加してください');return}sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});persist();draft=[];
-let timerRemaining=180,timerEnd=0,timerInterval=null,timerRunning=false,audioCtx=null,lastBeep=-1;
-function timerFmt(n){let m=Math.floor(n/60),sec=n%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
-function drawTimer(){$('timerDisplay').textContent=timerFmt(timerRemaining)}
-function tone(freq=880,duration=.13){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.18,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.frequency.value=freq;o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
-function tickTimer(){let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerRemaining=left;drawTimer();if(left<=5&&left>0&&left!==lastBeep){tone(700+((5-left)*70),.12);lastBeep=left}if(left===0){clearInterval(timerInterval);timerInterval=null;timerRunning=false;tone(1100,.65);$('timerStart').textContent='もう一度スタート';toast('インターバル終了！')}}
-function startTimer(){if(timerRunning)return;if(timerRemaining<=0){let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;if(!timerRemaining){toast('時間を設定してください');return}}timerRunning=true;lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='計測中';tickTimer();timerInterval=setInterval(tickTimer,150)}
-function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('timerStart').textContent='再開';drawTimer()}
-function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
-
-renderDraft();renderHome();drawTimer();$('sessionName').value='自宅トレーニング';toast('トレーニングを保存しました！');showView('home')}
+function saveSession(){if(!draft.length){toast('種目を1つ以上追加してください');return}sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});persist();draft=[];renderDraft();renderHome();$('sessionName').value='自宅トレーニング';toast('トレーニングを保存しました！');showView('home')}
 function saveBody(){let w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(!Number.isFinite(w)&&!Number.isFinite(f)&&!Number.isFinite(m)){toast('数値を1つ以上入力してください');return}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();$('bodyWeight').value='';$('bodyFat').value='';$('muscle').value='';renderBody();renderHome();toast('身体データを保存しました')}
 function fmt(d){return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
 function renderHome(){let now=new Date(),week=sessions.filter(s=>(now-new Date(s.date))/86400000<7 && new Date(s.date)<=now).length;$('weekCount').innerHTML=week+'<span class="small"> 回</span>';$('totalCount').innerHTML=sessions.length+'<span class="small"> 回</span>';let b=bodies[0];$('latestWeight').innerHTML=(b&&b.weight!=null?b.weight:'--')+'<span class="small"> kg</span>';$('latestFat').innerHTML=(b&&b.fat!=null?b.fat:'--')+'<span class="small"> %</span>';$('recentList').innerHTML=sessions.length?sessions.slice(0,3).map(s=>`<div class="listitem"><div class="between"><b>${s.name}</b><span class="small muted">${fmt(s.date)}</span></div><div class="small muted">${s.items.map(i=>i.name).join('・')}</div></div>`).join(''):'<div class="empty">まだ記録がありません。最初のセッションを始めよう。</div>'}
@@ -186,15 +181,17 @@ function deleteBody(i){bodies.splice(i,1);persist();renderBody();renderHome()}
 function exportData(){let blob=new Blob([JSON.stringify({sessions,bodies},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-log-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('トレーニング履歴と身体データをすべて削除します。よろしいですか？')){sessions=[];bodies=[];persist();renderHome();renderHistory();renderBody();toast('データを削除しました')}}
 
-let timerRemaining=180,timerEnd=0,timerInterval=null,timerRunning=false,audioCtx=null,lastBeep=-1;
-function timerFmt(n){let m=Math.floor(n/60),sec=n%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
-function drawTimer(){$('timerDisplay').textContent=timerFmt(timerRemaining)}
-function tone(freq=880,duration=.13){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.18,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.frequency.value=freq;o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
-function tickTimer(){let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerRemaining=left;drawTimer();if(left<=5&&left>0&&left!==lastBeep){tone(700+((5-left)*70),.12);lastBeep=left}if(left===0){clearInterval(timerInterval);timerInterval=null;timerRunning=false;tone(1100,.65);$('timerStart').textContent='もう一度スタート';toast('インターバル終了！')}}
-function startTimer(){if(timerRunning)return;if(timerRemaining<=0){let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;if(!timerRemaining){toast('時間を設定してください');return}}timerRunning=true;lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='計測中';tickTimer();timerInterval=setInterval(tickTimer,150)}
+let timerRemaining=20,timerEnd=0,timerInterval=null,timerRunning=false,audioCtx=null,lastBeep=-1,phase='work',roundNow=1,totalRounds=3;
+function timerFmt(n){return '00:'+String(n).padStart(2,'0')}
+function drawTimer(){$('timerDisplay').textContent=timerFmt(timerRemaining);$('phaseLabel').textContent=phase==='work'?'運動中　'+roundNow+'/'+totalRounds+' セット':phase==='rest'?'休憩中　'+roundNow+'/'+totalRounds+' セット':'準備完了'}
+async function ensureAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){toast('このブラウザは音声に対応していません');return false}audioCtx=audioCtx||new AC();if(audioCtx.state!=='running'){try{await audioCtx.resume()}catch(e){}}return audioCtx.state==='running'}
+function tone(freq=880,duration=.16){if(!audioCtx||audioCtx.state!=='running')return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.22,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.frequency.setValueAtTime(freq,now);o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+duration+.03)}
+async function testSound(){const ok=await ensureAudio();if(ok){tone(880,.28);toast('音声テストを再生しました')}else toast('音が出ません。消音モード・音量・Safariの設定を確認してください')}
+function finishTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='done';timerRemaining=0;drawTimer();tone(1200,.7);$('timerStart').textContent='もう一度';toast('全セット終了！')}
+function tickTimer(){const left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerRemaining=left;drawTimer();if(left<=5&&left>0&&left!==lastBeep){tone(650+(5-left)*90,.14);lastBeep=left}if(left===0){if(phase==='work'){tone(980,.28);phase='rest';timerRemaining=Math.max(1,Number($('restSeconds').value)||10);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}else{tone(520,.28);if(roundNow>=totalRounds){finishTimer()}else{roundNow++;phase='work';timerRemaining=Math.max(1,Number($('workSeconds').value)||20);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}}}}
+async function startTimer(){if(timerRunning)return;const ok=await ensureAudio();if(!ok){toast('先に「音をテスト」を押して音声を有効にしてください');return}if(phase==='done'||phase==='ready'){totalRounds=Math.max(1,Math.min(30,parseInt($('rounds').value)||3));roundNow=1;phase='work';timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1}timerRunning=true;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='計測中';tone(1000,.2);tickTimer();timerInterval=setInterval(tickTimer,100)}
 function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('timerStart').textContent='再開';drawTimer()}
-function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
-
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='ready';roundNow=1;totalRounds=Math.max(1,parseInt($('rounds').value)||3);timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
 renderDraft();renderHome();drawTimer();
 </script>
 </body></html>
