@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b0d0e">
 <title>NAZARICK TRAINING</title>
 <style>
-:root{--bg:#0b0d0e;--panel:#15191b;--panel2:#1c2224;--line:#293033;--text:#f1f4f3;--muted:#899496;--lime:#d7b5ff;--red:#ff7777}
+:root{--bg:#100d16;--panel:#1b1522;--panel2:#261d30;--line:#493858;--text:#f5effa;--muted:#b5a8bf;--lime:#d8b66a;--red:#ff8585}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 header{padding:22px 20px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,13,14,.94);backdrop-filter:blur(14px);z-index:5}
 .brand{font-weight:900;letter-spacing:2.8px;font-size:18px}.brand span{color:var(--lime)}.date{font-size:11px;color:var(--muted);letter-spacing:1px}
@@ -40,57 +40,42 @@ canvas{width:100%;height:150px;display:block}
 .danger{color:var(--red);font-size:12px;background:none;border:0}
 @media(min-width:600px){main{padding-top:28px}.hero{padding:25px}}
 
-/* NAZARICK home */
-.brand{letter-spacing:1.8px}.brand span{color:#d7b5ff}
-#home{padding:0;margin:-20px -16px 0}
-.naz-home{position:relative;min-height:calc(100vh - 150px);min-height:680px;overflow:hidden;background:#160d20;border-radius:0 0 22px 22px}
-.naz-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;cursor:pointer;z-index:1;touch-action:manipulation}
-.naz-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,4,16,.50),transparent 27%,transparent 65%,rgba(10,4,16,.84))}
-.naz-title{position:absolute;z-index:2;pointer-events:none;top:18px;left:16px;font-weight:900;letter-spacing:1.8px;font-size:20px;text-shadow:0 2px 8px #000}
-.naz-title span{display:block;color:#f4d9b5;font-size:12px;letter-spacing:3px}
-.naz-greeting{position:absolute;z-index:3;right:12px;top:76px;max-width:48%;padding:10px 12px;border:1px solid rgba(255,255,255,.65);border-radius:14px;background:rgba(20,8,28,.76);font-size:13px;line-height:1.55;backdrop-filter:blur(8px);opacity:0;transform:translateY(-5px);transition:opacity .25s,transform .25s;pointer-events:none}.naz-greeting.show{opacity:1;transform:translateY(0)}
-.naz-side{position:absolute;z-index:4;left:12px;top:190px;display:grid;gap:9px;width:105px}
-.naz-action{border:1px solid rgba(221,186,255,.65);background:rgba(22,8,36,.78);color:white;border-radius:15px;padding:12px 7px;text-align:center;font-weight:800;font-size:13px;backdrop-filter:blur(8px);min-height:60px}
-
-.naz-sub{font-size:11px;color:#eadcf5;margin:10px 0 0;text-align:center}
-.naz-panels{padding:16px}
-@media(min-width:600px){#home{margin:-28px -16px 0}.naz-home{min-height:820px}.naz-art{object-position:center 25%}}
-
+.albedo-card{overflow:hidden;border:1px solid #80643d;border-radius:18px;margin:0 0 18px;background:#21172a}
+.albedo-card img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;object-position:center 35%}
+.albedo-caption{padding:13px 15px;background:linear-gradient(90deg,rgba(18,12,25,.97),rgba(39,25,48,.94));display:flex;flex-direction:column;gap:5px}
+.albedo-caption b{color:#e8cd8c;font-size:15px}.albedo-caption span{font-size:12px;color:#ddd1e5}
+.timer-card{text-align:center}.timer-display{font-size:clamp(54px,18vw,82px);font-weight:900;letter-spacing:2px;color:#e8cd8c;font-variant-numeric:tabular-nums;padding:18px 0}
+.timer-card .row{flex-wrap:wrap}.timer-card .row button{min-width:90px}
 </style>
 </head>
 <body>
-<header><div class="brand">NAZARICK<span> TRAINING</span></div><div class="date" id="todayLabel"></div></header>
+<header><div class="brand">NAZARICK <span>TRAINING</span></div><div class="date" id="todayLabel"></div></header>
 <main>
 <section class="view active" id="home">
- <div class="naz-home">
-  <img class="naz-art" id="albedoArt" src="assets/albedo-home.png" alt="NAZARICK TRAININGのアルベド" role="button" tabindex="0" aria-label="アルベドに触れる">
-  <div class="naz-shade"></div>
-  <div class="naz-title">NAZARICK <span>TRAINING</span></div>
-  <div class="naz-greeting" id="albedoGreeting">アルベドをタップすると声で応えます。</div>
-  <div class="naz-side">
-   <button class="naz-action" onclick="showView('body')">📈<br>身体データ</button>
-   <button class="naz-action" onclick="showView('history')">📖<br>トレーニング履歴</button>
-   <button class="naz-action" onclick="showView('settings')">⚙️<br>設定・バックアップ</button>
-  </div>
+ <div class="eyebrow">UNDER ALBEDO'S WATCH</div><h1>NAZARICK TRAINING</h1>
+ <div class="albedo-card"><img src="assets/albedo-home.jpg" alt="アルベド"><div class="albedo-caption"><b>お帰りなさいませ、ケイ様♡</b><span>本日も鍛錬のお時間です。私がそばで見守っております。</span></div></div>
+ <div class="card hero">
+  <div class="eyebrow">TODAY'S SESSION</div><div class="big" id="homeWorkout">今日のトレーニング</div>
+  <p id="homeSub">自宅で一歩ずつ。前回の自分を超えよう。</p>
+  <button class="btn" onclick="showView('train')">トレーニングを記録する　→</button>
  </div>
- <div class="naz-panels">
-  <div class="grid">
-   <div class="stat"><span>今週のトレーニング</span><strong id="weekCount">0<span class="small"> 回</span></strong></div>
-   <div class="stat"><span>累計セッション</span><strong id="totalCount">0<span class="small"> 回</span></strong></div>
-   <div class="stat"><span>最新の体重</span><strong id="latestWeight">--<span class="small"> kg</span></strong></div>
-   <div class="stat"><span>最新の体脂肪率</span><strong id="latestFat">--<span class="small"> %</span></strong></div>
-  </div>
-  <div class="sectionhead"><h2>最近の記録</h2><button class="btn ghost" onclick="showView('history')">すべて見る</button></div>
-  <div class="card" id="recentList"><div class="empty">まだ記録がありません。</div></div>
-  <div style="text-align:right;margin:14px 2px 4px"><button class="btn ghost" style="font-size:11px;padding:9px 12px;opacity:.72" onclick="showView('train')">トレーニングを記録する　→</button></div>
+ <div class="grid">
+  <div class="stat"><span>今週のトレーニング</span><strong id="weekCount">0<span class="small"> 回</span></strong></div>
+  <div class="stat"><span>累計セッション</span><strong id="totalCount">0<span class="small"> 回</span></strong></div>
+  <div class="stat"><span>最新の体重</span><strong id="latestWeight">--<span class="small"> kg</span></strong></div>
+  <div class="stat"><span>最新の体脂肪率</span><strong id="latestFat">--<span class="small"> %</span></strong></div>
  </div>
+ <div class="sectionhead"><h2>最近の記録</h2><button class="btn ghost" onclick="showView('history')">すべて見る</button></div>
+ <div class="card" id="recentList"><div class="empty">まだ記録がありません。最初のセッションを始めよう。</div></div>
+ <div class="sectionhead"><h2>QUICK NOTE</h2></div>
+ <div class="card small muted">記録はこのiPhoneのブラウザ内に保存されます。アカウント登録は不要です。</div>
 </section>
+
 <section class="view" id="train">
  <div class="eyebrow">WORKOUT TRACKER</div><h1>トレーニング</h1>
  <div class="card">
   <div class="field"><label>メニュー名</label><input id="sessionName" value="自宅トレーニング" placeholder="例：全身トレーニング"></div>
   <div class="field"><label>種目を選択</label><select id="exerciseSelect"></select></div>
-  <div class="small muted" id="lastPerformance" style="margin-top:-5px">種目を選ぶと前回の記録を表示します。</div>
   <div class="formgrid">
    <div class="field"><label>重量 kg</label><input id="weight" type="number" min="0" step="0.5" placeholder="0"></div>
    <div class="field"><label>回数</label><input id="reps" type="number" min="1" placeholder="10"></div>
@@ -98,19 +83,21 @@ canvas{width:100%;height:150px;display:block}
   </div>
   <button class="btn" style="width:100%" onclick="addExercise()">＋ 種目を追加</button>
  </div>
- <div class="card" id="restTimerCard">
-  <div class="between"><h2 style="margin:0">インターバルタイマー</h2><span class="chip">休憩管理</span></div>
-  <div class="grid" style="margin-top:12px">
-   <div class="field"><label>休憩時間（秒）</label><select id="restDuration"><option value="60">60秒</option><option value="90" selected>90秒</option><option value="120">120秒</option><option value="150">150秒</option><option value="180">180秒</option></select></div>
-   <div class="field"><label>残り時間</label><div id="timerDisplay" style="font-size:30px;font-weight:900;padding:8px 0;color:var(--lime)">01:30</div></div>
-  </div>
-  <div class="row"><button class="btn" id="timerStart" style="flex:1">開始</button><button class="btn secondary" id="timerReset" style="flex:1">リセット</button></div>
-  <p class="small muted" id="timerStatus" aria-live="polite" style="margin-bottom:0">セット終了後に開始してください。</p>
- </div>
  <div class="sectionhead"><h2>今回のメニュー</h2><span class="chip" id="draftCount">0 EXERCISES</span></div>
  <div class="card" id="draftList"><div class="empty">種目を追加するとここに表示されます。</div></div>
  <button class="btn" style="width:100%;padding:16px" onclick="saveSession()">トレーニングを保存する</button>
  <p class="small muted" style="text-align:center;margin-top:12px">保存すると履歴と成長記録に反映されます。</p>
+</section>
+
+<section class="view" id="timer">
+ <div class="eyebrow">INTERVAL TIMER</div><h1>インターバルタイマー</h1>
+ <div class="card timer-card">
+  <div class="timer-display" id="timerDisplay">03:00</div>
+  <div class="field"><label>時間（分）</label><input id="timerMinutes" type="number" min="0" max="99" value="3"></div>
+  <div class="field"><label>時間（秒）</label><input id="timerSeconds" type="number" min="0" max="59" value="0"></div>
+  <div class="row"><button class="btn" id="timerStart" style="flex:1" onclick="startTimer()">スタート</button><button class="btn secondary" style="flex:1" onclick="pauseTimer()">一時停止</button><button class="btn ghost" style="flex:1" onclick="resetTimer()">リセット</button></div>
+  <p class="small muted" style="margin:14px 0 0">残り5秒から毎秒カウント音、終了時は長い音でお知らせします。</p>
+ </div>
 </section>
 
 <section class="view" id="body">
@@ -137,7 +124,7 @@ canvas{width:100%;height:150px;display:block}
 <section class="view" id="settings">
  <div class="eyebrow">PREFERENCES</div><h1>設定</h1>
  <div class="card">
-  <h2>アプリについて</h2><p class="small muted">NAZARICK TRAINING / HOME EDITION<br>個人利用向けのシンプルな筋トレ記録アプリ。</p>
+  <h2>アプリについて</h2><p class="small muted">IRON LOG / HOME TRAINING EDITION<br>個人利用向けのシンプルな筋トレ記録アプリ。</p>
   <div class="listitem small">保存先 <span style="float:right">このiPhoneのブラウザ内</span></div>
   <div class="listitem small">対応器具 <span style="float:right">自重・ダンベル・バー・ベスト</span></div>
  </div>
@@ -151,6 +138,7 @@ canvas{width:100%;height:150px;display:block}
 <nav class="tabs">
  <button class="tab active" data-view="home" onclick="showView('home')"><b>⌂</b>ホーム</button>
  <button class="tab" data-view="train" onclick="showView('train')"><b>＋</b>記録</button>
+ <button class="tab" data-view="timer" onclick="showView('timer')"><b>◷</b>タイマー</button>
  <button class="tab" data-view="body" onclick="showView('body')"><b>◒</b>身体</button>
  <button class="tab" data-view="history" onclick="showView('history')"><b>▤</b>履歴</button>
  <button class="tab" data-view="settings" onclick="showView('settings')"><b>⚙</b>設定</button>
@@ -172,37 +160,22 @@ const $=id=>document.getElementById(id);
 function persist(){localStorage.setItem('iron_sessions',JSON.stringify(sessions));localStorage.setItem('iron_bodies',JSON.stringify(bodies))}
 function today(){return new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'})}
 $('todayLabel').textContent=today().toUpperCase();
-function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();if(v==='train')playAlbedoVoice('trainingStart','ケイ様、トレーニングを始めましょう。私がお側で見守ります。');window.scrollTo(0,0)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));$(v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='body')renderBody();if(v==='history')renderHistory();window.scrollTo(0,0)}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
 $('exerciseSelect').innerHTML=exercises.map((e,i)=>`<option value="${i}">${e[0]}　/ ${e[1]}</option>`).join('');
-function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft();playAlbedoVoice('training','良い調子です、ケイ様。その調子で続けましょう。')}
+function addExercise(){let idx=+$('exerciseSelect').value;let reps=+$('reps').value||0,sets=+$('sets').value||1,weight=+$('weight').value||0;if(!reps){toast('回数を入力してください');return}draft.push({name:exercises[idx][0],part:exercises[idx][1],weight,reps,sets});$('reps').value='';$('weight').value='';renderDraft()}
 function renderDraft(){$('draftCount').textContent=draft.length+' EXERCISES';$('draftList').innerHTML=draft.length?draft.map((x,i)=>`<div class="listitem between"><div><b>${x.name}</b><div class="small muted">${x.weight?x.weight+' kg × ':''}${x.reps} 回 × ${x.sets} セット</div></div><button class="danger" onclick="draft.splice(${i},1);renderDraft()">削除</button></div>`).join(''):'<div class="empty">種目を追加するとここに表示されます。</div>'}
-function saveSession(){
- if(!draft.length){toast('種目を1つ以上追加してください');return}
- sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});
- persist();draft=[];renderDraft();renderHome();$('sessionName').value='自宅トレーニング';
- toast('トレーニングを保存しました！');playAlbedoVoice('finish','本日の鍛錴、お疲れさまでございました。');showView('home');
-}
+function saveSession(){if(!draft.length){toast('種目を1つ以上追加してください');return}sessions.unshift({id:Date.now(),date:new Date().toISOString(),name:$('sessionName').value||'自宅トレーニング',items:[...draft]});persist();draft=[];
+let timerRemaining=180,timerEnd=0,timerInterval=null,timerRunning=false,audioCtx=null,lastBeep=-1;
+function timerFmt(n){let m=Math.floor(n/60),sec=n%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+function drawTimer(){$('timerDisplay').textContent=timerFmt(timerRemaining)}
+function tone(freq=880,duration=.13){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.18,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.frequency.value=freq;o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
+function tickTimer(){let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerRemaining=left;drawTimer();if(left<=5&&left>0&&left!==lastBeep){tone(700+((5-left)*70),.12);lastBeep=left}if(left===0){clearInterval(timerInterval);timerInterval=null;timerRunning=false;tone(1100,.65);$('timerStart').textContent='もう一度スタート';toast('インターバル終了！')}}
+function startTimer(){if(timerRunning)return;if(timerRemaining<=0){let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;if(!timerRemaining){toast('時間を設定してください');return}}timerRunning=true;lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='計測中';tickTimer();timerInterval=setInterval(tickTimer,150)}
+function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('timerStart').textContent='再開';drawTimer()}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
 
-// 音声番号と場面カテゴリを固定対応。各カテゴリ内で重複しにくい順に再生
-const voiceGroups={greeting:[1,2,3,4,5,6,7,8],joy:[9,10,11,12,13,14],care:[15,16,17,18,19,20],touch:[21,22,23,24,25,26,27,28],trainingStart:[29,30,31,32],training:[33,34,35,36,37,38],finish:[39,40,41,42,43],achievement:[44,45,46,47,48],bedtime:[49,50,51,52]};
-const voiceBags={};const albedoAudio=new Audio();albedoAudio.preload='none';let bubbleTimer=null;
-function showAlbedoBubble(text){const b=$('albedoGreeting');b.textContent=text;b.classList.add('show');clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>b.classList.remove('show'),4200)}
-function playAlbedoVoice(scene='greeting',caption='ケイ様……♡'){const group=voiceGroups[scene]||voiceGroups.greeting;if(!voiceBags[scene]||!voiceBags[scene].length)voiceBags[scene]=[...group].sort(()=>Math.random()-.5);const n=voiceBags[scene].pop();showAlbedoBubble(caption);albedoAudio.pause();albedoAudio.src='audio/'+String(n).padStart(2,'0')+'.m4a';albedoAudio.currentTime=0;albedoAudio.play().catch(()=>toast('音声を再生できません。audioフォルダをご確認ください'));}
-// アルベド画像そのものをタップ（専用タッチボタンなし）
-function touchAlbedo(){playAlbedoVoice('touch','ケイ様……お呼びでしょうか。♡')}
-$('albedoArt').addEventListener('click',touchAlbedo);$('albedoArt').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touchAlbedo()}});
-// 休憩タイマー（画面を切り替えてもカウント継続）
-let timerRemaining=90,timerInterval=null;
-function formatTimer(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function renderTimer(){$('timerDisplay').textContent=formatTimer(timerRemaining)}
-function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
-$('restDuration').addEventListener('change',()=>{stopTimer();timerRemaining=+$('restDuration').value;renderTimer();$('timerStart').textContent='開始';$('timerStatus').textContent='休憩時間を設定しました。'})
-$('timerStart').addEventListener('click',()=>{if(timerInterval){stopTimer();$('timerStart').textContent='再開';$('timerStatus').textContent='一時停止中';return}if(timerRemaining<=0)timerRemaining=+$('restDuration').value;$('timerStart').textContent='一時停止';$('timerStatus').textContent='休憩中…';timerInterval=setInterval(()=>{timerRemaining=Math.max(0,timerRemaining-1);renderTimer();if(timerRemaining===0){stopTimer();$('timerStart').textContent='もう一度';$('timerStatus').textContent='休憩終了です。次のセットへ！';playAlbedoVoice('training','休憩終了です、ケイ様。次のセットへ参りましょう。')}},1000)})
-$('timerReset').addEventListener('click',()=>{stopTimer();timerRemaining=+$('restDuration').value;renderTimer();$('timerStart').textContent='開始';$('timerStatus').textContent='リセットしました。'})
-renderTimer();
-function showLastPerformance(){let name=exercises[+$('exerciseSelect').value]?.[0];let found=null;for(const session of sessions){found=session.items?.find(x=>x.name===name);if(found)break} $('lastPerformance').textContent=found?`前回：${found.weight||0} kg × ${found.reps} 回 × ${found.sets} セット`:'この種目の前回記録はありません。'}
-$('exerciseSelect').addEventListener('change',showLastPerformance);
+renderDraft();renderHome();drawTimer();$('sessionName').value='自宅トレーニング';toast('トレーニングを保存しました！');showView('home')}
 function saveBody(){let w=parseFloat($('bodyWeight').value),f=parseFloat($('bodyFat').value),m=parseFloat($('muscle').value);if(!Number.isFinite(w)&&!Number.isFinite(f)&&!Number.isFinite(m)){toast('数値を1つ以上入力してください');return}bodies.unshift({date:new Date().toISOString(),weight:Number.isFinite(w)?w:null,fat:Number.isFinite(f)?f:null,muscle:Number.isFinite(m)?m:null});persist();$('bodyWeight').value='';$('bodyFat').value='';$('muscle').value='';renderBody();renderHome();toast('身体データを保存しました')}
 function fmt(d){return new Date(d).toLocaleDateString('ja-JP',{month:'numeric',day:'numeric'})}
 function renderHome(){let now=new Date(),week=sessions.filter(s=>(now-new Date(s.date))/86400000<7 && new Date(s.date)<=now).length;$('weekCount').innerHTML=week+'<span class="small"> 回</span>';$('totalCount').innerHTML=sessions.length+'<span class="small"> 回</span>';let b=bodies[0];$('latestWeight').innerHTML=(b&&b.weight!=null?b.weight:'--')+'<span class="small"> kg</span>';$('latestFat').innerHTML=(b&&b.fat!=null?b.fat:'--')+'<span class="small"> %</span>';$('recentList').innerHTML=sessions.length?sessions.slice(0,3).map(s=>`<div class="listitem"><div class="between"><b>${s.name}</b><span class="small muted">${fmt(s.date)}</span></div><div class="small muted">${s.items.map(i=>i.name).join('・')}</div></div>`).join(''):'<div class="empty">まだ記録がありません。最初のセッションを始めよう。</div>'}
@@ -213,6 +186,15 @@ function deleteBody(i){bodies.splice(i,1);persist();renderBody();renderHome()}
 function exportData(){let blob=new Blob([JSON.stringify({sessions,bodies},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iron-log-backup.json';a.click();URL.revokeObjectURL(a.href)}
 function clearData(){if(confirm('トレーニング履歴と身体データをすべて削除します。よろしいですか？')){sessions=[];bodies=[];persist();renderHome();renderHistory();renderBody();toast('データを削除しました')}}
 
-renderDraft();renderHome();
+let timerRemaining=180,timerEnd=0,timerInterval=null,timerRunning=false,audioCtx=null,lastBeep=-1;
+function timerFmt(n){let m=Math.floor(n/60),sec=n%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+function drawTimer(){$('timerDisplay').textContent=timerFmt(timerRemaining)}
+function tone(freq=880,duration=.13){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.18,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.frequency.value=freq;o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
+function tickTimer(){let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));timerRemaining=left;drawTimer();if(left<=5&&left>0&&left!==lastBeep){tone(700+((5-left)*70),.12);lastBeep=left}if(left===0){clearInterval(timerInterval);timerInterval=null;timerRunning=false;tone(1100,.65);$('timerStart').textContent='もう一度スタート';toast('インターバル終了！')}}
+function startTimer(){if(timerRunning)return;if(timerRemaining<=0){let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;if(!timerRemaining){toast('時間を設定してください');return}}timerRunning=true;lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='計測中';tickTimer();timerInterval=setInterval(tickTimer,150)}
+function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('timerStart').textContent='再開';drawTimer()}
+function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;let m=Math.max(0,Math.min(99,parseInt($('timerMinutes').value)||0)),sec=Math.max(0,Math.min(59,parseInt($('timerSeconds').value)||0));timerRemaining=m*60+sec;lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
+
+renderDraft();renderHome();drawTimer();
 </script>
 </body></html>
