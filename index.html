@@ -113,6 +113,10 @@ canvas{width:100%;height:150px;display:block}
   </div>
   <div class="row" style="margin-top:12px"><button class="btn" id="musicToggle" style="width:100%;min-height:56px" type="button" disabled>曲を選択してください</button></div>
   <div class="small muted" id="musicNowPlaying" style="margin-top:10px" aria-live="polite">未選択</div>
+  <div class="music-seek" style="margin-top:12px">
+   <input id="musicSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="曲の再生位置" disabled style="padding:0;accent-color:var(--lime)">
+   <div class="between small muted"><span id="musicElapsed">00:00</span><span id="musicDuration">00:00</span></div>
+  </div>
   <audio id="musicAudio" preload="metadata"></audio>
  </div>
 </section>
@@ -223,7 +227,7 @@ document.querySelectorAll('.music-track').forEach(button=>button.addEventListene
  document.querySelectorAll('.music-track').forEach(b=>{b.classList.add('secondary');b.setAttribute('aria-pressed','false')});
  button.classList.remove('secondary');button.setAttribute('aria-pressed','true');
  selectedMusicSrc=src;selectedMusicTitle=title;
- musicAudio.src=src;musicAudio.load();
+ musicAudio.src=src;musicAudio.load();updateMusicSeek();
  $('musicNowPlaying').textContent='選択中：'+title;
  $('musicToggle').disabled=false;$('musicToggle').textContent='▶ 再生';
 }));
@@ -234,7 +238,31 @@ $('musicToggle').addEventListener('click',async()=>{
   await musicAudio.play();musicPlaying=true;$('musicToggle').textContent='■ 停止';
  }catch(e){musicPlaying=false;$('musicToggle').textContent='▶ 再生';toast('音声を再生できません。もう一度再生を押してください');}
 });
-musicAudio.addEventListener('ended',()=>{musicPlaying=false;$('musicToggle').textContent='▶ 再生'});
+const musicSeek=$('musicSeek');
+function musicTime(sec){
+ if(!Number.isFinite(sec)||sec<0)sec=0;
+ const m=Math.floor(sec/60),s=Math.floor(sec%60);
+ return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function updateMusicSeek(){
+ if(!musicAudio||!musicSeek)return;
+ const duration=Number.isFinite(musicAudio.duration)?musicAudio.duration:0;
+ const current=Number.isFinite(musicAudio.currentTime)?musicAudio.currentTime:0;
+ musicSeek.max=1000;
+ musicSeek.value=duration>0?Math.round(current/duration*1000):0;
+ musicSeek.disabled=duration<=0;
+ $('musicElapsed').textContent=musicTime(current);
+ $('musicDuration').textContent=musicTime(duration);
+}
+musicSeek.addEventListener('input',()=>{
+ const duration=Number.isFinite(musicAudio.duration)?musicAudio.duration:0;
+ if(duration>0)musicAudio.currentTime=(Number(musicSeek.value)/1000)*duration;
+ updateMusicSeek();
+});
+musicAudio.addEventListener('loadedmetadata',updateMusicSeek);
+musicAudio.addEventListener('durationchange',updateMusicSeek);
+musicAudio.addEventListener('timeupdate',updateMusicSeek);
+musicAudio.addEventListener('ended',()=>{musicPlaying=false;$('musicToggle').textContent='▶ 再生';updateMusicSeek()});
 musicAudio.addEventListener('pause',()=>{if(musicPlaying){musicPlaying=false;$('musicToggle').textContent='▶ 再生'}});
 </script>
 </body></html>
