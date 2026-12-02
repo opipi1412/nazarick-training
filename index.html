@@ -124,6 +124,33 @@ canvas{width:100%;height:150px;display:block}
  </div>
 </section>
 
+<section class="view" id="plan">
+ <div class="eyebrow">WEEKLY TRAINING PLAN</div><h1>1週間の鍛錬メニュー</h1>
+ <div class="card">
+  <div class="between"><h2>週間スケジュール</h2><span class="chip">週末メイン・週2回</span></div>
+  <p class="small muted">平日は仕事の疲れを優先して軽めに。筋トレは土日にまとめ、脚は週1回に抑えた構成。</p>
+  <div class="listitem"><b>月曜｜軽め</b><div class="small muted">休養、または10〜20分の散歩・軽いストレッチ。</div></div>
+  <div class="listitem"><b>火曜｜軽め</b><div class="small muted">肩・胸・股関節まわりの軽いストレッチ。疲れていたら完全休養。</div></div>
+  <div class="listitem"><b>水曜｜回復日</b><div class="small muted">筋トレはなし。余裕があれば短い散歩。</div></div>
+  <div class="listitem"><b>木曜｜軽め</b><div class="small muted">10〜20分の散歩、または軽いストレッチ。</div></div>
+  <div class="listitem"><b>金曜｜休養</b><div class="small muted">週末の筋トレに備えて体力を温存。</div></div>
+  <div class="listitem"><b>土曜｜上半身メイン</b><div class="small muted">腕立て伏せ 3×8〜12<br>ダンベルローイング 3×8〜12<br>ショルダープレス 2×8〜12<br>ダンベルカール 2×10〜15<br>トライセプス種目 2×10〜15</div></div>
+  <div class="listitem"><b>日曜｜上半身＋脚を少し</b><div class="small muted">足上げ腕立て伏せ 2〜3×8〜12<br>ワンハンドローイング 2〜3×8〜12／側<br>スクワットまたはブルガリアンスクワット 2〜3×8〜12<br>腹筋種目 2×10〜15</div></div>
+ </div>
+ <div class="card">
+  <h2>漸進性過負荷の進め方</h2>
+  <ol class="small muted" style="padding-left:20px;line-height:1.8">
+   <li>各種目の回数範囲の下限から始め、フォームを優先する。</li>
+   <li>同じ重量のまま、少しずつ各セットの回数を増やす。</li>
+   <li>全セットで上限回数を達成し、あと1〜2回できる余裕があれば、次回は重量を少し上げる。</li>
+   <li>重量を上げたら回数を範囲の下限近くに戻して、また積み上げる。</li>
+   <li>自重種目は回数を増やした後、難しいバリエーションや加重に進む。</li>
+  </ol>
+  <p class="small muted">平日は疲労をためないことを優先。土日のどちらかで疲れが強い場合は、セット数を減らすか休みに変更しよう。毎回限界まで行う必要はないよ。</p>
+  <button class="btn" style="width:100%" onclick="showView('train')">今日の内容を記録する →</button>
+ </div>
+</section>
+
 <section class="view" id="history">
  <div class="eyebrow">YOUR JOURNEY</div><h1>トレーニング履歴</h1>
  <div class="card" id="historyList"><div class="empty">まだ履歴がありません。</div></div>
@@ -136,6 +163,7 @@ canvas{width:100%;height:150px;display:block}
  <button class="tab" data-view="train" onclick="showView('train')"><b>＋</b>記録</button>
  <button class="tab" data-view="timer" onclick="showView('timer')"><b>◷</b>タイマー</button>
  <button class="tab" data-view="music" onclick="showView('music')"><b>♫</b>曲</button>
+ <button class="tab" data-view="plan" onclick="showView('plan')"><b>▦</b>週間</button>
  <button class="tab" data-view="history" onclick="showView('history')"><b>▤</b>履歴</button>
 </nav>
 <div class="toast" id="toast"></div>
