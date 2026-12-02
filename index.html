@@ -204,9 +204,38 @@ async function ensureAudio(){const AC=window.AudioContext||window.webkitAudioCon
 function tone(freq=880,duration=.16){if(!audioCtx||audioCtx.state!=='running')return;const o=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.22,now+.02);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.frequency.setValueAtTime(freq,now);o.type='sine';o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+duration+.03)}
 function playCue(restart=false){const a=$('cueAudio');if(!a)return;if(restart){a.pause();a.currentTime=0}const p=a.play();if(p&&p.catch)p.catch(()=>toast('カウント音を再生できません。端末の消音・音量設定を確認してください'))}
 function finishTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='done';timerRemaining=0;drawTimer();$('timerStart').textContent='もう一度';toast('全セット終了！')}
-function tickTimer(){let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));if(left===5&&lastBeep!==5){lastBeep=5;timerEnd=Date.now()+5000;left=5;playCue(true)}timerRemaining=left;drawTimer();if(left===0){const a=$('cueAudio');if(a&&a.duration&&a.currentTime+0.04<a.duration){timerEnd=Date.now()+Math.max(50,(a.duration-a.currentTime)*1000);return}if(phase==='work'){phase='rest';timerRemaining=Math.max(1,Number($('restSeconds').value)||10);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}else{if(roundNow>=totalRounds){finishTimer()}else{roundNow++;phase='work';timerRemaining=Math.max(1,Number($('workSeconds').value)||20);lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer()}}}}
-async function startTimer(){if(timerRunning)return;const ok=await ensureAudio();if(!ok){toast('音声を開始できません。端末の音量を確認してください');return}if(phase==='done'||phase==='ready'){totalRounds=Math.max(1,Math.min(30,parseInt($('rounds').value)||3));roundNow=1;phase='work';timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1;const a=$('cueAudio');if(a){a.pause();a.currentTime=0}}timerRunning=true;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='一時停止';if(lastBeep===5){const a=$('cueAudio');if(a&&a.currentTime>0&&a.currentTime<a.duration)playCue(false)}tickTimer();timerInterval=setInterval(tickTimer,25)}
-function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;const a=$('cueAudio');if(a&&!a.paused)a.pause();$('timerStart').textContent='再開';drawTimer()}
+function tickTimer(){
+ let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
+ // Countdown sounds are generated at the exact displayed second:
+ // 5, 4, 3, 2 = short pips; 1 = one long pip.
+ if(left>=1&&left<=5&&lastBeep!==left){
+  lastBeep=left;
+  tone(880,left===1?0.82:0.16);
+ }
+ timerRemaining=left;
+ drawTimer();
+ if(left===0){
+  if(phase==='work'){
+   phase='rest';
+   timerRemaining=Math.max(1,Number($('restSeconds').value)||10);
+   lastBeep=-1;
+   timerEnd=Date.now()+timerRemaining*1000;
+   drawTimer();
+  }else{
+   if(roundNow>=totalRounds){finishTimer()}
+   else{
+    roundNow++;
+    phase='work';
+    timerRemaining=Math.max(1,Number($('workSeconds').value)||20);
+    lastBeep=-1;
+    timerEnd=Date.now()+timerRemaining*1000;
+    drawTimer();
+   }
+  }
+ }
+}
+async function startTimer(){if(timerRunning)return;const ok=await ensureAudio();if(!ok){toast('音声を開始できません。端末の音量を確認してください');return}if(phase==='done'||phase==='ready'){totalRounds=Math.max(1,Math.min(30,parseInt($('rounds').value)||3));roundNow=1;phase='work';timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1;const a=$('cueAudio');if(a){a.pause();a.currentTime=0}}timerRunning=true;timerEnd=Date.now()+timerRemaining*1000;$('timerStart').textContent='一時停止';tickTimer();timerInterval=setInterval(tickTimer,25)}
+function pauseTimer(){if(!timerRunning)return;timerRemaining=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timerInterval);timerInterval=null;timerRunning=false;$('timerStart').textContent='再開';drawTimer()}
 function toggleTimer(){if(timerRunning)pauseTimer();else startTimer()}
 function resetTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='ready';roundNow=1;totalRounds=Math.max(1,parseInt($('rounds').value)||3);timerRemaining=Math.max(1,Math.min(600,parseInt($('workSeconds').value)||20));lastBeep=-1;$('timerStart').textContent='スタート';drawTimer()}
 renderDraft();renderHome();drawTimer();
