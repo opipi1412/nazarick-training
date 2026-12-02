@@ -23,7 +23,7 @@ h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12p
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{font-size:23px;display:block;margin-top:7px}.stat span{font-size:11px;color:var(--muted)}
 .progress{height:6px;background:#30383a;border-radius:9px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;width:0;background:var(--lime);border-radius:9px}
 .tabs{position:fixed;bottom:0;left:0;right:0;background:rgba(15,18,19,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 6px calc(10px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(16px)}
-.tab{border:0;background:none;color:#788385;font-size:10px;font-weight:700;display:flex;flex-direction:column;gap:5px;align-items:center;min-width:62px}.tab b{font-size:19px;font-weight:500}.tab.active{color:var(--lime)}
+.tab{flex:1;min-width:0;border:0;background:none;color:#788385;font-size:10px;font-weight:700;display:flex;flex-direction:column;gap:5px;align-items:center;min-width:62px}.tab b{font-size:19px;font-weight:500}.tab.active{color:var(--lime)}
 .view{display:none}.view.active{display:block}
 .field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
 input,select{width:100%;background:#0d1112;color:var(--text);border:1px solid #303a3d;border-radius:10px;padding:12px;font-size:15px;outline:none}
@@ -62,8 +62,6 @@ canvas{width:100%;height:150px;display:block}
  <div class="grid">
   <div class="stat"><span>今週のトレーニング</span><strong id="weekCount">0<span class="small"> 回</span></strong></div>
   <div class="stat"><span>累計セッション</span><strong id="totalCount">0<span class="small"> 回</span></strong></div>
-  <div class="stat"><span>最新の体重</span><strong id="latestWeight">--<span class="small"> kg</span></strong></div>
-  <div class="stat"><span>最新の体脂肪率</span><strong id="latestFat">--<span class="small"> %</span></strong></div>
  </div>
  <div class="sectionhead"><h2>最近の記録</h2><button class="btn ghost" onclick="showView('history')">すべて見る</button></div>
  <div class="card" id="recentList"><div class="empty">まだ記録がありません。最初のセッションを始めよう。</div></div>
@@ -103,9 +101,14 @@ canvas{width:100%;height:150px;display:block}
   <audio id="cueAudio" src="assets/countdown-5s.wav" preload="auto"></audio>
   <p class="small muted" style="margin:14px 0 0">運動・休憩の各区間で、残り5秒から、動画の「ピッ・ピッ・ピー」の合図を約1秒間隔で再生します。</p>
  </div>
- <div class="card" id="musicCard">
+ 
+</section>
+
+<section class="view" id="music">
+ <div class="eyebrow">NAZARICK MUSIC</div><h1>トレーニングBGM</h1>
+<div class="card" id="musicCard">
   <div class="eyebrow">NAZARICK MUSIC</div><h2>トレーニングBGM</h2>
-  <p class="small muted" style="margin:0 0 12px">曲を選んで再生。同じボタンでもう一度押すと停止します。タイマー音とは独立しています。</p>
+  <p class="small muted" style="margin:0 0 12px">曲を選んで再生。曲の終了後は次の曲へ自動で進みます。同じボタンでもう一度押すと停止します。タイマー音とは独立しています。</p>
   <div class="grid" style="grid-template-columns:1fr;gap:8px">
    <button class="btn secondary music-track" data-src="assets/music/01_kasabuta.m4a" data-title="カサブタ">① カサブタ</button>
    <button class="btn secondary music-track" data-src="assets/music/02_kimi_ni_kono_koe.m4a" data-title="君にこの声が届きますように">② 君にこの声が届きますように</button>
@@ -121,48 +124,19 @@ canvas{width:100%;height:150px;display:block}
  </div>
 </section>
 
-<section class="view" id="body">
- <div class="eyebrow">BODY METRICS</div><h1>身体データ</h1>
- <div class="card">
-  <h2>今日の身体を記録</h2>
-  <div class="formgrid">
-   <div class="field"><label>体重 kg</label><input id="bodyWeight" type="number" step="0.1" placeholder="65.0"></div>
-   <div class="field"><label>体脂肪率 %</label><input id="bodyFat" type="number" step="0.1" placeholder="20.0"></div>
-   <div class="field"><label>筋肉量 kg</label><input id="muscle" type="number" step="0.1" placeholder="--"></div>
-  </div>
-  <button class="btn" style="width:100%" onclick="saveBody()">身体データを保存</button>
- </div>
- <div class="sectionhead"><h2>体重の推移</h2><span class="small muted">LATEST</span></div>
- <div class="card"><canvas id="weightChart" width="600" height="180"></canvas><div id="weightSummary" class="small muted">記録が増えるとグラフが表示されます。</div></div>
- <div class="sectionhead"><h2>記録履歴</h2></div><div class="card" id="bodyHistory"><div class="empty">身体データはまだありません。</div></div>
-</section>
-
 <section class="view" id="history">
  <div class="eyebrow">YOUR JOURNEY</div><h1>トレーニング履歴</h1>
  <div class="card" id="historyList"><div class="empty">まだ履歴がありません。</div></div>
 </section>
 
-<section class="view" id="settings">
- <div class="eyebrow">PREFERENCES</div><h1>設定</h1>
- <div class="card">
-  <h2>アプリについて</h2><p class="small muted">IRON LOG / HOME TRAINING EDITION<br>個人利用向けのシンプルな筋トレ記録アプリ。</p>
-  <div class="listitem small">保存先 <span style="float:right">このiPhoneのブラウザ内</span></div>
-  <div class="listitem small">対応器具 <span style="float:right">自重・ダンベル・バー・ベスト</span></div>
- </div>
- <div class="card">
-  <h2>データ管理</h2><p class="small muted">機種変更やブラウザのデータ消去で記録が失われる場合があります。</p>
-  <button class="btn secondary" style="width:100%;margin-bottom:9px" onclick="exportData()">データを書き出す（JSON）</button>
-  <button class="danger" onclick="clearData()">すべてのデータを削除</button>
- </div>
-</section>
+
 </main>
 <nav class="tabs">
  <button class="tab active" data-view="home" onclick="showView('home')"><b>⌂</b>ホーム</button>
  <button class="tab" data-view="train" onclick="showView('train')"><b>＋</b>記録</button>
  <button class="tab" data-view="timer" onclick="showView('timer')"><b>◷</b>タイマー</button>
- <button class="tab" data-view="body" onclick="showView('body')"><b>◒</b>身体</button>
+ <button class="tab" data-view="music" onclick="showView('music')"><b>♫</b>曲</button>
  <button class="tab" data-view="history" onclick="showView('history')"><b>▤</b>履歴</button>
- <button class="tab" data-view="settings" onclick="showView('settings')"><b>⚙</b>設定</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -291,7 +265,18 @@ musicSeek.addEventListener('input',()=>{
 musicAudio.addEventListener('loadedmetadata',updateMusicSeek);
 musicAudio.addEventListener('durationchange',updateMusicSeek);
 musicAudio.addEventListener('timeupdate',updateMusicSeek);
-musicAudio.addEventListener('ended',()=>{musicPlaying=false;$('musicToggle').textContent='▶ 再生';updateMusicSeek()});
+musicAudio.addEventListener('ended',()=>{
+ const tracks=[...document.querySelectorAll('.music-track')];
+ const currentIndex=tracks.findIndex(b=>b.dataset.src===selectedMusicSrc);
+ if(currentIndex>=0&&currentIndex<tracks.length-1){
+  tracks[currentIndex+1].click();
+  $('musicToggle').click();
+ }else{
+  musicPlaying=false;
+  $('musicToggle').textContent='▶ 再生';
+  updateMusicSeek();
+ }
+});
 musicAudio.addEventListener('pause',()=>{if(musicPlaying){musicPlaying=false;$('musicToggle').textContent='▶ 再生'}});
 </script>
 </body></html>
