@@ -179,32 +179,17 @@ function tone(freq=880,duration=.16){if(!audioCtx||audioCtx.state!=='running')re
 function playCue(restart=false){const a=$('cueAudio');if(!a)return;if(restart){a.pause();a.currentTime=0}const p=a.play();if(p&&p.catch)p.catch(()=>toast('カウント音を再生できません。端末の消音・音量設定を確認してください'))}
 function finishTimer(){clearInterval(timerInterval);timerInterval=null;timerRunning=false;phase='done';timerRemaining=0;drawTimer();$('timerStart').textContent='もう一度';toast('全セット終了！')}
 function tickTimer(){
- let left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
- // Countdown sounds are generated at the exact displayed second:
- // 5, 4, 3, 2 = short pips; 1 = one long pip.
- if(left>=1&&left<=5&&lastBeep!==left){
-  lastBeep=left;
-  tone(880,left===1?0.82:0.16);
- }
- timerRemaining=left;
- drawTimer();
+ const left=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
+ if(left===5 && lastBeep!==5){lastBeep=5;playCue(true)}
+ timerRemaining=left;drawTimer();
  if(left===0){
   if(phase==='work'){
-   phase='rest';
-   timerRemaining=Math.max(1,Number($('restSeconds').value)||10);
-   lastBeep=-1;
-   timerEnd=Date.now()+timerRemaining*1000;
-   drawTimer();
-  }else{
-   if(roundNow>=totalRounds){finishTimer()}
-   else{
-    roundNow++;
-    phase='work';
-    timerRemaining=Math.max(1,Number($('workSeconds').value)||20);
-    lastBeep=-1;
-    timerEnd=Date.now()+timerRemaining*1000;
-    drawTimer();
-   }
+   phase='rest';timerRemaining=Math.max(1,Number($('restSeconds').value)||10);
+   lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer();
+  }else if(roundNow>=totalRounds){finishTimer()}
+  else{
+   roundNow++;phase='work';timerRemaining=Math.max(1,Number($('workSeconds').value)||20);
+   lastBeep=-1;timerEnd=Date.now()+timerRemaining*1000;drawTimer();
   }
  }
 }
@@ -216,67 +201,38 @@ renderDraft();renderHome();drawTimer();
 
 // Local music playback controls (independent from the interval timer)
 let selectedMusicSrc='', selectedMusicTitle='', musicPlaying=false;
-const musicAudio=$('musicAudio');
-function stopMusic(reset=false){
- if(!musicAudio)return;
- musicAudio.pause();
- if(reset){try{musicAudio.currentTime=0}catch(e){}}
- musicPlaying=false;
- $('musicToggle').textContent='▶ 再生';
-}
-document.querySelectorAll('.music-track').forEach(button=>button.addEventListener('click',()=>{
- const src=button.dataset.src, title=button.dataset.title;
- stopMusic(true);
- document.querySelectorAll('.music-track').forEach(b=>{b.classList.add('secondary');b.setAttribute('aria-pressed','false')});
- button.classList.remove('secondary');button.setAttribute('aria-pressed','true');
- selectedMusicSrc=src;selectedMusicTitle=title;
- musicAudio.src=src;musicAudio.load();updateMusicSeek();
- $('musicNowPlaying').textContent='選択中：'+title;
- $('musicToggle').disabled=false;$('musicToggle').textContent='▶ 再生';
-}));
-$('musicToggle').addEventListener('click',async()=>{
- if(!selectedMusicSrc)return;
- if(musicPlaying){stopMusic(false);return;}
+const musicAudio=$('musicAudio'), musicTracks=[...document.querySelectorAll('.music-track')];
+function setMusicButton(t){$('musicToggle').textContent=t}
+function stopMusic(){musicAudio.pause();musicPlaying=false;setMusicButton('▶ 再生')}
+async function playSelectedTrack(btn,fromStart=true){
+ selectedMusicSrc=btn.dataset.src;selectedMusicTitle=btn.dataset.title;
+ musicTracks.forEach(x=>{x.classList.add('secondary');x.setAttribute('aria-pressed','false')});
+ btn.classList.remove('secondary');btn.setAttribute('aria-pressed','true');
+ $('musicNowPlaying').textContent='再生中：'+selectedMusicTitle;$('musicToggle').disabled=false;
  try{
-  await musicAudio.play();musicPlaying=true;$('musicToggle').textContent='■ 停止';
- }catch(e){musicPlaying=false;$('musicToggle').textContent='▶ 再生';toast('音声を再生できません。もう一度再生を押してください');}
-});
+  const resolved=new URL(selectedMusicSrc,document.baseURI).href;
+  if(musicAudio.src!==resolved){musicAudio.pause();musicAudio.src=selectedMusicSrc;musicAudio.load()}
+  if(fromStart)musicAudio.currentTime=0;
+  await musicAudio.play();musicPlaying=true;setMusicButton('■ 停止');updateMusicSeek();
+ }catch(err){musicPlaying=false;setMusicButton('▶ 再生');$('musicNowPlaying').textContent='再生できません。音源ファイルの配置を確認してください'}
+}
+musicTracks.forEach(btn=>btn.addEventListener('click',()=>playSelectedTrack(btn,true)));
+$('musicToggle').addEventListener('click',()=>{if(musicPlaying)stopMusic();else{const btn=musicTracks.find(x=>x.dataset.src===selectedMusicSrc);if(btn)playSelectedTrack(btn,false)}});
 const musicSeek=$('musicSeek');
-function musicTime(sec){
- if(!Number.isFinite(sec)||sec<0)sec=0;
- const m=Math.floor(sec/60),s=Math.floor(sec%60);
- return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
+function musicTime(v){v=Number.isFinite(v)&&v>0?v:0;return String(Math.floor(v/60)).padStart(2,'0')+':'+String(Math.floor(v%60)).padStart(2,'0')}
 function updateMusicSeek(){
- if(!musicAudio||!musicSeek)return;
- const duration=Number.isFinite(musicAudio.duration)?musicAudio.duration:0;
- const current=Number.isFinite(musicAudio.currentTime)?musicAudio.currentTime:0;
- musicSeek.max=1000;
- musicSeek.value=duration>0?Math.round(current/duration*1000):0;
- musicSeek.disabled=duration<=0;
- $('musicElapsed').textContent=musicTime(current);
- $('musicDuration').textContent=musicTime(duration);
+ const d=Number.isFinite(musicAudio.duration)?musicAudio.duration:0,c=Number.isFinite(musicAudio.currentTime)?musicAudio.currentTime:0;
+ musicSeek.max=1000;musicSeek.value=d?Math.round(c/d*1000):0;musicSeek.disabled=!d;
+ $('musicElapsed').textContent=musicTime(c);$('musicDuration').textContent=musicTime(d);
 }
-musicSeek.addEventListener('input',()=>{
- const duration=Number.isFinite(musicAudio.duration)?musicAudio.duration:0;
- if(duration>0)musicAudio.currentTime=(Number(musicSeek.value)/1000)*duration;
- updateMusicSeek();
-});
-musicAudio.addEventListener('loadedmetadata',updateMusicSeek);
-musicAudio.addEventListener('durationchange',updateMusicSeek);
-musicAudio.addEventListener('timeupdate',updateMusicSeek);
+musicSeek.addEventListener('input',()=>{if(musicAudio.duration>0)musicAudio.currentTime=Number(musicSeek.value)/1000*musicAudio.duration;updateMusicSeek()});
+['loadedmetadata','durationchange','timeupdate'].forEach(ev=>musicAudio.addEventListener(ev,updateMusicSeek));
 musicAudio.addEventListener('ended',()=>{
- const tracks=[...document.querySelectorAll('.music-track')];
- const currentIndex=tracks.findIndex(b=>b.dataset.src===selectedMusicSrc);
- if(currentIndex>=0&&currentIndex<tracks.length-1){
-  tracks[currentIndex+1].click();
-  $('musicToggle').click();
- }else{
-  musicPlaying=false;
-  $('musicToggle').textContent='▶ 再生';
-  updateMusicSeek();
- }
+ const i=musicTracks.findIndex(x=>x.dataset.src===selectedMusicSrc);
+ if(i>=0&&i<musicTracks.length-1)playSelectedTrack(musicTracks[i+1],true);
+ else{musicPlaying=false;setMusicButton('▶ 再生');$('musicNowPlaying').textContent='再生終了';updateMusicSeek()}
 });
-musicAudio.addEventListener('pause',()=>{if(musicPlaying){musicPlaying=false;$('musicToggle').textContent='▶ 再生'}});
+musicAudio.addEventListener('pause',()=>{if(musicPlaying){musicPlaying=false;setMusicButton('▶ 再生')}});
+musicAudio.addEventListener('error',()=>{musicPlaying=false;setMusicButton('▶ 再生');$('musicNowPlaying').textContent='音源を読み込めません。assets/music の配置を確認してください'});
 </script>
 </body></html>
